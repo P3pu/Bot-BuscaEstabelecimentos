@@ -1,4 +1,4 @@
-name = "bot-busca-estabelecimentos"
+name = "bot-buscaestabelecimentos"
 main = "cloudflare/src/index.js"
 compatibility_date = "2026-10-01"
 
