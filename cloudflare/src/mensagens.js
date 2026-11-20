@@ -122,3 +122,11 @@ export function mensagemPara(env, lead, variante) {
     `${problema} Dá para ter ${n.dor}, tudo num site simples. ` +
     `Posso te mostrar um exemplo?`;
 }
+
+// Segunda mensagem, para quem não respondeu ao primeiro contato.
+export function acompanhamentoPara(env, lead) {
+  const n = NICHOS[lead.nicho] || NICHO_PADRAO;
+  return `Oi, ${lead.empresa}! Só passando para saber se viram minha mensagem sobre o site. ` +
+    `Se quiserem, mando um exemplo de ${n.curta}, sem compromisso. ` +
+    `Se não for o momento, sem problema, é só me avisar 🙂`;
+}

@@ -50,3 +50,10 @@ Os textos ficam em `cloudflare/src/mensagens.js`, com três versões (A, B e C) 
 e por situação (sem site / só rede social). Cada lead recebe uma versão fixa, e ela é gravada quando
 o status sai de "A contatar". O painel mostra a taxa de resposta de cada versão.
 Para testar um texto novo, crie uma letra nova em vez de editar uma já usada.
+
+### Acompanhamento
+
+Quem foi marcado como "Contatado" e não respondeu em `DIAS_ACOMPANHAMENTO` dias (padrão 3)
+aparece no painel com o aviso "sem resposta há X dias" e um botão para mandar a segunda mensagem
+pelo WhatsApp. O envio fica registrado e o lead sai da lista de pendentes.
+

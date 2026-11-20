@@ -85,6 +85,11 @@ header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 .abcard .bar>div{height:100%;background:var(--accent)}
 .abcard dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 12px;margin:0;font-size:.8rem}
 .abcard dt{color:var(--muted)} .abcard dd{margin:0;font-family:var(--mono);text-align:right}
+.fubox{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--st-resp);border-radius:var(--r);padding:12px 16px;background:var(--surface)}
+.fubox b{font-family:var(--mono);font-size:1.2rem}
+.fupill{font-size:.72rem;font-weight:600;border-radius:99px;padding:1px 8px;background:var(--st-resp);color:var(--surface)}
+.fudone{font-size:.72rem;color:var(--muted)}
+.btn.fu{border-color:var(--st-resp);color:var(--ink)}
 .vchip{font-family:var(--mono);font-size:.72rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px}
 .placa{display:inline-block;background:var(--placa);color:var(--placa-ink);font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1.5px solid var(--placa-ink);box-shadow:0 0 0 1.5px var(--placa)}
 
@@ -179,6 +184,11 @@ select.status{font:inherit;font-size:.82rem;border-radius:8px;padding:6px 8px;bo
     </div>
   </section>
 
+  <section class="fubox" id="fuBox" hidden aria-label="Acompanhamento">
+    <div><b id="fuN">0</b> <span id="fuTxt">leads contatados não responderam há 3 dias ou mais. Mande a mensagem de acompanhamento.</span></div>
+    <button class="btn fu" id="fuVer">Mostrar só esses</button>
+  </section>
+
   <section class="panel" aria-label="Lista de leads">
     <div class="panel-head"><h2>Fila de contato</h2><span class="count" id="count"></span></div>
     <div class="filters">
@@ -209,7 +219,16 @@ const STATUS=[
 ];
 const SL=Object.fromEntries(STATUS.map(s=>[s.k,s]));
 let LEADS=[], STATE={}, db=null, canWrite=false, shown=40, openId=null;
-const F={q:"",n:"",b:"",s:"",st:"",sort:"a",wa:false};
+const F={q:"",n:"",b:"",s:"",st:"",sort:"a",wa:false,fu:false};
+let DIAS_FU=3;
+const diasDesde=iso=>iso?Math.floor((Date.now()-new Date(iso).getTime())/864e5):0;
+// "pendente": contatado, sem resposta, prazo vencido e acompanhamento ainda não enviado
+function fuEstado(l){
+  const x=STATE[l.id]||{};
+  if(x.fu)return "enviado";
+  if(stOf(l.id)==="contatado"&&x.ce&&diasDesde(x.ce)>=DIAS_FU)return "pendente";
+  return "";
+}
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString("pt-BR");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -250,7 +269,7 @@ function hbars(el,key,field){
 /* ---------- lista ---------- */
 function filtered(){
   const q=F.q.trim().toLowerCase();
-  let r=LEADS.filter(l=>(!F.n||l.n===F.n)&&(!F.b||l.b===F.b)&&(F.s===""||l.s===+F.s)&&(!F.wa||l.w)&&(!F.st||stOf(l.id)===F.st)&&(!q||(l.e+" "+l.end).toLowerCase().includes(q)));
+  let r=LEADS.filter(l=>(!F.n||l.n===F.n)&&(!F.b||l.b===F.b)&&(F.s===""||l.s===+F.s)&&(!F.wa||l.w)&&(!F.fu||fuEstado(l)==="pendente")&&(!F.st||stOf(l.id)===F.st)&&(!q||(l.e+" "+l.end).toLowerCase().includes(q)));
   if(F.sort==="r")r.sort((a,b)=>(b.r||0)-(a.r||0)||b.a-a.a);
   else if(F.sort==="u")r.sort((a,b)=>((STATE[b.id]?.updatedAt)||"").localeCompare((STATE[a.id]?.updatedAt)||"")||b.a-a.a);
   else r.sort((a,b)=>b.a-a.a);
@@ -259,6 +278,8 @@ function filtered(){
 function leadHTML(l){
   const st=stOf(l.id), s=SL[st], obs=STATE[l.id]?.obs||"", upd=STATE[l.id]?.updatedAt;
   const waUrl=l.w?`https://wa.me/${l.w}?text=${encodeURIComponent(l.msg)}`:"";
+  const fe=fuEstado(l), x=STATE[l.id]||{};
+  const fuUrl=l.w?`https://wa.me/${l.w}?text=${encodeURIComponent(l.fmsg)}`:"";
   return `<article class="lead" data-id="${l.id}">
     <div style="min-width:0">
       <h3>${esc(l.e)}</h3>
@@ -268,19 +289,25 @@ function leadHTML(l){
         <span class="pill s${l.s}">${l.s===0?"sem site":"só rede social"}</span>
         ${l.v?`<span class="vchip" title="Versão da mensagem">msg ${esc(l.v)}</span>`:""}
         ${l.t?`<span class="tel">${esc(l.t)}</span>`:`<span>sem telefone</span>`}
+        ${fe==="pendente"?`<span class="fupill">sem resposta há ${diasDesde(x.ce)} dias</span>`:""}
+        ${fe==="enviado"?`<span class="fudone">acompanhamento enviado em ${new Date(x.fu).toLocaleDateString("pt-BR")}</span>`:""}
       </div>
     </div>
     <div class="actions">
       <select class="status" data-act="status" aria-label="Status de ${esc(l.e)}" style="border-color:var(${s.c})" ${canWrite?"":"disabled"}>
         ${STATUS.map(o=>`<option value="${o.k}"${o.k===st?" selected":""}>${o.l}</option>`).join("")}
       </select>
-      ${waUrl?`<a class="btn wa" href="${waUrl}" target="_blank" rel="noopener" data-act="wa">WhatsApp</a>`:""}
+      ${fe==="pendente"&&fuUrl?`<a class="btn fu" href="${fuUrl}" target="_blank" rel="noopener" data-act="fu">Acompanhar no WhatsApp</a>`
+        :fe==="pendente"?`<button class="btn fu" data-act="copyfu">Copiar acompanhamento</button>`
+        :(waUrl?`<a class="btn wa" href="${waUrl}" target="_blank" rel="noopener" data-act="wa">WhatsApp</a>`:"")}
       <a class="btn" href="${esc(l.m)}" target="_blank" rel="noopener">Maps</a>
       <button class="btn" data-act="toggle" aria-expanded="${openId===l.id}">${openId===l.id?"Fechar":"Detalhes"}</button>
     </div>
     ${openId===l.id?`<div class="detail">
       <div class="muted">${esc(l.end)}${l.l?` · link atual: <a href="${esc(l.l)}" target="_blank" rel="noopener">${esc(l.l.replace(/^https?:\/\/(www\.)?/,"").slice(0,48))}</a>`:""}</div>
+      <div class="eyebrow">Primeira mensagem</div>
       <div class="msg">${esc(l.msg)}</div>
+      ${stOf(l.id)!=="novo"?`<div class="eyebrow">Acompanhamento</div><div class="msg">${esc(l.fmsg)}</div>`:""}
       <div class="actions" style="justify-content:flex-start">
         <button class="btn" data-act="copymsg">Copiar mensagem</button>
         ${l.t?`<button class="btn" data-act="copytel">Copiar telefone</button>`:""}
@@ -299,6 +326,7 @@ function renderList(){
   const chips=[];
   if(F.n)chips.push(["n",F.n]);if(F.b)chips.push(["b",F.b]);if(F.st)chips.push(["st",SL[F.st].l]);
   if(F.s!=="")chips.push(["s",F.s==="0"?"sem site":"só rede social"]);if(F.wa)chips.push(["wa","com WhatsApp"]);
+  if(F.fu)chips.push(["fu","acompanhamento pendente"]);
   $("chips").innerHTML=chips.map(([k,v])=>`<button class="chip" data-k="${k}">${esc(v)} ✕</button>`).join("")+(chips.length>1?`<button class="chip" data-k="all">Limpar filtros</button>`:"");
 }
 let VARIANTES={};
@@ -321,12 +349,13 @@ function renderAB(){
     ?`Ainda é cedo para comparar: espere ao menos 20 contatos por versão (a menor tem ${min}). Marque "Respondeu" assim que alguém responder, mesmo que seja um não.`
     :(best?`A versão ${best} está respondendo melhor até agora.`:"");
 }
-function refresh(){renderSummary();renderAB();hbars($("chNicho"),"n","n");hbars($("chBairro"),"b","b");renderList()}
+function refresh(){renderSummary();renderAB();renderFu();hbars($("chNicho"),"n","n");hbars($("chBairro"),"b","b");renderList()}
 
 /* ---------- gravação ---------- */
 async function save(id,patch){
   const prev=STATE[id]||{};
   STATE[id]={...prev,...patch};
+  if(patch.status&&patch.status!=="novo"&&!prev.ce)STATE[id].ce=new Date().toISOString();
   try{
     const r=await fetch("api/status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,...patch})});
     if(!r.ok)throw new Error(r.status);
@@ -334,6 +363,23 @@ async function save(id,patch){
   }catch(e){STATE[id]=prev;toast("Não salvou. Verifique a conexão e tente de novo.");refresh();return false}
 }
 function showBanner(){}
+async function marcarAcompanhado(id){
+  const prev=STATE[id]||{};
+  STATE[id]={...prev,fu:new Date().toISOString()};
+  try{
+    const r=await fetch("api/acompanhamento",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});
+    if(!r.ok)throw new Error(r.status);
+    STATE[id].fu=(await r.json()).fu;toast("Acompanhamento registrado");
+  }catch(e){STATE[id]=prev;toast("Não registrou o acompanhamento. Tente de novo.")}
+  refresh();
+}
+function renderFu(){
+  const n=LEADS.filter(l=>fuEstado(l)==="pendente").length;
+  $("fuBox").hidden=n===0&&!F.fu;
+  $("fuN").textContent=fmt(n);
+  $("fuTxt").textContent=`${n===1?"lead contatado não respondeu":"leads contatados não responderam"} há ${DIAS_FU} dias ou mais. Mande a mensagem de acompanhamento.`;
+  $("fuVer").textContent=F.fu?"Mostrar todos":"Mostrar só esses";
+}
 
 $("list").addEventListener("change",e=>{
   const art=e.target.closest(".lead");if(!art)return;
@@ -349,10 +395,14 @@ $("list").addEventListener("click",e=>{
   if(a==="toggle"){openId=openId===id?null:id;renderList()}
   else if(a==="copymsg")copy(l.msg,"Mensagem copiada");
   else if(a==="copytel")copy(l.t,"Telefone copiado");
+  else if(a==="fu"||a==="copyfu"){
+    if(a==="copyfu")copy(l.fmsg,"Acompanhamento copiado");
+    marcarAcompanhado(id);
+  }
   else if(a==="wa"&&stOf(id)==="novo"&&canWrite){save(id,{status:"contatado"}).then(ok=>{if(ok)toast("Marcado como contatado");refresh()})}
 });
 $("chips").addEventListener("click",e=>{const k=e.target.dataset.k;if(!k)return;
-  if(k==="all"){F.n=F.b=F.st="";F.s="";F.wa=false}else if(k==="wa")F.wa=false;else F[k]="";
+  if(k==="all"){F.n=F.b=F.st="";F.s="";F.wa=false;F.fu=false}else if(k==="wa")F.wa=false;else if(k==="fu")F.fu=false;else F[k]="";
   syncControls();refresh()});
 function syncControls(){$("fNicho").value=F.n;$("fBairro").value=F.b;$("fStatus").value=F.st;$("fSit").value=F.s;$("fWa").checked=F.wa;$("fSort").value=F.sort;$("q").value=F.q}
 $("q").addEventListener("input",e=>{F.q=e.target.value;shown=40;renderList()});
@@ -367,7 +417,7 @@ async function carregar(primeira){
     const r=await fetch("api/leads",{cache:"no-store"});if(!r.ok)throw new Error(r.status);
     const dados=await r.json();
     LEADS=dados;STATE={};
-    dados.forEach(l=>{STATE[l.id]={status:l.status,obs:l.obs,updatedAt:l.upd}});
+    dados.forEach(l=>{STATE[l.id]={status:l.status,obs:l.obs,updatedAt:l.upd,ce:l.ce,fu:l.fu}});
     if(primeira){
       const uniq=k=>[...new Set(LEADS.map(l=>l[k]))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
       $("fNicho").innerHTML+=uniq("n").map(v=>`<option>${esc(v)}</option>`).join("");
@@ -393,7 +443,8 @@ async function carregarUso(){
   }catch(e){$("usoNota").textContent="Uso da API indisponível no momento."}
 }
 (async()=>{
-  try{VARIANTES=await (await fetch("api/variantes",{cache:"no-store"})).json()}catch(e){}
+  try{const c=await (await fetch("api/config",{cache:"no-store"})).json();VARIANTES=c.variantes||{};DIAS_FU=c.dias_acompanhamento||3}catch(e){}
+  $("fuVer").onclick=()=>{F.fu=!F.fu;if(F.fu){F.st="";$("fStatus").value=""}shown=40;refresh();if(F.fu)$("list").scrollIntoView({behavior:"smooth",block:"start"})};
   await carregar(true);carregarUso();
   // sincroniza com o que a equipe mudou a cada minuto
   setInterval(()=>{if(!document.hidden)carregar(false)},60000);

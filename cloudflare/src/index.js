@@ -4,7 +4,7 @@
 //  - fetch(): serve o painel (protegido por senha) e a API que ele usa.
 
 import PAINEL from "./painel.html";
-import { VARIANTES, variantePara, mensagemPara } from "./mensagens.js";
+import { VARIANTES, variantePara, mensagemPara, acompanhamentoPara } from "./mensagens.js";
 
 const NICHOS = [
   "barbearia", "confeitaria bolos", "restaurante", "sorveteria",
@@ -53,6 +53,9 @@ async function garantirSchema(env) {
   ]);
   // Coluna da variante da mensagem (teste A/B); ignora erro se já existir.
   try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN variante TEXT").run(); } catch {}
+  // Datas do primeiro contato e do acompanhamento.
+  try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN contatado_em TEXT").run(); } catch {}
+  try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN acompanhado_em TEXT").run(); } catch {}
   schemaPronto = true;
 }
 
@@ -251,6 +254,8 @@ async function api(req, env, url) {
       id: r.id, n: r.nicho, b: r.bairro, e: r.empresa, s: r.situacao, l: r.link_atual,
       t: r.telefone, w: r.whatsapp, r: r.nota, a: r.avaliacoes, end: r.endereco,
       m: r.google_maps, msg: textoDe(env, r), v: varianteDe(r), c: r.criado_em,
+      fmsg: acompanhamentoPara(env, r),
+      ce: r.contatado_em || (r.status !== "novo" ? r.atualizado_em : null), fu: r.acompanhado_em,
       status: r.status, obs: r.obs, upd: r.atualizado_em,
     })));
   }
@@ -265,10 +270,25 @@ async function api(req, env, url) {
     const ts = agora();
     const r = await env.DB.prepare(
       `UPDATE leads SET status = COALESCE(?1, status), obs = COALESCE(?2, obs), atualizado_em = ?3,
-         variante = CASE WHEN ?1 IS NOT NULL AND ?1 <> 'novo' THEN COALESCE(variante, ?5) ELSE variante END
+         variante = CASE WHEN ?1 IS NOT NULL AND ?1 <> 'novo' THEN COALESCE(variante, ?5) ELSE variante END,
+         contatado_em = CASE WHEN ?1 IS NOT NULL AND ?1 <> 'novo' THEN COALESCE(contatado_em, ?3) ELSE contatado_em END
        WHERE id = ?4`).bind(status ?? null, obs ?? null, ts, id, variantePara(id)).run();
     if (!r.meta.changes) return json({ erro: "Lead não encontrado" }, 404);
     return json({ ok: true, upd: ts });
+  }
+  if (url.pathname === "/api/acompanhamento" && req.method === "POST") {
+    let body;
+    try { body = await req.json(); } catch { return json({ erro: "JSON inválido" }, 400); }
+    if (typeof body?.id !== "string") return json({ erro: "Dados inválidos" }, 400);
+    const ts = agora();
+    const r = await env.DB.prepare(
+      "UPDATE leads SET acompanhado_em = COALESCE(acompanhado_em, ?1), atualizado_em = ?1 WHERE id = ?2"
+    ).bind(ts, body.id).run();
+    if (!r.meta.changes) return json({ erro: "Lead não encontrado" }, 404);
+    return json({ ok: true, fu: ts });
+  }
+  if (url.pathname === "/api/config" && req.method === "GET") {
+    return json({ variantes: VARIANTES, dias_acompanhamento: Number(env.DIAS_ACOMPANHAMENTO || 3) });
   }
   if (url.pathname === "/api/variantes" && req.method === "GET") {
     return json(VARIANTES);

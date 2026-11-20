@@ -26,6 +26,8 @@ LIMITE_REQUISICOES_MES = "800"
 LIMITE_REQUISICOES_EXECUCAO = "30"
 # Depois de quantos dias uma busca já feita pode ser repetida.
 DIAS_PARA_REPETIR = "30"
+# Dias sem resposta até o painel sugerir a mensagem de acompanhamento.
+DIAS_ACOMPANHAMENTO = "3"
 
 # Segredos (não ficam neste arquivo):
 #   npx wrangler secret put GOOGLE_API_KEY
