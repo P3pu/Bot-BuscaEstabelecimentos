@@ -3,9 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev --test-scheduled",
-    "deploy": "wrangler deploy",
-    "db:schema": "wrangler d1 execute prospeccao --remote --file schema.sql"
+    "dev": "wrangler dev --config ../wrangler.toml --test-scheduled",
+    "deploy": "wrangler deploy --config ../wrangler.toml"
   },
   "devDependencies": {
     "wrangler": "4.40.0"

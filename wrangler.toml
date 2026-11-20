@@ -1,5 +1,5 @@
 name = "bot-busca-estabelecimentos"
-main = "src/index.js"
+main = "cloudflare/src/index.js"
 compatibility_date = "2026-10-01"
 
 # Roda todo dia às 09:00 UTC (06:00 em São Paulo).

@@ -17,3 +17,5 @@ cloudflare/.wrangler/
 cloudflare/importacao.sql
 cloudflare/.dev.vars
 cloudflare/leads_import.json
+.wrangler/
+.dev.vars

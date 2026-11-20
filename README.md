@@ -27,23 +27,19 @@ A pasta `cloudflare/` tem o bot rodando sozinho na Cloudflare:
 
 ### Deploy
 
-```bash
-cd cloudflare
-npm install
-npx wrangler login
-npx wrangler d1 create prospeccao          # copie o database_id para o wrangler.toml
-npm run db:schema
-npx wrangler secret put GOOGLE_API_KEY
-npx wrangler secret put PAINEL_SENHA        # senha do painel (qualquer usuário)
-npm run deploy
-```
+O `wrangler.toml` fica na raiz do repositório, então o deploy automático da Cloudflare
+(integração com o GitHub) funciona com o comando padrão `npx wrangler deploy`.
+As tabelas do D1 são criadas pelo próprio Worker na primeira execução.
 
-Para levar os leads já coletados e o uso do mês para o D1:
+Configure no painel do Worker (Settings → Variables and Secrets) os secrets
+`GOOGLE_API_KEY` e `PAINEL_SENHA` (senha do painel; qualquer usuário).
+
+Para levar os leads já coletados para o D1 (não duplica nem apaga status):
 
 ```bash
-python3 cloudflare/scripts/gerar_importacao.py
-cd cloudflare && npx wrangler d1 execute prospeccao --remote --file importacao.sql
+curl -u x:SUA_SENHA -H 'Content-Type: application/json' \
+  --data-binary @cloudflare/leads_import.json https://SEU-WORKER.workers.dev/api/importar
 ```
 
-Testar localmente: crie `cloudflare/.dev.vars` com `PAINEL_SENHA=...` e `GOOGLE_API_KEY=...`, depois `npm run dev`
+Testar localmente: crie `cloudflare/.dev.vars` com `PAINEL_SENHA=...` e `GOOGLE_API_KEY=...`, depois `cd cloudflare && npm run dev`
 e dispare o cron em `http://localhost:8787/__scheduled`.
