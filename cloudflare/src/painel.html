@@ -428,7 +428,7 @@ async function carregar(primeira){
       $("fStatus").innerHTML+=STATUS.map(s=>`<option value="${s.k}">${s.l}</option>`).join("");
     }
     $("syncDot").classList.add("on");
-    $("syncText").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    $("syncText").textContent="Dados de "+new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" · atualiza 1× por dia";
     const ae=document.activeElement;
     if(ae&&ae.dataset&&ae.dataset.act==="obs"){renderSummary();return}
     refresh();
@@ -449,8 +449,13 @@ async function carregarUso(){
   try{const c=await (await fetch("api/config",{cache:"no-store"})).json();VARIANTES=c.variantes||{};DIAS_FU=c.dias_acompanhamento||3}catch(e){}
   $("fuVer").onclick=()=>{F.fu=!F.fu;if(F.fu){F.st="";$("fStatus").value=""}shown=40;refresh();if(F.fu)$("list").scrollIntoView({behavior:"smooth",block:"start"})};
   await carregar(true);carregarUso();
-  // sincroniza com o que a equipe mudou a cada minuto
-  setInterval(()=>{if(!document.hidden)carregar(false)},60000);
+  // recarrega só uma vez por dia: quando já passou das 06:15 (São Paulo, depois do cron do bot)
+  // e os dados na tela são de antes disso. Só verifica o relógio; não chama o servidor à toa.
+  const ultimaAtualizacaoBot=()=>{const d=new Date(Date.now()-(9*60+15)*6e4);return d.toISOString().slice(0,10)}; // 09:15 UTC = 06:15 SP
+  let diaCarregado=ultimaAtualizacaoBot();
+  const talvezRecarregar=()=>{if(document.hidden)return;const d=ultimaAtualizacaoBot();if(d!==diaCarregado){diaCarregado=d;carregar(false).then(carregarUso)}};
+  setInterval(talvezRecarregar,10*6e4);
+  document.addEventListener("visibilitychange",talvezRecarregar);
 })();
 </script>
 </body>
