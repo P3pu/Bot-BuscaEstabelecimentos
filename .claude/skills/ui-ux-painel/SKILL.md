@@ -33,6 +33,12 @@ e registra o status. **Toda mudança deve deixar esse ciclo — achar → contat
 - **Fontes**: `--display` (Archivo) para títulos, `--body` (Inter) para texto, `--mono` (IBM Plex Mono) para
   números com `font-variant-numeric:tabular-nums`.
 - **Identidade**: o bairro aparece como placa de rua azul de SP (`.placa`). Preserve esse detalhe.
+- **Ordem da página**: cabeçalho → números (clicáveis, filtram a lista) → aviso de acompanhamento → **Fila de contato**
+  → "Resultados" recolhível (funil, teste A/B, gráficos). A fila fica no alto porque é o que se usa todo dia.
+- **Cartão do lead**: faixa à esquerda com a cor do status (`--stc`); nome + nota/avaliações na 1ª linha; placa,
+  nicho e situação na 2ª; ações numa linha só (no celular: status, WhatsApp, detalhes — Maps vai para os detalhes).
+  Telefone e versão da mensagem ficam nos detalhes.
+- **Teste A/B**: com menos de 20 contatos por versão, mostrar "x de y" em cinza, sem barra nem destaque.
 - Raio `--r:10px` em cartões, 8px em controles, `99px` em pílulas/chips. Espaçamento em múltiplos de 2/4px.
 - Botão principal de ação = WhatsApp verde (`.btn.wa`). Só um botão "forte" por linha de lead.
 - Textos em português do Brasil, frases curtas, verbo no imperativo nos botões ("Copiar mensagem", não "Cópia").
