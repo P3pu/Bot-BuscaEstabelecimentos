@@ -30,6 +30,8 @@ e registra o status. **Toda mudança deve deixar esse ciclo — achar → contat
   `--st-novo --st-cont --st-resp --st-int --st-fech --st-nao`, WhatsApp `--wa`. Toda cor nova precisa de valor
   claro **e** escuro, repetido nos dois blocos de tema escuro (`@media (prefers-color-scheme:dark)` e
   `:root[data-theme="dark"]`).
+- **Tema escuro é o padrão** (pedido do usuário): `<html data-theme="dark">` fixa os tokens escuros. Confira
+  toda mudança visual no escuro primeiro; mantenha os valores claros atualizados caso o tema claro volte.
 - **Fontes**: `--display` (Archivo) para títulos, `--body` (Inter) para texto, `--mono` (IBM Plex Mono) para
   números com `font-variant-numeric:tabular-nums`.
 - **Identidade**: o bairro aparece como placa de rua azul de SP (`.placa`). Preserve esse detalhe.
