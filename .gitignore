@@ -1,0 +1,12 @@
+# Dados gerados pelo bot (contêm telefones/contatos das empresas)
+leads_sem_site.csv
+*.csv
+execucao.log
+uso_api.json
+
+# Segredos
+.env
+
+# Python
+__pycache__/
+*.pyc
