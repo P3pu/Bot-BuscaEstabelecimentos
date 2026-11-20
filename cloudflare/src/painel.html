@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#333333">
+<meta name="theme-color" content="#111111">
 <title>Prospecção SP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -14,7 +14,7 @@
   --bg:#f3f5f8; --surface:#ffffff; --ink:#152033; --muted:#5b667a; --line:#dde3ec;
   --placa:#1d4f9a; --placa-ink:#ffffff; --accent:#1d4f9a; --accent-soft:#e3ebf7;
   --s0:#1d4f9a; --s1:#9aa9c2;
-  --wa:#1a8f4c; --wa-ink:#ffffff; --hl:#fde68a;
+  --wa:#1a8f4c; --wa-ink:#ffffff; --hl:#fde68a; --bg-grad:none;
   --btn:#ffffff; --btn-edge:#c3ccda; --edge-card:#cfd7e3; --wa-edge:#0f6b37; --gold:#e0a21a; --gold-edge:#8a6206; --xp:#6b4ce6; --xp-edge:#3f2a9e; --sunk:#e8edf4;
   --st-novo:#8a94a6; --st-cont:#2f6fd6; --st-resp:#c98a12; --st-int:#7a4fd1; --st-fech:#1a8f4c; --st-nao:#b5473a;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
@@ -23,18 +23,18 @@
   --r:10px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#333333; --surface:#3c3c3c; --ink:#f0f0f0; --muted:#b0b0b0; --line:#4d4d4d;
-  --placa:#2c63b8; --accent:#8fb4f0; --accent-soft:#3b4658; --s0:#6d9ae6; --s1:#7a7a7a;
-  --wa:#2fb36a; --hl:#6b5413; --btn:#4a4a4a; --btn-edge:#1c1c1c; --edge-card:#1c1c1c; --wa-edge:#14713d; --gold:#f2b632; --gold-edge:#8f6408; --xp:#8b6cff; --xp-edge:#4a32b8; --sunk:#2a2a2a; --st-novo:#9a9a9a; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
+  --bg:#111111; --bg-grad:linear-gradient(180deg,#111111 0%,#222222 100%); --surface:#262626; --ink:#f0f0f0; --muted:#a8a8a8; --line:#3a3a3a;
+  --placa:#2c63b8; --accent:#8fb4f0; --accent-soft:#2c3546; --s0:#6d9ae6; --s1:#7a7a7a;
+  --wa:#2fb36a; --hl:#6b5413; --btn:#363636; --btn-edge:#0a0a0a; --edge-card:#080808; --wa-edge:#14713d; --gold:#f2b632; --gold-edge:#8f6408; --xp:#8b6cff; --xp-edge:#4a32b8; --sunk:#171717; --st-novo:#9a9a9a; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#333333; --surface:#3c3c3c; --ink:#f0f0f0; --muted:#b0b0b0; --line:#4d4d4d;
-  --placa:#2c63b8; --accent:#8fb4f0; --accent-soft:#3b4658; --s0:#6d9ae6; --s1:#7a7a7a;
-  --wa:#2fb36a; --hl:#6b5413; --btn:#4a4a4a; --btn-edge:#1c1c1c; --edge-card:#1c1c1c; --wa-edge:#14713d; --gold:#f2b632; --gold-edge:#8f6408; --xp:#8b6cff; --xp-edge:#4a32b8; --sunk:#2a2a2a; --st-novo:#9a9a9a; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
+  --bg:#111111; --bg-grad:linear-gradient(180deg,#111111 0%,#222222 100%); --surface:#262626; --ink:#f0f0f0; --muted:#a8a8a8; --line:#3a3a3a;
+  --placa:#2c63b8; --accent:#8fb4f0; --accent-soft:#2c3546; --s0:#6d9ae6; --s1:#7a7a7a;
+  --wa:#2fb36a; --hl:#6b5413; --btn:#363636; --btn-edge:#0a0a0a; --edge-card:#080808; --wa-edge:#14713d; --gold:#f2b632; --gold-edge:#8f6408; --xp:#8b6cff; --xp-edge:#4a32b8; --sunk:#171717; --st-novo:#9a9a9a; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
   color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);
+body{margin:0;min-height:100vh;background:var(--bg) var(--bg-grad) fixed;color:var(--ink);font:14px/1.5 var(--body);
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
 h1,h2{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}

@@ -30,7 +30,7 @@ e registra o status. **Toda mudança deve deixar esse ciclo — achar → contat
   `--st-novo --st-cont --st-resp --st-int --st-fech --st-nao`, WhatsApp `--wa`. Toda cor nova precisa de valor
   claro **e** escuro, repetido nos dois blocos de tema escuro (`@media (prefers-color-scheme:dark)` e
   `:root[data-theme="dark"]`).
-- **Tema escuro é o padrão** (pedido do usuário), em **cinza neutro com fundo `#333333`** (não azul-marinho): `<html data-theme="dark">` fixa os tokens escuros. Confira
+- **Tema escuro é o padrão** (pedido do usuário), em **cinza neutro com fundo em degradê de `#111` (topo) a `#222` (base)** (`--bg-grad`; não azul-marinho), cartões `#262626`: `<html data-theme="dark">` fixa os tokens escuros. Confira
   toda mudança visual no escuro primeiro; mantenha os valores claros atualizados caso o tema claro volte.
 - **Fontes**: `--display` (Archivo) para títulos, `--body` (Inter) para texto, `--mono` (IBM Plex Mono) para
   números com `font-variant-numeric:tabular-nums`.
