@@ -19,3 +19,4 @@ cloudflare/.dev.vars
 cloudflare/leads_import.json
 .wrangler/
 .dev.vars
+node_modules/
