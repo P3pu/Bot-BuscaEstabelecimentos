@@ -5,6 +5,7 @@
 
 import PAINEL from "./painel.html";
 import { VARIANTES, variantePara, mensagemPara, acompanhamentoPara } from "./mensagens.js";
+import { renderPrevia, nichoPorSlug, linkPrevia } from "./previa.js";
 
 const NICHOS = [
   "barbearia", "confeitaria bolos", "restaurante", "sorveteria",
@@ -230,17 +231,18 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
 });
 
 const varianteDe = (r) => r.variante || variantePara(r.id);
-const textoDe = (env, r) => mensagemPara(env, r, varianteDe(r));
+const textoDe = (env, r, base) => mensagemPara(env, r, varianteDe(r), linkPrevia(base, r));
 
-function csv(env, rows) {
+function csv(env, rows, base) {
   const cols = ["nicho", "bairro", "empresa", "situacao", "link_atual", "telefone", "nota",
-    "avaliacoes", "endereco", "google_maps", "variante", "mensagem", "whatsapp", "status", "obs"];
+    "avaliacoes", "endereco", "google_maps", "variante", "previa", "mensagem", "whatsapp", "status", "obs"];
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const linhas = rows.map((r) => cols.map((c) => {
     if (c === "situacao") return esc(r.situacao === 0 ? "sem site" : "só rede social/link");
     if (c === "variante") return esc(varianteDe(r));
-    if (c === "mensagem") return esc(textoDe(env, r));
-    if (c === "whatsapp") return esc(r.whatsapp ? `https://wa.me/${r.whatsapp}?text=${encodeURIComponent(textoDe(env, r))}` : "");
+    if (c === "previa") return esc(linkPrevia(base, r));
+    if (c === "mensagem") return esc(textoDe(env, r, base));
+    if (c === "whatsapp") return esc(r.whatsapp ? `https://wa.me/${r.whatsapp}?text=${encodeURIComponent(textoDe(env, r, base))}` : "");
     return esc(r[c]);
   }).join(";"));
   return "﻿" + cols.join(";") + "\n" + linhas.join("\n");
@@ -253,8 +255,8 @@ async function api(req, env, url) {
     return json(results.map((r) => ({
       id: r.id, n: r.nicho, b: r.bairro, e: r.empresa, s: r.situacao, l: r.link_atual,
       t: r.telefone, w: r.whatsapp, r: r.nota, a: r.avaliacoes, end: r.endereco,
-      m: r.google_maps, msg: textoDe(env, r), v: varianteDe(r), c: r.criado_em,
-      fmsg: acompanhamentoPara(env, r),
+      m: r.google_maps, msg: textoDe(env, r, url.origin), v: varianteDe(r), c: r.criado_em,
+      fmsg: acompanhamentoPara(env, r, linkPrevia(url.origin, r)), pv: linkPrevia(url.origin, r),
       ce: r.contatado_em || (r.status !== "novo" ? r.atualizado_em : null), fu: r.acompanhado_em,
       status: r.status, obs: r.obs, upd: r.atualizado_em,
     })));
@@ -322,7 +324,7 @@ async function api(req, env, url) {
   }
   if (url.pathname === "/leads.csv" && req.method === "GET") {
     const { results } = await env.DB.prepare("SELECT * FROM leads ORDER BY avaliacoes DESC").all();
-    return new Response(csv(env, results), { headers: {
+    return new Response(csv(env, results, url.origin), { headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": 'attachment; filename="leads_sem_site.csv"',
     } });
@@ -330,8 +332,35 @@ async function api(req, env, url) {
   return null;
 }
 
+const CSP_PREVIA = "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; " +
+  "font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
+
+async function previa(env, resto) {
+  let nicho = null, lead = null;
+  const partes = resto.split("/").map(decodeURIComponent);
+  if (partes[0] === "nicho" && partes[1]) {
+    nicho = nichoPorSlug(partes[1]);
+  } else if (/^[A-Za-z0-9_:-]{1,100}$/.test(partes[0] || "")) {
+    lead = await env.DB.prepare("SELECT * FROM leads WHERE id = ?1").bind(partes[0]).first();
+    nicho = lead?.nicho || null;
+  }
+  if (!nicho) return new Response("Prévia não encontrada", { status: 404 });
+  return new Response(renderPrevia(env, nicho, lead), { headers: {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Security-Policy": CSP_PREVIA,
+    "X-Robots-Tag": "noindex, nofollow",
+    "Cache-Control": "public, max-age=300",
+  } });
+}
+
 export default {
   async fetch(req, env) {
+    // Prévias de site: públicas, para o dono da empresa abrir pelo link da mensagem.
+    const u = new URL(req.url);
+    if (req.method === "GET" && u.pathname.startsWith("/exemplo/")) {
+      await garantirSchema(env);
+      return previa(env, u.pathname.slice("/exemplo/".length));
+    }
     if (!autorizado(req, env)) {
       return new Response("Acesso restrito", {
         status: 401, headers: { "WWW-Authenticate": 'Basic realm="Prospeccao", charset="UTF-8"' },

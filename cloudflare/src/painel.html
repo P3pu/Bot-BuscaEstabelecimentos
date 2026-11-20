@@ -74,7 +74,7 @@ header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 .hrow .v{font-family:var(--mono);font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin:0}
 
-.ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .abcard{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .abcard.best{border-color:var(--wa)}
 .abcard header{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap}
@@ -165,7 +165,7 @@ select.status{font:inherit;font-size:.82rem;border-radius:8px;padding:6px 8px;bo
   </section>
 
   <section class="panel" aria-label="Teste de mensagens">
-    <div class="panel-head"><h2>Teste de mensagens</h2><span class="muted" style="font-size:.8rem">Cada lead recebe a versão A, B ou C. Taxa de resposta = respostas ÷ contatados.</span></div>
+    <div class="panel-head"><h2>Teste de mensagens</h2><span class="muted" style="font-size:.8rem">Cada lead recebe uma das versões abaixo. Taxa de resposta = respostas ÷ contatados.</span></div>
     <div class="ab" id="ab"></div>
     <p class="note" id="abNota"></p>
   </section>
@@ -309,6 +309,8 @@ function leadHTML(l){
       <div class="msg">${esc(l.msg)}</div>
       ${stOf(l.id)!=="novo"?`<div class="eyebrow">Acompanhamento</div><div class="msg">${esc(l.fmsg)}</div>`:""}
       <div class="actions" style="justify-content:flex-start">
+        <a class="btn" href="${esc(l.pv)}" target="_blank" rel="noopener">Abrir prévia do site</a>
+        <button class="btn" data-act="copypv">Copiar link da prévia</button>
         <button class="btn" data-act="copymsg">Copiar mensagem</button>
         ${l.t?`<button class="btn" data-act="copytel">Copiar telefone</button>`:""}
       </div>
@@ -394,6 +396,7 @@ $("list").addEventListener("click",e=>{
   const a=t.dataset.act;
   if(a==="toggle"){openId=openId===id?null:id;renderList()}
   else if(a==="copymsg")copy(l.msg,"Mensagem copiada");
+  else if(a==="copypv")copy(l.pv,"Link da prévia copiado");
   else if(a==="copytel")copy(l.t,"Telefone copiado");
   else if(a==="fu"||a==="copyfu"){
     if(a==="copyfu")copy(l.fmsg,"Acompanhamento copiado");

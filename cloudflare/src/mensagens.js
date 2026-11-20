@@ -12,6 +12,7 @@ export const VARIANTES = {
   A: "Elogio + benefício do nicho + pergunta",
   B: "Curta e direta, termina com pergunta",
   C: "Reputação + o que falta + saída educada",
+  D: "Já manda o link da prévia com o nome da empresa",
 };
 
 // Como cada nicho aparece no texto e qual dor o site resolve.
@@ -63,6 +64,15 @@ const NICHO_PADRAO = {
   curta: "uma página própria com contato pelo WhatsApp",
 };
 
+// Tira sufixos que o Google costuma juntar ao nome: "Croma Burguers | Itaquera", "Big Bread - Tatuapé".
+export function nomeLimpo(nome) {
+  let n = String(nome || "").trim();
+  n = n.split(/\s+\|\s+/)[0];
+  const m = /^(.{3,}?)\s+[-–]\s+([^-–]{1,25})$/.exec(n);
+  if (m) n = m[1];
+  return n.trim();
+}
+
 export function variantePara(id) {
   let h = 0;
   for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -84,13 +94,23 @@ const nota = (r) => (r == null ? null : Number(r).toLocaleString("pt-BR", { mini
 const milhar = (n) => Number(n || 0).toLocaleString("pt-BR");
 
 // lead: { empresa, nicho, situacao (0 sem site, 1 só rede), link_atual, nota, avaliacoes }
-export function mensagemPara(env, lead, variante) {
+// link: endereço da prévia do site deste lead (ver previa.js)
+export function mensagemPara(env, lead, variante, link) {
   const eu = env.SEU_NOME || "Pedro";
   const n = NICHOS[lead.nicho] || NICHO_PADRAO;
-  const nome = lead.empresa;
+  const nome = nomeLimpo(lead.empresa);
   const semSite = lead.situacao === 0;
   const rede = redeSocial(lead.link_atual);
   const temNota = lead.nota != null && lead.avaliacoes;
+
+  if (variante === "D") {
+    const achado = semSite
+      ? "quem procura vocês no Google não encontra um site"
+      : `a página de vocês hoje é só ${rede}`;
+    return `Olá, ${nome}! Meu nome é ${eu} e faço sites para ${n.plural} em São Paulo. ` +
+      `Vi que ${achado}, então montei uma prévia de como o site de vocês poderia ficar: ${link} ` +
+      `O que acharam? Se não for o momento, é só me avisar.`;
+  }
 
   if (variante === "B") {
     const achado = semSite
@@ -124,9 +144,8 @@ export function mensagemPara(env, lead, variante) {
 }
 
 // Segunda mensagem, para quem não respondeu ao primeiro contato.
-export function acompanhamentoPara(env, lead) {
-  const n = NICHOS[lead.nicho] || NICHO_PADRAO;
-  return `Oi, ${lead.empresa}! Só passando para saber se viram minha mensagem sobre o site. ` +
-    `Se quiserem, mando um exemplo de ${n.curta}, sem compromisso. ` +
+export function acompanhamentoPara(env, lead, link) {
+  return `Oi, ${nomeLimpo(lead.empresa)}! Só passando para saber se viram minha mensagem sobre o site. ` +
+    `Montei uma prévia de como poderia ficar o de vocês, dá uma olhada: ${link} ` +
     `Se não for o momento, sem problema, é só me avisar 🙂`;
 }

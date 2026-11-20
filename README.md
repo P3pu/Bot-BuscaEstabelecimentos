@@ -46,7 +46,7 @@ e dispare o cron em `http://localhost:8787/__scheduled`.
 
 ### Mensagens e teste A/B
 
-Os textos ficam em `cloudflare/src/mensagens.js`, com três versões (A, B e C) adaptadas por nicho
+Os textos ficam em `cloudflare/src/mensagens.js`, com quatro versões (A, B, C e D) adaptadas por nicho
 e por situação (sem site / só rede social). Cada lead recebe uma versão fixa, e ela é gravada quando
 o status sai de "A contatar". O painel mostra a taxa de resposta de cada versão.
 Para testar um texto novo, crie uma letra nova em vez de editar uma já usada.
@@ -56,4 +56,12 @@ Para testar um texto novo, crie uma letra nova em vez de editar uma já usada.
 Quem foi marcado como "Contatado" e não respondeu em `DIAS_ACOMPANHAMENTO` dias (padrão 3)
 aparece no painel com o aviso "sem resposta há X dias" e um botão para mandar a segunda mensagem
 pelo WhatsApp. O envio fica registrado e o lead sai da lista de pendentes.
+
+### Prévias de site
+
+Cada lead tem uma prévia pública (sem senha) em `/exemplo/<id>`, com o nome, a nota, o endereço
+e o WhatsApp da empresa; há também prévias genéricas por nicho em `/exemplo/nicho/<slug>`
+(barbearia, salao, pet-shop, restaurante, lanchonete, confeitaria, sorveteria, padaria).
+O link vai na mensagem D e no acompanhamento. Os serviços e preços são ilustrativos e a página
+avisa isso no topo. Textos e cores ficam em `cloudflare/src/previa.js`.
 
