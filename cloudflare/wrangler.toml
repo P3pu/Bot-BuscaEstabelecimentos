@@ -9,7 +9,7 @@ crons = ["0 9 * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "prospeccao"
-database_id = "COLE_AQUI_O_ID_DO_D1"   # saída de: npx wrangler d1 create prospeccao
+database_id = "db44773d-219d-4ced-aa3b-7380d8c48ddb"
 
 [[rules]]
 type = "Text"

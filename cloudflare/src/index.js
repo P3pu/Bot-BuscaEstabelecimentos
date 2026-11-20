@@ -29,6 +29,30 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const mesAtual = () => new Date().toISOString().slice(0, 7);
 const agora = () => new Date().toISOString();
 
+// ---------------------------------------------------------------- schema
+
+// Cria as tabelas na primeira execução (não precisa rodar schema.sql à mão).
+// O uso inicial de 2026-11 registra as 239 requisições feitas pelo bot local,
+// para o teto mensal contar o que já foi gasto antes do deploy.
+let schemaPronto = false;
+async function garantirSchema(env) {
+  if (schemaPronto) return;
+  await env.DB.batch([
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS leads (
+      id TEXT PRIMARY KEY, nicho TEXT NOT NULL, bairro TEXT NOT NULL, empresa TEXT NOT NULL,
+      situacao INTEGER NOT NULL, link_atual TEXT NOT NULL DEFAULT '', telefone TEXT NOT NULL DEFAULT '',
+      whatsapp TEXT NOT NULL DEFAULT '', nota REAL, avaliacoes INTEGER NOT NULL DEFAULT 0,
+      endereco TEXT NOT NULL DEFAULT '', google_maps TEXT NOT NULL DEFAULT '',
+      mensagem TEXT NOT NULL DEFAULT '', criado_em TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'novo', obs TEXT NOT NULL DEFAULT '', atualizado_em TEXT)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS uso (mes TEXT PRIMARY KEY, requisicoes INTEGER NOT NULL)`),
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS buscas (consulta TEXT PRIMARY KEY, nicho TEXT NOT NULL,
+      bairro TEXT NOT NULL, ultima_execucao TEXT, resultados INTEGER)`),
+    env.DB.prepare(`INSERT OR IGNORE INTO uso (mes, requisicoes) VALUES ('2026-11', 239)`),
+  ]);
+  schemaPronto = true;
+}
+
 class LimiteAtingido extends Error {}
 class CotaGoogle extends Error {}
 
@@ -156,6 +180,7 @@ async function garantirFila(env) {
 export async function rodarProspeccao(env) {
   const log = [];
   if (!env.GOOGLE_API_KEY) return ["GOOGLE_API_KEY não configurada; nada feito."];
+  await garantirSchema(env);
   await garantirFila(env);
   const dias = Number(env.DIAS_PARA_REPETIR);
   const corte = new Date(Date.now() - dias * 864e5).toISOString();
@@ -256,6 +281,23 @@ async function api(req, env, url) {
       buscas_total: f?.total ?? 0, buscas_feitas: f?.feitas ?? 0,
     });
   }
+  if (url.pathname === "/api/importar" && req.method === "POST") {
+    // Recebe a lista de leads no formato do painel (JSON) e grava sem tocar status existentes.
+    let lista;
+    try { lista = await req.json(); } catch { return json({ erro: "JSON inválido" }, 400); }
+    if (!Array.isArray(lista)) return json({ erro: "Esperado um array de leads" }, 400);
+    const leads = lista.filter((l) => l && typeof l.id === "string" && typeof l.e === "string").map((l) => ({
+      id: l.id, nicho: String(l.n || ""), bairro: String(l.b || ""), empresa: l.e,
+      situacao: l.s === 0 ? 0 : 1, link_atual: String(l.l || ""), telefone: String(l.t || ""),
+      whatsapp: String(l.w || ""), nota: typeof l.r === "number" ? l.r : null,
+      avaliacoes: Number(l.a) || 0, endereco: String(l.end || ""), google_maps: String(l.m || ""),
+      mensagem: String(l.msg || ""),
+    }));
+    const antes = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
+    for (let i = 0; i < leads.length; i += 100) await salvarLeads(env, leads.slice(i, i + 100));
+    const depois = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
+    return json({ recebidos: leads.length, novos: depois.c - antes.c, total: depois.c });
+  }
   if (url.pathname === "/leads.csv" && req.method === "GET") {
     const { results } = await env.DB.prepare("SELECT * FROM leads ORDER BY avaliacoes DESC").all();
     return new Response(csv(results), { headers: {
@@ -273,6 +315,7 @@ export default {
         status: 401, headers: { "WWW-Authenticate": 'Basic realm="Prospeccao", charset="UTF-8"' },
       });
     }
+    await garantirSchema(env);
     const url = new URL(req.url);
     if (url.pathname === "/" ) {
       return new Response(PAINEL, { headers: {
