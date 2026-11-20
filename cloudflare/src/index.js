@@ -4,6 +4,7 @@
 //  - fetch(): serve o painel (protegido por senha) e a API que ele usa.
 
 import PAINEL from "./painel.html";
+import { VARIANTES, variantePara, mensagemPara } from "./mensagens.js";
 
 const NICHOS = [
   "barbearia", "confeitaria bolos", "restaurante", "sorveteria",
@@ -50,6 +51,8 @@ async function garantirSchema(env) {
       bairro TEXT NOT NULL, ultima_execucao TEXT, resultados INTEGER)`),
     env.DB.prepare(`INSERT OR IGNORE INTO uso (mes, requisicoes) VALUES ('2026-11', 239)`),
   ]);
+  // Coluna da variante da mensagem (teste A/B); ignora erro se já existir.
+  try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN variante TEXT").run(); } catch {}
   schemaPronto = true;
 }
 
@@ -84,16 +87,6 @@ function situacaoSite(url) {
 function numeroWhatsapp(telInt) {
   const n = (telInt || "").replace(/\D/g, "");
   return n.startsWith("55") && n.length === 13 ? n : "";
-}
-
-function montarMensagem(env, nome, nota, nAval, situacao, nicho) {
-  const elogio = nota && nAval
-    ? ` Vi que vocês têm nota ${nota} com ${nAval} avaliações no Google, parabéns!` : "";
-  const falta = situacao === 0 ? "ainda não têm um site" : "usam só a rede social como página";
-  return `Olá, tudo bem? Meu nome é ${env.SEU_NOME}.${elogio} ` +
-    `Percebi que a ${nome} ${falta}. Eu crio sites simples e rápidos para ` +
-    `${nicho}, com botão de WhatsApp, cardápio/serviços e localização no Google, ` +
-    `pra quem te encontra virar cliente. Posso te mostrar um exemplo sem compromisso?`;
 }
 
 async function buscarPagina(env, texto, token) {
@@ -143,7 +136,7 @@ async function executarBusca(env, b, orcamento) {
         whatsapp: numeroWhatsapp(p.internationalPhoneNumber), nota: p.rating ?? null,
         avaliacoes: nAval, endereco: p.formattedAddress || "",
         google_maps: (p.googleMapsUri || "").split("&")[0],
-        mensagem: montarMensagem(env, nome, p.rating, nAval, sit, b.nicho),
+        mensagem: "",
       });
     }
     token = dados.nextPageToken;
@@ -233,13 +226,18 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
 
-function csv(rows) {
+const varianteDe = (r) => r.variante || variantePara(r.id);
+const textoDe = (env, r) => mensagemPara(env, r, varianteDe(r));
+
+function csv(env, rows) {
   const cols = ["nicho", "bairro", "empresa", "situacao", "link_atual", "telefone", "nota",
-    "avaliacoes", "endereco", "google_maps", "mensagem", "whatsapp", "status", "obs"];
+    "avaliacoes", "endereco", "google_maps", "variante", "mensagem", "whatsapp", "status", "obs"];
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const linhas = rows.map((r) => cols.map((c) => {
     if (c === "situacao") return esc(r.situacao === 0 ? "sem site" : "só rede social/link");
-    if (c === "whatsapp") return esc(r.whatsapp ? `https://wa.me/${r.whatsapp}?text=${encodeURIComponent(r.mensagem)}` : "");
+    if (c === "variante") return esc(varianteDe(r));
+    if (c === "mensagem") return esc(textoDe(env, r));
+    if (c === "whatsapp") return esc(r.whatsapp ? `https://wa.me/${r.whatsapp}?text=${encodeURIComponent(textoDe(env, r))}` : "");
     return esc(r[c]);
   }).join(";"));
   return "﻿" + cols.join(";") + "\n" + linhas.join("\n");
@@ -252,7 +250,7 @@ async function api(req, env, url) {
     return json(results.map((r) => ({
       id: r.id, n: r.nicho, b: r.bairro, e: r.empresa, s: r.situacao, l: r.link_atual,
       t: r.telefone, w: r.whatsapp, r: r.nota, a: r.avaliacoes, end: r.endereco,
-      m: r.google_maps, msg: r.mensagem, c: r.criado_em,
+      m: r.google_maps, msg: textoDe(env, r), v: varianteDe(r), c: r.criado_em,
       status: r.status, obs: r.obs, upd: r.atualizado_em,
     })));
   }
@@ -266,10 +264,14 @@ async function api(req, env, url) {
     }
     const ts = agora();
     const r = await env.DB.prepare(
-      `UPDATE leads SET status = COALESCE(?1, status), obs = COALESCE(?2, obs), atualizado_em = ?3
-       WHERE id = ?4`).bind(status ?? null, obs ?? null, ts, id).run();
+      `UPDATE leads SET status = COALESCE(?1, status), obs = COALESCE(?2, obs), atualizado_em = ?3,
+         variante = CASE WHEN ?1 IS NOT NULL AND ?1 <> 'novo' THEN COALESCE(variante, ?5) ELSE variante END
+       WHERE id = ?4`).bind(status ?? null, obs ?? null, ts, id, variantePara(id)).run();
     if (!r.meta.changes) return json({ erro: "Lead não encontrado" }, 404);
     return json({ ok: true, upd: ts });
+  }
+  if (url.pathname === "/api/variantes" && req.method === "GET") {
+    return json(VARIANTES);
   }
   if (url.pathname === "/api/uso" && req.method === "GET") {
     const uso = await env.DB.prepare("SELECT requisicoes FROM uso WHERE mes = ?1").bind(mesAtual()).first();
@@ -300,7 +302,7 @@ async function api(req, env, url) {
   }
   if (url.pathname === "/leads.csv" && req.method === "GET") {
     const { results } = await env.DB.prepare("SELECT * FROM leads ORDER BY avaliacoes DESC").all();
-    return new Response(csv(results), { headers: {
+    return new Response(csv(env, results), { headers: {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": 'attachment; filename="leads_sem_site.csv"',
     } });

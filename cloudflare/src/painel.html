@@ -74,6 +74,18 @@ header p{margin:4px 0 0;color:var(--muted);max-width:62ch}
 .hrow .v{font-family:var(--mono);font-size:.85rem;text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin:0}
 
+.ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.abcard{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.abcard.best{border-color:var(--wa)}
+.abcard header{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap}
+.abcard .letra{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--accent)}
+.abcard .desc{font-size:.8rem;color:var(--muted)}
+.abcard .taxa{font-family:var(--mono);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.abcard .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.abcard .bar>div{height:100%;background:var(--accent)}
+.abcard dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 12px;margin:0;font-size:.8rem}
+.abcard dt{color:var(--muted)} .abcard dd{margin:0;font-family:var(--mono);text-align:right}
+.vchip{font-family:var(--mono);font-size:.72rem;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px}
 .placa{display:inline-block;background:var(--placa);color:var(--placa-ink);font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1.5px solid var(--placa-ink);box-shadow:0 0 0 1.5px var(--placa)}
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -109,6 +121,7 @@ select.status{font:inherit;font-size:.82rem;border-radius:8px;padding:6px 8px;bo
 .empty{padding:28px;text-align:center;color:var(--muted)}
 
 @media (max-width:860px){
+  .ab{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .charts{grid-template-columns:minmax(0,1fr)}
   .funnel{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -144,6 +157,12 @@ select.status{font:inherit;font-size:.82rem;border-radius:8px;padding:6px 8px;bo
   <section class="panel" aria-label="Funil">
     <div class="panel-head"><h2>Funil de contato</h2><span class="muted" style="font-size:.8rem">Clique numa etapa para filtrar a lista</span></div>
     <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="panel" aria-label="Teste de mensagens">
+    <div class="panel-head"><h2>Teste de mensagens</h2><span class="muted" style="font-size:.8rem">Cada lead recebe a versão A, B ou C. Taxa de resposta = respostas ÷ contatados.</span></div>
+    <div class="ab" id="ab"></div>
+    <p class="note" id="abNota"></p>
   </section>
 
   <section class="charts">
@@ -247,6 +266,7 @@ function leadHTML(l){
         <span class="placa">${esc(l.b)}</span><span>${esc(l.n)}</span>
         <span class="stars">★ ${l.r??"–"}</span><span class="num">${fmt(l.a)} avaliações</span>
         <span class="pill s${l.s}">${l.s===0?"sem site":"só rede social"}</span>
+        ${l.v?`<span class="vchip" title="Versão da mensagem">msg ${esc(l.v)}</span>`:""}
         ${l.t?`<span class="tel">${esc(l.t)}</span>`:`<span>sem telefone</span>`}
       </div>
     </div>
@@ -281,7 +301,27 @@ function renderList(){
   if(F.s!=="")chips.push(["s",F.s==="0"?"sem site":"só rede social"]);if(F.wa)chips.push(["wa","com WhatsApp"]);
   $("chips").innerHTML=chips.map(([k,v])=>`<button class="chip" data-k="${k}">${esc(v)} ✕</button>`).join("")+(chips.length>1?`<button class="chip" data-k="all">Limpar filtros</button>`:"");
 }
-function refresh(){renderSummary();hbars($("chNicho"),"n","n");hbars($("chBairro"),"b","b");renderList()}
+let VARIANTES={};
+const RESPONDEU=["respondeu","interessado","fechado","sem_interesse"];
+function renderAB(){
+  const letras=Object.keys(VARIANTES).length?Object.keys(VARIANTES):[...new Set(LEADS.map(l=>l.v).filter(Boolean))].sort();
+  const g=Object.fromEntries(letras.map(v=>[v,{env:0,resp:0,win:0}]));
+  LEADS.forEach(l=>{const st=stOf(l.id);if(st==="novo"||!g[l.v])return;const x=g[l.v];x.env++;if(RESPONDEU.includes(st))x.resp++;if(st==="interessado"||st==="fechado")x.win++});
+  const taxa=x=>x.env?x.resp/x.env:0;
+  const comDados=letras.filter(v=>g[v].env>=20);
+  const best=comDados.length>1?comDados.reduce((a,b)=>taxa(g[b])>taxa(g[a])?b:a):null;
+  $("ab").innerHTML=letras.map(v=>{const x=g[v],t=taxa(x);return `<div class="abcard${v===best?" best":""}">
+    <header><span class="letra">${esc(v)}</span><span class="desc">${esc(VARIANTES[v]||"")}</span></header>
+    <span class="taxa">${x.env?Math.round(t*100)+"%":"–"}</span>
+    <div class="bar"><div style="width:${t*100}%"></div></div>
+    <dl><dt>Contatados</dt><dd>${fmt(x.env)}</dd><dt>Responderam</dt><dd>${fmt(x.resp)}</dd><dt>Interessados / fechados</dt><dd>${fmt(x.win)}</dd></dl>
+  </div>`}).join("");
+  const min=Math.min(...letras.map(v=>g[v].env));
+  $("abNota").textContent=min<20
+    ?`Ainda é cedo para comparar: espere ao menos 20 contatos por versão (a menor tem ${min}). Marque "Respondeu" assim que alguém responder, mesmo que seja um não.`
+    :(best?`A versão ${best} está respondendo melhor até agora.`:"");
+}
+function refresh(){renderSummary();renderAB();hbars($("chNicho"),"n","n");hbars($("chBairro"),"b","b");renderList()}
 
 /* ---------- gravação ---------- */
 async function save(id,patch){
@@ -353,6 +393,7 @@ async function carregarUso(){
   }catch(e){$("usoNota").textContent="Uso da API indisponível no momento."}
 }
 (async()=>{
+  try{VARIANTES=await (await fetch("api/variantes",{cache:"no-store"})).json()}catch(e){}
   await carregar(true);carregarUso();
   // sincroniza com o que a equipe mudou a cada minuto
   setInterval(()=>{if(!document.hidden)carregar(false)},60000);

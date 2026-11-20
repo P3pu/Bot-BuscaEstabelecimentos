@@ -43,3 +43,10 @@ curl -u x:SUA_SENHA -H 'Content-Type: application/json' \
 
 Testar localmente: crie `cloudflare/.dev.vars` com `PAINEL_SENHA=...` e `GOOGLE_API_KEY=...`, depois `cd cloudflare && npm run dev`
 e dispare o cron em `http://localhost:8787/__scheduled`.
+
+### Mensagens e teste A/B
+
+Os textos ficam em `cloudflare/src/mensagens.js`, com três versões (A, B e C) adaptadas por nicho
+e por situação (sem site / só rede social). Cada lead recebe uma versão fixa, e ela é gravada quando
+o status sai de "A contatar". O painel mostra a taxa de resposta de cada versão.
+Para testar um texto novo, crie uma letra nova em vez de editar uma já usada.
