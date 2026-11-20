@@ -1,0 +1,290 @@
+// Bot de prospecção no Cloudflare Workers.
+//  - scheduled(): roda pelo Cron, busca empresas sem site e grava no D1,
+//    respeitando um teto mensal de requisições (para não gerar cobrança).
+//  - fetch(): serve o painel (protegido por senha) e a API que ele usa.
+
+import PAINEL from "./painel.html";
+
+const NICHOS = [
+  "barbearia", "confeitaria bolos", "restaurante", "sorveteria",
+  "salão de beleza", "pet shop", "lanchonete", "padaria",
+];
+const BAIRROS = [
+  "Tatuapé", "Mooca", "Santana", "Pinheiros", "Vila Mariana",
+  "Itaquera", "Penha", "Butantã", "Lapa", "Santo Amaro",
+];
+
+const URL_PLACES = "https://places.googleapis.com/v1/places:searchText";
+const CAMPOS = [
+  "places.id", "places.displayName", "places.formattedAddress",
+  "places.nationalPhoneNumber", "places.internationalPhoneNumber",
+  "places.websiteUri", "places.rating", "places.userRatingCount",
+  "places.googleMapsUri", "places.businessStatus", "nextPageToken",
+].join(",");
+const NAO_E_SITE = ["instagram.com", "facebook.com", "linktr.ee", "wa.me",
+  "whatsapp.com", "ifood.com.br", "tiktok.com", "linkr.bio"];
+const STATUS_VALIDOS = ["novo", "contatado", "respondeu", "interessado", "fechado", "sem_interesse"];
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const mesAtual = () => new Date().toISOString().slice(0, 7);
+const agora = () => new Date().toISOString();
+
+class LimiteAtingido extends Error {}
+class CotaGoogle extends Error {}
+
+// ---------------------------------------------------------------- uso / limite
+
+// Reserva 1 requisição no contador do mês ANTES de chamar o Google.
+// Atômico: só incrementa se ainda estiver abaixo do teto.
+async function reservarRequisicao(env) {
+  const limite = Number(env.LIMITE_REQUISICOES_MES);
+  const row = await env.DB.prepare(
+    `INSERT INTO uso (mes, requisicoes) VALUES (?1, 1)
+     ON CONFLICT(mes) DO UPDATE SET requisicoes = requisicoes + 1
+     WHERE requisicoes < ?2
+     RETURNING requisicoes`
+  ).bind(mesAtual(), limite).first();
+  if (!row || row.requisicoes > limite) {
+    throw new LimiteAtingido(`Teto mensal de ${limite} requisições atingido`);
+  }
+}
+
+// ---------------------------------------------------------------- busca
+
+function situacaoSite(url) {
+  if (!url) return 0;
+  if (NAO_E_SITE.some((d) => url.toLowerCase().includes(d))) return 1;
+  return null; // tem site de verdade
+}
+
+function numeroWhatsapp(telInt) {
+  const n = (telInt || "").replace(/\D/g, "");
+  return n.startsWith("55") && n.length === 13 ? n : "";
+}
+
+function montarMensagem(env, nome, nota, nAval, situacao, nicho) {
+  const elogio = nota && nAval
+    ? ` Vi que vocês têm nota ${nota} com ${nAval} avaliações no Google, parabéns!` : "";
+  const falta = situacao === 0 ? "ainda não têm um site" : "usam só a rede social como página";
+  return `Olá, tudo bem? Meu nome é ${env.SEU_NOME}.${elogio} ` +
+    `Percebi que a ${nome} ${falta}. Eu crio sites simples e rápidos para ` +
+    `${nicho}, com botão de WhatsApp, cardápio/serviços e localização no Google, ` +
+    `pra quem te encontra virar cliente. Posso te mostrar um exemplo sem compromisso?`;
+}
+
+async function buscarPagina(env, texto, token) {
+  await reservarRequisicao(env);
+  const corpo = { textQuery: texto, languageCode: "pt-BR", regionCode: "BR" };
+  if (token) corpo.pageToken = token;
+  const r = await fetch(URL_PLACES, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": env.GOOGLE_API_KEY,
+      "X-Goog-FieldMask": CAMPOS,
+    },
+    body: JSON.stringify(corpo),
+  });
+  if (r.status === 429) throw new CotaGoogle("Cota diária do Google esgotada");
+  if (!r.ok) throw new Error(`Places API ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  return r.json();
+}
+
+function idDoLugar(p) {
+  const cid = /cid=(\d+)/.exec(p.googleMapsUri || "");
+  return cid ? cid[1] : p.id;
+}
+
+async function executarBusca(env, b, orcamento) {
+  const texto = `${b.nicho} em ${b.bairro}, ${env.CIDADE}`;
+  const minAval = Number(env.MIN_AVALIACOES);
+  const leads = [];
+  let token = null, paginas = 0, total = 0;
+  do {
+    if (orcamento.restante <= 0) break;
+    orcamento.restante--;
+    const dados = await buscarPagina(env, texto, token);
+    paginas++;
+    for (const p of dados.places || []) {
+      total++;
+      if ((p.businessStatus || "OPERATIONAL") !== "OPERATIONAL") continue;
+      const sit = situacaoSite(p.websiteUri);
+      if (sit === null) continue;
+      const nAval = p.userRatingCount || 0;
+      if (nAval < minAval) continue;
+      const nome = p.displayName?.text || "";
+      leads.push({
+        id: idDoLugar(p), nicho: b.nicho, bairro: b.bairro, empresa: nome, situacao: sit,
+        link_atual: p.websiteUri || "", telefone: p.nationalPhoneNumber || "",
+        whatsapp: numeroWhatsapp(p.internationalPhoneNumber), nota: p.rating ?? null,
+        avaliacoes: nAval, endereco: p.formattedAddress || "",
+        google_maps: (p.googleMapsUri || "").split("&")[0],
+        mensagem: montarMensagem(env, nome, p.rating, nAval, sit, b.nicho),
+      });
+    }
+    token = dados.nextPageToken;
+    if (token) await sleep(2000); // o token demora para ficar válido
+  } while (token && paginas < 3);
+  return { leads, total, completa: !token };
+}
+
+async function salvarLeads(env, leads) {
+  if (!leads.length) return;
+  const ts = agora();
+  const stmt = env.DB.prepare(
+    `INSERT INTO leads (id, nicho, bairro, empresa, situacao, link_atual, telefone, whatsapp,
+                        nota, avaliacoes, endereco, google_maps, mensagem, criado_em)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)
+     ON CONFLICT(id) DO UPDATE SET
+       telefone = excluded.telefone, whatsapp = excluded.whatsapp,
+       nota = excluded.nota, avaliacoes = excluded.avaliacoes,
+       link_atual = excluded.link_atual, situacao = excluded.situacao`
+  );
+  await env.DB.batch(leads.map((l) => stmt.bind(
+    l.id, l.nicho, l.bairro, l.empresa, l.situacao, l.link_atual, l.telefone, l.whatsapp,
+    l.nota, l.avaliacoes, l.endereco, l.google_maps, l.mensagem, ts)));
+}
+
+async function garantirFila(env) {
+  const stmt = env.DB.prepare(
+    "INSERT OR IGNORE INTO buscas (consulta, nicho, bairro) VALUES (?1, ?2, ?3)");
+  const linhas = [];
+  for (const n of NICHOS) for (const b of BAIRROS) linhas.push(stmt.bind(`${n}|${b}`, n, b));
+  await env.DB.batch(linhas);
+}
+
+export async function rodarProspeccao(env) {
+  const log = [];
+  if (!env.GOOGLE_API_KEY) return ["GOOGLE_API_KEY não configurada; nada feito."];
+  await garantirFila(env);
+  const dias = Number(env.DIAS_PARA_REPETIR);
+  const corte = new Date(Date.now() - dias * 864e5).toISOString();
+  const { results: fila } = await env.DB.prepare(
+    `SELECT consulta, nicho, bairro FROM buscas
+     WHERE ultima_execucao IS NULL OR ultima_execucao < ?1
+     ORDER BY ultima_execucao IS NOT NULL, ultima_execucao LIMIT 20`
+  ).bind(corte).all();
+  const orcamento = { restante: Number(env.LIMITE_REQUISICOES_EXECUCAO) };
+  let novos = 0;
+  for (const b of fila) {
+    if (orcamento.restante <= 0) break;
+    try {
+      const r = await executarBusca(env, b, orcamento);
+      const antes = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
+      await salvarLeads(env, r.leads);
+      const depois = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
+      novos += depois.c - antes.c;
+      // Só marca como feita se percorreu todas as páginas; senão tenta de novo amanhã.
+      if (r.completa) {
+        await env.DB.prepare("UPDATE buscas SET ultima_execucao = ?1, resultados = ?2 WHERE consulta = ?3")
+          .bind(agora(), r.total, b.consulta).run();
+      }
+      log.push(`${b.nicho} em ${b.bairro}: ${r.leads.length} leads${r.completa ? "" : " (parcial)"}`);
+    } catch (e) {
+      log.push(`${b.nicho} em ${b.bairro}: ${e.message}`);
+      if (e instanceof LimiteAtingido || e instanceof CotaGoogle) break;
+    }
+  }
+  const uso = await env.DB.prepare("SELECT requisicoes FROM uso WHERE mes = ?1").bind(mesAtual()).first();
+  log.push(`Leads novos: ${novos}. Requisições no mês: ${uso?.requisicoes ?? 0}/${env.LIMITE_REQUISICOES_MES}`);
+  return log;
+}
+
+// ---------------------------------------------------------------- painel / API
+
+function autorizado(req, env) {
+  if (!env.PAINEL_SENHA) return false;
+  const h = req.headers.get("Authorization") || "";
+  if (!h.startsWith("Basic ")) return false;
+  let senha = "";
+  try { senha = atob(h.slice(6)).split(":").slice(1).join(":"); } catch { return false; }
+  const a = new TextEncoder().encode(senha), b = new TextEncoder().encode(env.PAINEL_SENHA);
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
+  return d === 0;
+}
+
+const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
+  status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+});
+
+function csv(rows) {
+  const cols = ["nicho", "bairro", "empresa", "situacao", "link_atual", "telefone", "nota",
+    "avaliacoes", "endereco", "google_maps", "mensagem", "whatsapp", "status", "obs"];
+  const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const linhas = rows.map((r) => cols.map((c) => {
+    if (c === "situacao") return esc(r.situacao === 0 ? "sem site" : "só rede social/link");
+    if (c === "whatsapp") return esc(r.whatsapp ? `https://wa.me/${r.whatsapp}?text=${encodeURIComponent(r.mensagem)}` : "");
+    return esc(r[c]);
+  }).join(";"));
+  return "﻿" + cols.join(";") + "\n" + linhas.join("\n");
+}
+
+async function api(req, env, url) {
+  if (url.pathname === "/api/leads" && req.method === "GET") {
+    const { results } = await env.DB.prepare(
+      "SELECT * FROM leads ORDER BY avaliacoes DESC").all();
+    return json(results.map((r) => ({
+      id: r.id, n: r.nicho, b: r.bairro, e: r.empresa, s: r.situacao, l: r.link_atual,
+      t: r.telefone, w: r.whatsapp, r: r.nota, a: r.avaliacoes, end: r.endereco,
+      m: r.google_maps, msg: r.mensagem, c: r.criado_em,
+      status: r.status, obs: r.obs, upd: r.atualizado_em,
+    })));
+  }
+  if (url.pathname === "/api/status" && req.method === "POST") {
+    let body;
+    try { body = await req.json(); } catch { return json({ erro: "JSON inválido" }, 400); }
+    const { id, status, obs } = body || {};
+    if (typeof id !== "string" || (status !== undefined && !STATUS_VALIDOS.includes(status))
+      || (obs !== undefined && (typeof obs !== "string" || obs.length > 2000))) {
+      return json({ erro: "Dados inválidos" }, 400);
+    }
+    const ts = agora();
+    const r = await env.DB.prepare(
+      `UPDATE leads SET status = COALESCE(?1, status), obs = COALESCE(?2, obs), atualizado_em = ?3
+       WHERE id = ?4`).bind(status ?? null, obs ?? null, ts, id).run();
+    if (!r.meta.changes) return json({ erro: "Lead não encontrado" }, 404);
+    return json({ ok: true, upd: ts });
+  }
+  if (url.pathname === "/api/uso" && req.method === "GET") {
+    const uso = await env.DB.prepare("SELECT requisicoes FROM uso WHERE mes = ?1").bind(mesAtual()).first();
+    const f = await env.DB.prepare(
+      "SELECT COUNT(*) total, SUM(ultima_execucao IS NOT NULL) feitas FROM buscas").first();
+    return json({
+      mes: mesAtual(), requisicoes: uso?.requisicoes ?? 0,
+      limite: Number(env.LIMITE_REQUISICOES_MES),
+      buscas_total: f?.total ?? 0, buscas_feitas: f?.feitas ?? 0,
+    });
+  }
+  if (url.pathname === "/leads.csv" && req.method === "GET") {
+    const { results } = await env.DB.prepare("SELECT * FROM leads ORDER BY avaliacoes DESC").all();
+    return new Response(csv(results), { headers: {
+      "Content-Type": "text/csv; charset=utf-8",
+      "Content-Disposition": 'attachment; filename="leads_sem_site.csv"',
+    } });
+  }
+  return null;
+}
+
+export default {
+  async fetch(req, env) {
+    if (!autorizado(req, env)) {
+      return new Response("Acesso restrito", {
+        status: 401, headers: { "WWW-Authenticate": 'Basic realm="Prospeccao", charset="UTF-8"' },
+      });
+    }
+    const url = new URL(req.url);
+    if (url.pathname === "/" ) {
+      return new Response(PAINEL, { headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:",
+      } });
+    }
+    const r = await api(req, env, url);
+    return r || new Response("Não encontrado", { status: 404 });
+  },
+
+  async scheduled(_evt, env, ctx) {
+    ctx.waitUntil(rodarProspeccao(env).then((log) => console.log(log.join("\n"))));
+  },
+};

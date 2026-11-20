@@ -10,3 +10,9 @@ uso_api.json
 # Python
 __pycache__/
 *.pyc
+
+# Cloudflare
+cloudflare/node_modules/
+cloudflare/.wrangler/
+cloudflare/importacao.sql
+cloudflare/.dev.vars

@@ -16,3 +16,34 @@ O resultado sai em `leads_sem_site.csv` (ignorado pelo git).
 A busca com telefone/site usa o SKU *Enterprise* da Places API, que tem 1.000 chamadas grátis por mês.
 O bot conta cada requisição em `uso_api.json` e para sozinho ao chegar em `LIMITE_REQUISICOES_MES` (800).
 Recomenda-se também limitar a cota diária no Google Cloud Console.
+
+## Versão automática (Cloudflare Workers)
+
+A pasta `cloudflare/` tem o bot rodando sozinho na Cloudflare:
+
+- **Cron diário** (06:00 em São Paulo) faz até 30 requisições por dia, percorrendo as buscas nicho × bairro que ainda não foram feitas (ou feitas há mais de 30 dias).
+- **Teto mensal** de 800 requisições guardado no D1, com reserva atômica antes de cada chamada. Se o Google responder 429 (cota diária), a execução para.
+- **Painel** em `/` (protegido por senha) com gráficos, funil e status de contato compartilhado. Exportação em `/leads.csv`.
+
+### Deploy
+
+```bash
+cd cloudflare
+npm install
+npx wrangler login
+npx wrangler d1 create prospeccao          # copie o database_id para o wrangler.toml
+npm run db:schema
+npx wrangler secret put GOOGLE_API_KEY
+npx wrangler secret put PAINEL_SENHA        # senha do painel (qualquer usuário)
+npm run deploy
+```
+
+Para levar os leads já coletados e o uso do mês para o D1:
+
+```bash
+python3 cloudflare/scripts/gerar_importacao.py
+cd cloudflare && npx wrangler d1 execute prospeccao --remote --file importacao.sql
+```
+
+Testar localmente: crie `cloudflare/.dev.vars` com `PAINEL_SENHA=...` e `GOOGLE_API_KEY=...`, depois `npm run dev`
+e dispare o cron em `http://localhost:8787/__scheduled`.

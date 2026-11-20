@@ -1,0 +1,32 @@
+name = "bot-busca-estabelecimentos"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Roda todo dia às 09:00 UTC (06:00 em São Paulo).
+[triggers]
+crons = ["0 9 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prospeccao"
+database_id = "COLE_AQUI_O_ID_DO_D1"   # saída de: npx wrangler d1 create prospeccao
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+CIDADE = "São Paulo, SP"
+SEU_NOME = "Pedro"
+MIN_AVALIACOES = "10"
+# Teto mensal de requisições. O SKU Enterprise tem 1.000 grátis/mês; 800 deixa folga.
+LIMITE_REQUISICOES_MES = "800"
+# Teto por execução diária (o plano grátis permite 50 subrequests por execução).
+LIMITE_REQUISICOES_EXECUCAO = "30"
+# Depois de quantos dias uma busca já feita pode ser repetida.
+DIAS_PARA_REPETIR = "30"
+
+# Segredos (não ficam neste arquivo):
+#   npx wrangler secret put GOOGLE_API_KEY
+#   npx wrangler secret put PAINEL_SENHA
