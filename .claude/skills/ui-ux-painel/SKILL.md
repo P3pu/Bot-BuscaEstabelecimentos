@@ -35,7 +35,14 @@ e registra o status. **Toda mudança deve deixar esse ciclo — achar → contat
 - **Fontes**: `--display` (Archivo) para títulos, `--body` (Inter) para texto, `--mono` (IBM Plex Mono) para
   números com `font-variant-numeric:tabular-nums`.
 - **Identidade**: o bairro aparece como placa de rua azul de SP (`.placa`). Preserve esse detalhe.
-- **Ordem da página**: cabeçalho → números (clicáveis, filtram a lista) → aviso de acompanhamento → **Fila de contato**
+- **Estilo de jogo (pedido do usuário)**: cartões e botões "2D" — borda de 2px, cantos 12–16px e sombra sólida
+  embaixo (`box-shadow:0 4px 0 var(--btn-edge)`) que some com `translateY(4px)` no `:active`. Cores de borda/sombra:
+  `--btn-edge`, `--edge-card`, `--wa-edge`, `--gold`/`--gold-edge` (conquistas, acompanhamento), `--xp`/`--xp-edge`
+  (nível e XP). Campos de texto ficam "afundados" (`--sunk` + sombra interna). Elemento novo segue esse padrão.
+- **Gamificação**: cartão de progresso no topo (nível, barra de XP, missão do dia com meta ajustável em
+  `localStorage`, sequência de dias, conquistas). O XP é **calculado do status atual dos leads** (`estatisticas()`),
+  nunca guardado à parte. Ao ganhar XP, use `foto()` antes de salvar e `comemorar(antes, texto)` depois.
+- **Ordem da página**: cabeçalho → progresso (jogo) → números (clicáveis, filtram a lista) → aviso de acompanhamento → **Fila de contato**
   → "Resultados" recolhível (funil, teste A/B, gráficos). A fila fica no alto porque é o que se usa todo dia.
 - **Cartão do lead**: faixa à esquerda com a cor do status (`--stc`); nome + nota/avaliações na 1ª linha; placa,
   nicho e situação na 2ª; ações numa linha só (no celular: status, WhatsApp, detalhes — Maps vai para os detalhes).

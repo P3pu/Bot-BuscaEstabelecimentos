@@ -15,6 +15,7 @@
   --placa:#1d4f9a; --placa-ink:#ffffff; --accent:#1d4f9a; --accent-soft:#e3ebf7;
   --s0:#1d4f9a; --s1:#9aa9c2;
   --wa:#1a8f4c; --wa-ink:#ffffff; --hl:#fde68a;
+  --btn:#ffffff; --btn-edge:#c3ccda; --edge-card:#cfd7e3; --wa-edge:#0f6b37; --gold:#e0a21a; --gold-edge:#8a6206; --xp:#6b4ce6; --xp-edge:#3f2a9e; --sunk:#e8edf4;
   --st-novo:#8a94a6; --st-cont:#2f6fd6; --st-resp:#c98a12; --st-int:#7a4fd1; --st-fech:#1a8f4c; --st-nao:#b5473a;
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -24,12 +25,12 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f1520; --surface:#172030; --ink:#e7ecf4; --muted:#97a3b8; --line:#28344a;
   --placa:#2c63b8; --accent:#7fa8ec; --accent-soft:#1d2c45; --s0:#5d8fe0; --s1:#4a5870;
-  --wa:#2fb36a; --hl:#6b5413; --st-novo:#7d889c; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
+  --wa:#2fb36a; --hl:#6b5413; --btn:#22304a; --btn-edge:#0a0f18; --edge-card:#0a0f18; --wa-edge:#14713d; --gold:#f2b632; --gold-edge:#8f6408; --xp:#8b6cff; --xp-edge:#4a32b8; --sunk:#0f1520; --st-novo:#7d889c; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1520; --surface:#172030; --ink:#e7ecf4; --muted:#97a3b8; --line:#28344a;
   --placa:#2c63b8; --accent:#7fa8ec; --accent-soft:#1d2c45; --s0:#5d8fe0; --s1:#4a5870;
-  --wa:#2fb36a; --hl:#6b5413; --st-novo:#7d889c; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
+  --wa:#2fb36a; --hl:#6b5413; --btn:#22304a; --btn-edge:#0a0f18; --edge-card:#0a0f18; --wa-edge:#14713d; --gold:#f2b632; --gold-edge:#8f6408; --xp:#8b6cff; --xp-edge:#4a32b8; --sunk:#0f1520; --st-novo:#7d889c; --st-cont:#5d8fe0; --st-resp:#e0a83a; --st-int:#a07de8; --st-fech:#2fb36a; --st-nao:#e07466;
   color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -153,6 +154,74 @@ select.status{font:inherit;font-size:.82rem;border-radius:8px;padding:6px 8px;bo
 .results>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .rbody{display:flex;flex-direction:column;gap:28px;margin-top:16px}
 
+/* ===== camada "jogo": cartões e botões 2D com borda grossa e sombra sólida que afunda ao clicar ===== */
+.panel,.kpi,.fubox{border:2px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--edge-card)}
+.fubox{border-color:var(--gold);box-shadow:0 6px 0 var(--gold-edge)}
+.kpi{transition:transform .07s,box-shadow .07s}
+.kpi:hover{border-color:var(--accent)}
+.kpi:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge-card)}
+.kpi.sel{border-color:var(--accent);box-shadow:0 6px 0 var(--xp-edge);background:var(--accent-soft)}
+.btn,.chip,.fstep,select.status,.filters select{font-family:var(--display);font-weight:700;letter-spacing:.01em;border:2px solid var(--btn-edge);background:var(--btn);color:var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--btn-edge);transition:transform .07s,box-shadow .07s,filter .1s}
+.btn{padding:7px 12px}
+.btn:hover,.chip:hover,.fstep:hover{border-color:var(--btn-edge);filter:brightness(1.15)}
+.btn:active,.chip:active,.fstep:active,.kpi:active{transform:translateY(4px);box-shadow:0 0 0 var(--btn-edge)}
+.btn.wa{background:var(--wa);border-color:var(--wa-edge);box-shadow:0 4px 0 var(--wa-edge);color:#fff}
+.btn.fu{background:var(--gold);border-color:var(--gold-edge);box-shadow:0 4px 0 var(--gold-edge);color:#1d1400}
+.chip{background:var(--accent-soft);color:var(--accent);font-size:.78rem;padding:3px 12px;box-shadow:0 3px 0 var(--btn-edge)}
+.fstep{background:var(--btn)}
+.fstep.sel{background:var(--accent-soft);border-color:var(--accent)}
+.fstep .bar,.abcard .bar,.hrow .track{border-radius:99px;height:10px;box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+.hrow .track{height:14px}
+select.status{font-size:.82rem}
+.filters input[type=search]{border:2px solid var(--btn-edge);border-radius:12px;background:var(--sunk);box-shadow:inset 0 3px 0 rgba(0,0,0,.22);font-weight:500}
+.abcard{border:2px solid var(--line);border-radius:12px;box-shadow:0 4px 0 var(--edge-card)}
+.abcard.best{border-color:var(--wa);box-shadow:0 4px 0 var(--wa-edge)}
+.fupill{background:var(--gold);color:#1d1400;font-family:var(--display);font-weight:700}
+.lead{transition:background .1s}
+.lead:hover{background:color-mix(in srgb,var(--surface) 92%,var(--ink))}
+.toast{font-family:var(--display);font-weight:700;background:var(--btn);color:var(--ink);border:2px solid var(--btn-edge);box-shadow:0 4px 0 var(--btn-edge);border-radius:12px;padding:10px 16px}
+.toast.xp{background:var(--xp);color:#fff;border-color:var(--xp-edge);box-shadow:0 4px 0 var(--xp-edge)}
+.toast.gold{background:var(--gold);color:#1d1400;border-color:var(--gold-edge);box-shadow:0 4px 0 var(--gold-edge)}
+
+/* cartão de progresso */
+.game{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.6fr);gap:14px 20px;align-items:center;background:var(--surface);border:2px solid var(--xp);border-radius:18px;box-shadow:0 6px 0 var(--xp-edge);padding:18px 20px}
+.g-lvl{display:flex;align-items:center;gap:14px;min-width:0}
+.lvl-badge{flex:none;width:68px;height:68px;border-radius:16px;background:var(--xp);border:2px solid var(--xp-edge);box-shadow:0 4px 0 var(--xp-edge);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1}
+.lvl-badge span{font-size:.6rem;font-weight:800;letter-spacing:.1em;opacity:.85}
+.lvl-badge b{font-size:1.9rem;font-weight:800}
+.g-xp{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.g-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.g-row>b{font-family:var(--display);font-size:1.05rem}
+.xpbar{height:16px;border-radius:99px;background:var(--sunk);border:2px solid var(--btn-edge);overflow:hidden;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.xpbar>div{height:100%;background:var(--xp);border-radius:99px;box-shadow:inset 0 -3px 0 var(--xp-edge)}
+.g-meta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.meta-ctl{display:flex;align-items:center;gap:8px}
+.btn.mini{width:30px;height:30px;padding:0;justify-content:center;font-size:1rem;border-radius:10px;box-shadow:0 3px 0 var(--btn-edge)}
+.segs{display:flex;gap:4px;height:16px}
+.segs i{flex:1;border-radius:5px;background:var(--sunk);border:2px solid var(--btn-edge)}
+.segs i.on{background:var(--wa);border-color:var(--wa-edge)}
+.segs.done i.on{background:var(--gold);border-color:var(--gold-edge)}
+.g-sub{font-size:.8rem;color:var(--muted)}
+.g-streak{display:flex;align-items:center;gap:10px;justify-self:end}
+.g-streak svg{width:40px;height:40px;color:var(--muted)}
+.g-streak.on svg{color:var(--gold);fill:color-mix(in srgb,var(--gold) 35%,transparent)}
+.g-streak b{font-family:var(--display);font-size:1.6rem;font-weight:800;display:block;line-height:1}
+.g-badges{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--line);padding-top:14px}
+.g-badges{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);border:2px solid var(--gold-edge);box-shadow:0 3px 0 var(--gold-edge);color:#1d1400;cursor:help}
+.badge svg{width:18px;height:18px}
+.badge.off{background:var(--sunk);border-color:var(--btn-edge);box-shadow:0 3px 0 var(--btn-edge);color:var(--muted);opacity:.7}
+.g-next{font-size:.8rem;color:var(--muted);margin-left:auto}
+.g-next b{color:var(--ink);font-family:var(--display)}
+@media (prefers-reduced-motion:no-preference){
+  .toast:not([hidden]){animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+  .xpbar>div{transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+}
+@keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+@media (max-width:860px){.game{grid-template-columns:minmax(0,1fr) auto}.g-meta{grid-column:1/-1;grid-row:2}}
+@media (max-width:560px){.lvl-badge{width:56px;height:56px}.lvl-badge b{font-size:1.5rem}.game{padding:14px;grid-template-columns:minmax(0,1fr)}.g-meta{grid-row:auto}.g-streak{justify-self:start;grid-row:1;grid-column:1;justify-self:end;align-self:start}.g-lvl{grid-row:1;grid-column:1;padding-right:90px}.g-streak svg{width:28px;height:28px}.g-streak b{font-size:1.2rem}.g-next{margin-left:0;width:100%}}
+
 @media (max-width:860px){
   .ab{grid-template-columns:minmax(0,1fr)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -198,6 +267,27 @@ select.status{font:inherit;font-size:.82rem;border-radius:8px;padding:6px 8px;bo
     </div>
     <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
   </header>
+
+  <section class="game" aria-label="Progresso">
+    <div class="g-lvl">
+      <div class="lvl-badge" aria-hidden="true"><span>NÍVEL</span><b id="gLvl">1</b></div>
+      <div class="g-xp">
+        <div class="g-row"><b id="gTitulo">Prospector iniciante</b><span class="num g-sub" id="gXpTxt"></span></div>
+        <div class="xpbar" role="progressbar" aria-label="XP até o próximo nível" id="gXpWrap"><div id="gXpBar" style="width:0"></div></div>
+      </div>
+    </div>
+    <div class="g-meta">
+      <div class="g-row"><span class="eyebrow">Missão de hoje</span>
+        <span class="meta-ctl"><button class="btn mini" id="gMenos" aria-label="Diminuir meta do dia">−</button><b class="num" id="gMeta">0 / 10</b><button class="btn mini" id="gMais" aria-label="Aumentar meta do dia">+</button></span></div>
+      <div class="segs" id="gSegs" aria-hidden="true"></div>
+      <span class="g-sub" id="gMetaTxt"></span>
+    </div>
+    <div class="g-streak" id="gStreakBox" title="Dias seguidos com pelo menos um contato novo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.5 3-5.5 3.5-9 2 1.2 3.4 3 3.6 5.2C13.6 10 14 8.6 14 7c2.6 1.8 4.5 4.6 4.5 8 0 3.4-2.5 6-6.5 6z"/></svg>
+      <div><b class="num" id="gStreak">0</b><span class="g-sub">dias seguidos</span></div>
+    </div>
+    <div class="g-badges"><span class="eyebrow">Conquistas <span class="num" id="gBadgeN"></span></span><div class="badges" id="gBadges"></div><span class="g-next" id="gNext"></span></div>
+  </section>
 
   <section class="kpis" aria-label="Resumo">
     <button class="kpi" data-kpi="all" title="Mostrar todos os leads"><span class="eyebrow">Leads</span><b id="kTotal">–</b><span class="sub" id="kTotalSub"></span></button>
@@ -315,7 +405,7 @@ function hl(s,ts){
 }
 const stOf=id=>(STATE[id]&&SL[STATE[id].status])?STATE[id].status:"novo";
 
-function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
+function toast(t,tipo=""){const el=$("toast");el.textContent=t;el.className="toast"+(tipo?" "+tipo:"");el.hidden=true;void el.offsetWidth;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("Não foi possível copiar. Selecione o texto e copie manualmente.")}}
 
 /* ---------- resumo e gráficos ---------- */
@@ -476,7 +566,86 @@ function renderAB(){
     ?`Ainda é cedo para comparar: espere ao menos 20 contatos por versão (a menor tem ${min}). Marque "Respondeu" assim que alguém responder, mesmo que seja um não.`
     :(best?`A versão ${best} está respondendo melhor até agora.`:"");
 }
-function refresh(){renderSummary();renderAB();renderFu();hbars($("chNicho"),"n","n");hbars($("chBairro"),"b","b");renderList()}
+/* ---------- jogo: XP, nível, missão do dia, sequência e conquistas ---------- */
+// XP por etapa alcançada em cada lead (calculado do status atual, então nunca sai do sincronismo)
+const XP={contatado:10,respondeu:20,interessado:40,fechado:100,acompanhamento:5};
+const TITULOS=[[1,"Prospector iniciante"],[3,"Caçador de leads"],[5,"Abridor de portas"],[8,"Negociador"],[12,"Fechador"],[17,"Lenda de SP"]];
+const diaLocal=d=>new Date(d).toLocaleDateString("sv-SE");
+let META=10;try{META=Math.min(50,Math.max(1,+localStorage.getItem("meta")||10))}catch(e){}
+function nivel(xp){const lvl=Math.floor(Math.sqrt(xp/50))+1;return {lvl,ini:50*(lvl-1)**2,fim:50*lvl**2}}
+function estatisticas(){
+  const g={xp:0,cont:0,resp:0,win:0,fech:0,hoje:0,streak:0,meta:META};
+  const hoje=diaLocal(Date.now()), dias=new Set();
+  LEADS.forEach(l=>{
+    const st=stOf(l.id), x=STATE[l.id]||{};
+    if(st!=="novo"){g.cont++;g.xp+=XP.contatado}
+    if(RESPONDEU.includes(st)){g.resp++;g.xp+=XP.respondeu}
+    if(st==="interessado"||st==="fechado"){g.win++;g.xp+=XP.interessado}
+    if(st==="fechado"){g.fech++;g.xp+=XP.fechado}
+    if(x.fu)g.xp+=XP.acompanhamento;
+    if(x.ce&&st!=="novo"){const d=diaLocal(x.ce);dias.add(d);if(d===hoje)g.hoje++}
+  });
+  // sequência: dias seguidos com contato, contando de hoje (ou de ontem, se hoje ainda não teve)
+  const d=new Date();if(!dias.has(diaLocal(d)))d.setDate(d.getDate()-1);
+  while(dias.has(diaLocal(d))){g.streak++;d.setDate(d.getDate()-1)}
+  return g;
+}
+const BI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BIC={
+  chat:BI('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
+  star:BI('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  alvo:BI('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/>'),
+  trofeu:BI('<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/>'),
+  fogo:BI('<path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.5 3-5.5 3.5-9 2 1.2 3.4 3 3.6 5.2C13.6 10 14 8.6 14 7c2.6 1.8 4.5 4.6 4.5 8 0 3.4-2.5 6-6.5 6z"/>'),
+};
+const CONQUISTAS=[
+  {id:"c1",nome:"Primeiro contato",ic:"chat",v:g=>g.cont,alvo:1},
+  {id:"c10",nome:"Aquecendo",ic:"chat",v:g=>g.cont,alvo:10},
+  {id:"c50",nome:"Maratonista",ic:"chat",v:g=>g.cont,alvo:50},
+  {id:"c100",nome:"Centenário",ic:"chat",v:g=>g.cont,alvo:100},
+  {id:"r1",nome:"Primeira resposta",ic:"star",v:g=>g.resp,alvo:1},
+  {id:"r10",nome:"Boa de papo",ic:"star",v:g=>g.resp,alvo:10},
+  {id:"i1",nome:"Negociador",ic:"alvo",v:g=>g.win,alvo:1},
+  {id:"f1",nome:"Primeira venda",ic:"trofeu",v:g=>g.fech,alvo:1},
+  {id:"f5",nome:"Máquina de vendas",ic:"trofeu",v:g=>g.fech,alvo:5},
+  {id:"s3",nome:"Em chamas",ic:"fogo",v:g=>g.streak,alvo:3},
+  {id:"s7",nome:"Semana perfeita",ic:"fogo",v:g=>g.streak,alvo:7},
+  {id:"m",nome:"Missão cumprida",ic:"alvo",v:g=>g.hoje,alvo:g=>g.meta},
+];
+const alvoDe=(c,g)=>typeof c.alvo==="function"?c.alvo(g):c.alvo;
+function foto(){const g=estatisticas();return {xp:g.xp,lvl:nivel(g.xp).lvl,ok:new Set(CONQUISTAS.filter(c=>c.v(g)>=alvoDe(c,g)).map(c=>c.id)),hoje:g.hoje,meta:g.meta}}
+// depois de salvar: comemora o que mudou (nível > conquista > missão > XP)
+function comemorar(antes,padrao){
+  const d=foto(), ganho=d.xp-antes.xp;
+  const nova=CONQUISTAS.find(c=>d.ok.has(c.id)&&!antes.ok.has(c.id));
+  if(d.lvl>antes.lvl)toast(`Subiu para o nível ${d.lvl}!  +${ganho} XP`,"gold");
+  else if(nova)toast(`Conquista desbloqueada: ${nova.nome}`,"gold");
+  else if(ganho>0)toast(`+${ganho} XP · ${padrao}`,"xp");
+  else toast(padrao);
+}
+function renderGame(){
+  const g=estatisticas(), n=nivel(g.xp);
+  $("gLvl").textContent=n.lvl;
+  $("gTitulo").textContent=TITULOS.filter(([l])=>n.lvl>=l).pop()[1];
+  $("gXpTxt").textContent=`${fmt(g.xp-n.ini)} / ${fmt(n.fim-n.ini)} XP`;
+  $("gXpBar").style.width=((g.xp-n.ini)/(n.fim-n.ini)*100)+"%";
+  $("gXpWrap").setAttribute("aria-valuenow",Math.round((g.xp-n.ini)/(n.fim-n.ini)*100));
+  $("gMeta").textContent=`${fmt(g.hoje)} / ${g.meta}`;
+  $("gSegs").innerHTML=Array.from({length:g.meta},(_,i)=>`<i class="${i<g.hoje?"on":""}"></i>`).join("");
+  $("gSegs").classList.toggle("done",g.hoje>=g.meta);
+  const falta=g.meta-g.hoje;
+  $("gMetaTxt").textContent=falta>0?`Faltam ${falta} contato${falta>1?"s":""} para cumprir a missão (+${falta*XP.contatado} XP)`:"Missão cumprida! Cada contato extra ainda vale XP.";
+  $("gStreak").textContent=g.streak;
+  $("gStreakBox").classList.toggle("on",g.streak>0);
+  const ok=CONQUISTAS.filter(c=>c.v(g)>=alvoDe(c,g)).length;
+  $("gBadgeN").textContent=`${ok}/${CONQUISTAS.length}`;
+  $("gBadges").innerHTML=CONQUISTAS.map(c=>{const a=alvoDe(c,g),v=Math.min(c.v(g),a),on=v>=a,t=`${c.nome}: ${on?"desbloqueada":`${v} de ${a}`}`;
+    return `<span class="badge${on?"":" off"}" role="img" aria-label="${esc(t)}" title="${esc(t)}">${BIC[c.ic]}</span>`}).join("");
+  // próxima conquista = a bloqueada mais perto de sair
+  const prox=CONQUISTAS.filter(c=>c.v(g)<alvoDe(c,g)).sort((x,y)=>(y.v(g)/alvoDe(y,g))-(x.v(g)/alvoDe(x,g)))[0];
+  $("gNext").innerHTML=prox?`Próxima: <b>${esc(prox.nome)}</b> · ${prox.v(g)}/${alvoDe(prox,g)}`:"Todas as conquistas desbloqueadas!";
+}
+function refresh(){renderGame();renderSummary();renderAB();renderFu();hbars($("chNicho"),"n","n");hbars($("chBairro"),"b","b");renderList()}
 
 /* ---------- gravação ---------- */
 async function save(id,patch){
@@ -491,12 +660,12 @@ async function save(id,patch){
 }
 function showBanner(){}
 async function marcarAcompanhado(id){
-  const prev=STATE[id]||{};
+  const prev=STATE[id]||{}, antes=foto();
   STATE[id]={...prev,fu:new Date().toISOString()};
   try{
     const r=await fetch("api/acompanhamento",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});
     if(!r.ok)throw new Error(r.status);
-    STATE[id].fu=(await r.json()).fu;toast("Acompanhamento registrado");
+    STATE[id].fu=(await r.json()).fu;refresh();comemorar(antes,"acompanhamento registrado");return;
   }catch(e){STATE[id]=prev;toast("Não registrou o acompanhamento. Tente de novo.")}
   refresh();
 }
@@ -510,7 +679,7 @@ function renderFu(){
 
 $("list").addEventListener("change",e=>{
   const art=e.target.closest(".lead");if(!art)return;
-  if(e.target.dataset.act==="status")save(art.dataset.id,{status:e.target.value}).then(ok=>{if(ok)toast("Status salvo");refresh()});
+  if(e.target.dataset.act==="status"){const antes=foto();save(art.dataset.id,{status:e.target.value}).then(ok=>{refresh();if(ok)comemorar(antes,"status salvo")})}
 });
 $("list").addEventListener("focusout",e=>{
   if(e.target.dataset.act!=="obs")return;const id=e.target.closest(".lead").dataset.id;
@@ -529,7 +698,7 @@ $("list").addEventListener("click",e=>{
     if(a==="copyfu")copy(l.fmsg,"Acompanhamento copiado");
     marcarAcompanhado(id);
   }
-  else if(a==="wa"&&stOf(id)==="novo"&&canWrite){save(id,{status:"contatado"}).then(ok=>{if(ok)toast("Marcado como contatado");refresh()})}
+  else if(a==="wa"&&stOf(id)==="novo"&&canWrite){const antes=foto();save(id,{status:"contatado"}).then(ok=>{refresh();if(ok)comemorar(antes,"marcado como contatado")})}
 });
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)removerFiltro(b.dataset.k)});
 function syncControls(){$("fNicho").value=F.n;$("fBairro").value=F.b;$("fStatus").value=F.st;$("fSit").value=F.s;$("fWa").checked=F.wa;$("fSort").value=F.sort;$("q").value=F.q}
@@ -543,6 +712,8 @@ document.addEventListener("keydown",e=>{
     else if(openId&&el.tagName!=="TEXTAREA"){openId=null;renderList()}
   }
 });
+const mudarMeta=d=>{META=Math.min(50,Math.max(1,META+d));try{localStorage.setItem("meta",META)}catch(e){}renderGame()};
+$("gMenos").onclick=()=>mudarMeta(-1);$("gMais").onclick=()=>mudarMeta(1);
 document.querySelectorAll(".kpi").forEach(b=>b.onclick=()=>{
   const k=b.dataset.kpi;
   if(k==="all")Object.assign(F,{...PADRAO,sort:F.sort});else if(k==="wa")F.wa=!F.wa;else F.st=F.st===k?"":k;
