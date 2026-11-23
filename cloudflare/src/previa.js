@@ -2,6 +2,7 @@
 // Rotas públicas (sem senha):
 //   /exemplo/<id do lead>   prévia com nome, nota, endereço e WhatsApp da empresa
 //   /exemplo/nicho/<slug>   prévia genérica do nicho (ex.: /exemplo/nicho/barbearia)
+//   /previa/<pasta>/        prévia feita à mão (ver PREVIAS_PROPRIAS); /exemplo/<id> redireciona para ela
 // Todo conteúdo de preço/serviço é ilustrativo e a página avisa isso no topo.
 
 import { nomeLimpo } from "./mensagens.js";
@@ -66,7 +67,15 @@ export function nichoPorSlug(slug) {
   return Object.entries(NICHOS_PREVIA).find(([, v]) => v.slug === slug)?.[0] || null;
 }
 
+// Leads com prévia feita à mão em previas/<pasta>/ (servida em /previa/<pasta>/).
+// Chave: id do lead (o mesmo que aparece em /exemplo/<id>). Valor: nome da pasta.
+export const PREVIAS_PROPRIAS = {
+  "13744464837021591671": "croma-burguers-itaquera", // Croma Burguers Itaquera
+};
+
 export function linkPrevia(base, lead) {
+  const pasta = PREVIAS_PROPRIAS[lead.id];
+  if (pasta) return `${base}/previa/${pasta}/`;
   return `${base}/exemplo/${encodeURIComponent(lead.id)}`;
 }
 

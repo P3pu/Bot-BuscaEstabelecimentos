@@ -5,7 +5,7 @@
 
 import PAINEL from "./painel.html";
 import { VARIANTES, variantePara, mensagemPara, acompanhamentoPara } from "./mensagens.js";
-import { renderPrevia, nichoPorSlug, linkPrevia } from "./previa.js";
+import { renderPrevia, nichoPorSlug, linkPrevia, PREVIAS_PROPRIAS } from "./previa.js";
 
 const NICHOS = [
   "barbearia", "confeitaria bolos", "restaurante", "sorveteria",
@@ -338,6 +338,10 @@ const CSP_PREVIA = "default-src 'none'; style-src 'unsafe-inline' https://fonts.
 async function previa(env, resto) {
   let nicho = null, lead = null;
   const partes = resto.split("/").map(decodeURIComponent);
+  // Lead com prévia feita à mão: links antigos (/exemplo/<id>) vão para ela.
+  if (partes.length === 1 && PREVIAS_PROPRIAS[partes[0]]) {
+    return new Response(null, { status: 302, headers: { Location: `/previa/${PREVIAS_PROPRIAS[partes[0]]}/` } });
+  }
   if (partes[0] === "nicho" && partes[1]) {
     nicho = nichoPorSlug(partes[1]);
   } else if (/^[A-Za-z0-9_:-]{1,100}$/.test(partes[0] || "")) {
