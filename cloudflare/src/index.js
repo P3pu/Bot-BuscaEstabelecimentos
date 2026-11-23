@@ -5,7 +5,7 @@
 
 import PAINEL from "./painel.html";
 import { VARIANTES, variantePara, mensagemPara, acompanhamentoPara } from "./mensagens.js";
-import { renderPrevia, nichoPorSlug, linkPrevia } from "./previa.js";
+import { renderPrevia, nichoPorSlug, linkPrevia, PREVIAS_PROPRIAS } from "./previa.js";
 
 const NICHOS = [
   "barbearia", "confeitaria bolos", "restaurante", "sorveteria",
@@ -338,6 +338,10 @@ const CSP_PREVIA = "default-src 'none'; style-src 'unsafe-inline' https://fonts.
 async function previa(env, resto) {
   let nicho = null, lead = null;
   const partes = resto.split("/").map(decodeURIComponent);
+  // Lead com prévia feita à mão: links antigos (/exemplo/<id>) vão para ela.
+  if (partes.length === 1 && PREVIAS_PROPRIAS[partes[0]]) {
+    return new Response(null, { status: 302, headers: { Location: `/previa/${PREVIAS_PROPRIAS[partes[0]]}/` } });
+  }
   if (partes[0] === "nicho" && partes[1]) {
     nicho = nichoPorSlug(partes[1]);
   } else if (/^[A-Za-z0-9_:-]{1,100}$/.test(partes[0] || "")) {
@@ -353,6 +357,20 @@ async function previa(env, resto) {
   } });
 }
 
+// Prévias feitas à mão: pasta previas/<slug>/ servida em /previa/<slug>/ (pública).
+async function previaEstatica(req, env, u) {
+  const resto = u.pathname.slice("/previa/".length);
+  const slug = resto.split("/")[0];
+  if (!env.ASSETS || !/^[a-z0-9-]{1,80}$/.test(slug)) return new Response("Prévia não encontrada", { status: 404 });
+  if (resto === slug) return Response.redirect(`${u.origin}/previa/${slug}/`, 301); // links relativos precisam da barra
+  const r = await env.ASSETS.fetch(new Request(new URL("/" + resto, u.origin), req));
+  const h = new Headers(r.headers);
+  const loc = h.get("Location");
+  if (loc && loc.startsWith("/")) h.set("Location", "/previa" + loc);
+  h.set("X-Robots-Tag", "noindex, nofollow");
+  return new Response(r.body, { status: r.status, headers: h });
+}
+
 export default {
   async fetch(req, env) {
     // Prévias de site: públicas, para o dono da empresa abrir pelo link da mensagem.
@@ -360,6 +378,9 @@ export default {
     if (req.method === "GET" && u.pathname.startsWith("/exemplo/")) {
       await garantirSchema(env);
       return previa(env, u.pathname.slice("/exemplo/".length));
+    }
+    if ((req.method === "GET" || req.method === "HEAD") && u.pathname.startsWith("/previa/")) {
+      return previaEstatica(req, env, u);
     }
     if (!autorizado(req, env)) {
       return new Response("Acesso restrito", {
