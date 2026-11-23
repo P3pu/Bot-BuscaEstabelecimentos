@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Santo Mar Restaurante Tatuapé</title>
+<meta name="description" content="Rodízio de frutos do mar, saco de frutos do mar (seafood boil bag), barcas e drinks no Tatuapé. Reserve sua mesa.">
+<meta name="theme-color" content="#02275B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302275B'/%3E%3Cpath d='M10 40c6-6 10-6 16 0s10 6 16 0 10-6 12-2' stroke='%23F2C230' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 26c6-6 10-6 16 0s10 6 16 0 10-6 12-2' stroke='%23F5F8F9' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Yellowtail&display=swap">
+<style>
+:root{
+  --navy:#02275B; --navy-2:#011c43; --navy-3:#1E3C61; --azul:#26598F; --oceano:#1f5aa8; --ceu:#4f9fe0;
+  --ouro:#F2C230; --ouro-2:#ffd75e; --espuma:#F5F8F9; --areia:#F1ECDF; --areia-2:#e6dfcc;
+  --ink:#F5F8F9; --muted:#b7c6dc; --line:rgba(245,248,249,.14);
+  --ink-claro:#0c2347; --muted-claro:#4c5f7d;
+  --display:"Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --script:"Yellowtail",cursive;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.script{font-family:var(--script);font-weight:400;color:var(--ouro);letter-spacing:0;text-transform:none}
+.ouro{color:var(--ouro)}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px;border-radius:6px}
+
+/* aviso de prévia */
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(1,28,67,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font:400 1.9rem/1 var(--script);color:var(--espuma)}
+.logo small{font:600 .66rem/1.2 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);margin-top:2px}
+.menu{display:flex;gap:24px;font-size:.95rem;font-weight:500;color:var(--muted)}
+.menu a{text-decoration:none}.menu a:hover{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:14px 22px;font:700 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-ouro{background:var(--ouro);color:var(--navy-2);box-shadow:0 10px 28px -10px rgba(242,194,48,.7)}
+.btn-ouro:hover{background:var(--ouro-2)}
+.btn-borda{background:transparent;color:var(--ink);border:1.5px solid rgba(245,248,249,.35)}
+.btn-borda:hover{border-color:var(--espuma)}
+.btn-navy{background:var(--navy);color:var(--espuma)}
+.btn-navy:hover{background:var(--navy-3)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:11px 18px;font-size:.9rem}
+
+/* hero */
+.hero{position:relative;padding:64px 0 120px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(900px 500px at 85% 10%,rgba(79,159,224,.25),transparent 60%),linear-gradient(180deg,var(--navy-2),var(--navy))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:999px;padding:7px 14px;font-size:.9rem;color:var(--muted)}
+.selo b{color:var(--ouro)}
+h1{font:400 clamp(3rem,8vw,5.6rem)/.92 var(--display);letter-spacing:.01em;margin:18px 0 16px;text-wrap:balance}
+h1 .script{display:block;font-size:.62em;line-height:1.1;margin-top:6px}
+.hero p.sub{font-size:1.15rem;color:var(--muted);max-width:44ch;margin:0 0 28px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.foto-hero{position:relative}
+.foto-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:3px solid rgba(245,248,249,.9);box-shadow:0 30px 80px -24px rgba(0,0,0,.7);transform:rotate(1.5deg)}
+.etiqueta{position:absolute;background:var(--ouro);color:var(--navy-2);font:400 1.15rem/1.05 var(--display);letter-spacing:.03em;padding:10px 14px;border-radius:10px;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.etiqueta small{display:block;font:600 .74rem/1.2 var(--body);letter-spacing:0;text-transform:none}
+.etiqueta.e1{left:-14px;top:-14px;transform:rotate(-4deg)}
+.etiqueta.e2{right:-10px;bottom:-18px;background:var(--espuma);transform:rotate(3deg)}
+.onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;color:var(--areia)}
+
+/* seções */
+section.bloco{padding:84px 0}
+.claro{background:var(--areia);color:var(--ink-claro)}
+.claro .intro,.claro .muted{color:var(--muted-claro)}
+.olho{font:700 .78rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);margin:0 0 8px}
+.claro .olho{color:var(--azul)}
+h2{font:400 clamp(2.4rem,6vw,3.8rem)/.95 var(--display);margin:0 0 14px;letter-spacing:.01em;text-wrap:balance}
+h2 .script{font-size:.7em;margin-left:6px}
+.claro h2{color:var(--navy)}
+.claro h2 .script{color:#d9a512}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 36px}
+h3{font:400 1.7rem/1 var(--display);letter-spacing:.03em;margin:0 0 12px}
+
+/* saco de frutos do mar */
+.boil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.boil-foto img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:20px}
+.boil-foto p{font-size:.95rem;margin:16px 0 0}
+.tabela-boil{width:100%;border-collapse:separate;border-spacing:0;background:var(--navy);color:var(--ink);border-radius:18px;overflow:hidden}
+.tabela-boil caption{text-align:left;font:400 1.5rem var(--display);color:var(--navy);margin-bottom:10px;letter-spacing:.03em}
+.tabela-boil th,.tabela-boil td{padding:14px 10px;text-align:center}
+.tabela-boil thead th{background:var(--ouro);color:var(--navy-2);font:700 .85rem var(--body);text-transform:uppercase;letter-spacing:.06em}
+.tabela-boil tbody th{text-align:left;font:600 .85rem var(--body);color:var(--muted);padding-left:16px}
+.tabela-boil td{font:400 1.7rem/1 var(--display);letter-spacing:.02em}
+.tabela-boil tbody tr+tr th,.tabela-boil tbody tr+tr td{border-top:1px solid var(--line)}
+.vai{background:var(--ouro);color:var(--navy-2);border-radius:16px;padding:18px 20px;margin:18px 0}
+.vai b{font:400 1.35rem/1 var(--display);letter-spacing:.03em;display:block;margin-bottom:6px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duas ul{list-style:none;margin:0;padding:0}
+.duas li{padding:6px 0;border-bottom:1px dashed rgba(12,35,71,.2);display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.duas li span{white-space:nowrap;font-family:var(--display);font-size:1.15rem;font-weight:400}
+
+/* rodízio */
+.rodizio{position:relative;background:linear-gradient(180deg,var(--navy),var(--navy-3))}
+.precos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 40px}
+.preco{border-radius:18px;padding:22px 24px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.preco.destaque{background:var(--ouro);color:var(--navy-2);border-color:transparent}
+.preco strong{display:block;font:400 3.2rem/1 var(--display);letter-spacing:.01em}
+.preco strong small{font:600 .9rem var(--body);margin-left:6px}
+.preco ul{margin:10px 0 0;padding-left:18px}
+.listas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.listas h3{color:var(--ouro)}
+.listas ul{list-style:none;margin:0;padding:0;columns:1}
+.listas li{padding:7px 0;border-bottom:1px solid var(--line);font-weight:500}
+.inclusas{margin-top:36px;border:2px solid var(--ouro);border-radius:18px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.inclusas b{font:400 1.5rem var(--display);color:var(--ouro);letter-spacing:.03em;margin-right:6px}
+
+/* cardápio */
+.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 8px;margin:0 0 26px;-webkit-overflow-scrolling:touch}
+.abas::-webkit-scrollbar{display:none}
+.aba{appearance:none;flex:none;border:1.5px solid rgba(2,39,91,.25);background:transparent;color:var(--navy);border-radius:999px;padding:10px 18px;font:700 .92rem var(--body);cursor:pointer;white-space:nowrap}
+.aba:hover{border-color:var(--navy)}
+.aba[aria-selected="true"]{background:var(--navy);color:var(--espuma);border-color:var(--navy)}
+.grupo{margin:0 0 34px}
+.grupo h3{color:var(--navy);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grupo h3 small{font:500 .9rem var(--body);color:var(--muted-claro);letter-spacing:0}
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.itens li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(12,35,71,.14);min-width:0}
+.itens li div{min-width:0}
+.itens b{font-weight:700;display:block}
+.itens small{display:block;color:var(--muted-claro);font-size:.9rem;line-height:1.45;margin-top:2px}
+.itens .v{font:400 1.3rem/1.2 var(--display);letter-spacing:.02em;color:var(--navy);white-space:nowrap}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),340px));gap:14px;margin:0 0 30px}
+@media (max-width:560px){.fotos{grid-template-columns:minmax(0,1fr)}}
+.fotos figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:var(--areia-2)}
+.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fotos figcaption{position:absolute;left:10px;bottom:10px;background:var(--ouro);color:var(--navy-2);font:400 1rem/1 var(--display);letter-spacing:.04em;padding:7px 10px;border-radius:8px}
+.tabela-caipi{width:100%;border-collapse:collapse;margin:0 0 10px}
+.tabela-caipi th,.tabela-caipi td{padding:11px 8px;border-bottom:1px solid rgba(12,35,71,.14);text-align:right}
+.tabela-caipi th:first-child,.tabela-caipi td:first-child{text-align:left}
+.tabela-caipi thead th{font:700 .78rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted-claro)}
+.tabela-caipi td{font:400 1.2rem var(--display);letter-spacing:.02em;color:var(--navy);white-space:nowrap}
+.tabela-caipi td:first-child{font:700 1rem var(--body);white-space:normal;color:var(--ink-claro)}
+.tabela-caipi td:first-child small{display:block;font-weight:400;color:var(--muted-claro);font-size:.88rem}
+.rolagem{overflow-x:auto}
+.nota-cardapio{margin:8px 0 0;padding:14px 18px;border-radius:12px;background:var(--navy);color:var(--espuma);font-size:.95rem}
+.nota-cardapio b{color:var(--ouro)}
+
+/* reservas e pedidos */
+.canais{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.canal{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.canal.principal{background:var(--ouro);color:var(--navy-2);border-color:transparent}
+.canal h3{margin:0}
+.canal p{margin:0 0 6px;color:var(--muted)}
+.canal.principal p{color:#3b3410}
+.canal .btn{margin-top:auto;align-self:flex-start}
+
+/* onde estamos */
+.local .local-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:stretch}
+.info{display:flex;flex-direction:column;gap:20px}
+.info dl{margin:0;display:flex;flex-direction:column;gap:16px}
+.info dt{font:700 .75rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--azul)}
+.info dd{margin:4px 0 0;font-size:1.08rem;font-weight:500}
+.info dd a{color:var(--navy);font-weight:700}
+.mapa{border-radius:20px;overflow:hidden;border:3px solid var(--navy);min-height:340px;background:var(--areia-2)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.unidades{margin:6px 0 0;color:var(--muted-claro);font-size:.95rem}
+
+footer{background:var(--navy-2);border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer b{font:400 1.5rem var(--script);color:var(--espuma)}
+
+/* barra fixa no celular */
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .hero{padding:40px 0 100px}
+  .hero .wrap,.boil,.local .local-grid{grid-template-columns:minmax(0,1fr)}
+  .foto-hero{order:-1;margin:10px 8px 0}
+  .listas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .canais{grid-template-columns:minmax(0,1fr)}
+  .itens{grid-template-columns:minmax(0,1fr)}
+  section.bloco{padding:64px 0}
+  .topo .btn{display:none}
+  .barra{display:flex}
+}
+@media (max-width:560px){
+  .precos,.listas,.duas{grid-template-columns:minmax(0,1fr)}
+  .tabela-boil th,.tabela-boil td{padding:12px 6px}
+  .tabela-boil td{font-size:1.35rem}
+  .tabela-boil tbody th{padding-left:10px;font-size:.78rem}
+  .etiqueta{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Santo Mar Tatuapé poderia ficar. Cardápio e preços conforme o PDF da casa; fotos meramente ilustrativas.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Santo Mar Restaurante, início"><b>Santo Mar</b><small>Restaurante · Tatuapé</small></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#saco">Saco de frutos do mar</a><a href="#rodizio">Rodízio</a><a href="#cardapio">Cardápio</a><a href="#reservas">Reservas</a><a href="#local">Como chegar</a>
+  </nav>
+  <a class="btn btn-ouro" href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">Reservar mesa</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="selo"><b>★ 4,3</b> · 8.291 avaliações no Google</span>
+      <h1>Frutos do mar no Tatuapé <span class="script">do jeito que o mar pede</span></h1>
+      <p class="sub">Rodízio com buffet frio, buffet quente e pratos volantes, saco de frutos do mar para comer com as mãos, barcas para dividir e drinks autorais.</p>
+      <div class="acoes">
+        <a class="btn btn-ouro" href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">Reservar mesa</a>
+        <a class="btn btn-borda" href="#cardapio">Ver cardápio</a>
+      </div>
+    </div>
+    <div class="foto-hero">
+      <img src="img/barca.webp" alt="Barca de frutos do mar com caranguejo, lagosta, polvo, lula, camarão e mexilhões" width="725" height="525">
+      <span class="etiqueta e1">Rodízio<small>a partir de R$ 135,99 por pessoa</small></span>
+      <span class="etiqueta e2">Barca de frutos do mar<small>para 2 pessoas</small></span>
+    </div>
+  </div>
+  <svg class="onda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v30H0z"/></svg>
+</section>
+
+<section class="bloco claro" id="saco"><div class="wrap boil">
+  <div>
+    <p class="olho">Seafood boil bag</p>
+    <h2>Saco de frutos do mar <span class="script">pra comer com as mãos</span></h2>
+    <p class="intro" style="margin-bottom:24px">Inspirado no seafood boil das comunidades costeiras da Louisiana, nos Estados Unidos, e na culinária cajun: frutos do mar servidos no saco, preservando o calor, o aroma e o tempero.</p>
+    <table class="tabela-boil">
+      <caption>Escolha o seu saco</caption>
+      <thead><tr><th scope="col"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Versão</span></th><th scope="col">Individual</th><th scope="col">2 pessoas</th><th scope="col">3 pessoas</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sem pata de king crab</th><td>179,99</td><td>309,99</td><td>459,99</td></tr>
+        <tr><th scope="row">Com pata de king crab</th><td>359,99</td><td>469,99</td><td>819,99</td></tr>
+      </tbody>
+    </table>
+    <div class="vai"><b>O que vai no saco</b>Lagosta, caranguejo, camarão, mexilhão, linguiça calabresa, batata e milho.</div>
+    <div class="duas">
+      <div><h3 style="color:var(--navy)">Escolha seu molho</h3><ul><li>Molho tradicional Santo Mar</li><li>Molho cítrico amanteigado</li></ul></div>
+      <div><h3 style="color:var(--navy)">Quer adicionar?</h3><ul><li>Pata de king crab (un.) <span>R$ 184,99</span></li><li>Caranguejo (un.) <span>R$ 22,99</span></li><li>Lagosta (un.) <span>R$ 69,99</span></li></ul></div>
+    </div>
+  </div>
+  <div class="boil-foto">
+    <img src="img/boil-bag.webp" alt="Saco de frutos do mar aberto com lagosta, camarão, linguiça, batata e milho" width="900" height="394" loading="lazy">
+    <p class="muted">Valores em reais, por saco.</p>
+  </div>
+</div></section>
+
+<section class="bloco rodizio" id="rodizio"><div class="wrap">
+  <p class="olho">Rodízio de frutos do mar</p>
+  <h2>Uma experiência completa <span class="script">à vontade</span></h2>
+  <p class="intro">Buffet frio, buffet quente, pratos volantes e bebidas à vontade.</p>
+  <div class="precos">
+    <div class="preco"><strong>R$ 135,99<small>por pessoa</small></strong><ul><li>Terça a sexta-feira, no jantar</li><li>Domingo, no jantar</li></ul></div>
+    <div class="preco destaque"><strong>R$ 159,99<small>por pessoa</small></strong><ul><li>Sábado, no almoço e no jantar</li><li>Domingo, no almoço</li></ul></div>
+  </div>
+  <div class="listas">
+    <div><h3>Buffet frio</h3><ul><li>Ceviche de peixe</li><li>Ceviche de manga</li><li>Sunomono</li><li>Vinagrete de mariscos</li><li>Caponata</li></ul></div>
+    <div><h3>Buffet quente</h3><ul><li>Caranguejo</li><li>Camarão na moranga</li><li>Camarão com natas</li><li>Camarão tropical</li><li>Camarão nacional</li><li>Bobó de camarão</li><li>Strogonoff de camarão</li><li>Paella</li><li>Moqueca de peixe</li><li>Parmegiana de peixe</li><li>Peixe assado do dia</li><li>Peixe grelhado à belle meunière</li><li>Lasanha de camarão com alho-poró</li><li>Polvo mediterrâneo</li></ul></div>
+    <div><h3>Pratos volantes</h3><ul><li>Espeto de salmão com camarão</li><li>Espeto de camarão</li><li>Espeto de peixe meca</li><li>Camarão empanado</li><li>Risoto de camarão</li><li>Coxinha de camarão com queijo</li><li>Croquete de camarão com alho-poró</li><li>Pastel de camarão</li><li>Pastel de queijo</li><li>Bolinho de bacalhau</li><li>Casquinha de siri</li><li>Costelinha de tambaqui</li><li>Porquinho à dorê</li><li>Lula à dorê</li><li>Lula ao alho e óleo com bacon</li><li>Nhoque de frutos do mar</li><li>Chiclete de camarão</li></ul></div>
+  </div>
+  <div class="inclusas"><b>Bebidas inclusas</b><span>Coca-Cola</span><span>Coca-Cola Zero</span><span>Guaraná</span><span>Guaraná Zero</span><span>Suco natural</span><span>Água com gás</span><span>Água sem gás</span></div>
+</div></section>
+
+<section class="bloco claro" id="cardapio"><div class="wrap">
+  <p class="olho">Cardápio à la carte</p>
+  <h2>Do petisco <span class="script">à sobremesa</span></h2>
+  <p class="intro">Tudo o que está no cardápio da casa, sem precisar baixar PDF nem dar zoom.</p>
+  <div class="abas" role="tablist" id="abas" aria-label="Seções do cardápio"></div>
+  <div id="painel" role="tabpanel" tabindex="0"></div>
+  <p class="nota-cardapio"><b>Couvert artístico obrigatório:</b> R$ 10,00 por pessoa.</p>
+</div></section>
+
+<section class="bloco" id="reservas"><div class="wrap">
+  <p class="olho">Reservas e pedidos</p>
+  <h2>Garanta sua mesa <span class="script">ou peça em casa</span></h2>
+  <p class="intro">Pelos canais oficiais do Santo Mar.</p>
+  <div class="canais">
+    <div class="canal principal">
+      <h3>Reservar mesa</h3>
+      <p>Reserva online para as unidades Tatuapé e Santana.</p>
+      <a class="btn btn-navy" href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">Fazer reserva</a>
+    </div>
+    <div class="canal">
+      <h3>Delivery</h3>
+      <p>Peça direto no cardápio digital da unidade Tatuapé ou pelo iFood.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+        <a class="btn btn-ouro" href="https://app.anota.ai/santo-mar-tatuap" target="_blank" rel="noopener">Pedir agora</a>
+        <a class="btn btn-borda" href="https://www.ifood.com.br/delivery/sao-paulo-sp/santo-mar---tatuape-vila-gomes-cardim/11f3f664-a264-4a69-ad76-037d756b33d1" target="_blank" rel="noopener">iFood</a>
+      </div>
+    </div>
+    <div class="canal">
+      <h3>WhatsApp Tatuapé</h3>
+      <p>Dúvidas, eventos e informações da unidade.</p>
+      <a class="btn btn-borda" href="https://wa.me/5511944672523" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        (11) 94467-2523
+      </a>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco claro local" id="local"><div class="wrap local-grid">
+  <div class="info">
+    <div>
+      <p class="olho">Onde estamos</p>
+      <h2>Santo Mar <span class="script">Tatuapé</span></h2>
+    </div>
+    <dl>
+      <div><dt>Endereço</dt><dd>R. Francisco Marengo, 773<br>Tatuapé, São Paulo – SP, 03313-000</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5511944672523" target="_blank" rel="noopener">(11) 94467-2523</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/santomarestaurante/" target="_blank" rel="noopener">@santomarestaurante</a></dd></div>
+    </dl>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-navy" href="https://www.google.com/maps/dir//R.+Francisco+Marengo,+773+-+Tatuap%C3%A9,+S%C3%A3o+Paulo+-+SP,+03313-000" target="_blank" rel="noopener">Traçar rota</a>
+    </div>
+    <p class="unidades">O Santo Mar também tem unidades em Santana e em Pinheiros.</p>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa do Santo Mar Restaurante Tatuapé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Francisco%20Marengo%2C%20773%20-%20Tatuap%C3%A9%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Santo Mar</b> · Restaurante de frutos do mar no Tatuapé</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-ouro" href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">Reservar</a>
+  <a class="btn btn-borda" style="background:rgba(1,28,67,.94)" href="https://app.anota.ai/santo-mar-tatuap" target="_blank" rel="noopener">Delivery</a>
+</div>
+
+<script>
+// Cardápio do Santo Mar (PDF "Cardápio Outubro-2026"). Linha: [nome, descrição, preço]
+const G = (titulo, itens, nota) => ({ titulo, itens, nota });
+const F = (img, legenda, alt) => ({ img, legenda, alt });
+const ABAS = {
+  "Entradas e petiscos": {
+    fotos: [F("coxinha-camarao","Coxinha de camarão","Porção de coxinhas de camarão na cestinha")],
+    grupos: [
+      G("Para começar bem", [
+        ["Coxinha de camarão","12 unidades","53,99"],["Bolinho de bacalhau","12 unidades","46,99"],
+        ["Casquinha de siri","","34,99"],["Ceviche de peixe","","39,99"],["Batata frita","","35,99"],
+        ["Caranguejo","Unidade","22,99"],["Pastel de queijo","10 unidades","39,99"],["Pastel de camarão","10 unidades","44,99"]]),
+      G("Petiscos", [
+        ["Camarão alho e óleo","","82,99"],["Camarão empanado","","89,99"],["Anéis de lula à dorê","","89,99"],
+        ["Porquinho à dorê","Com batata frita","59,99"],["Iscas de tilápia à dorê","","89,99"]])
+    ]
+  },
+  "Pratos para 2": {
+    fotos: [F("barca","Barca de frutos do mar","Barca de frutos do mar"),F("camarao-moranga","Camarão na moranga","Camarão na moranga com arroz e farofa")],
+    grupos: [
+      G("Barca de frutos do mar", [
+        ["Barca sem pata de king crab","Caranguejo, anéis de lula, polvo, camarão, lagosta e mexilhões","379,99"],
+        ["Barca com pata de king crab","Caranguejo, anéis de lula, polvo, camarão, lagosta e mexilhões","529,99"]]),
+      G("Moquecas", [
+        ["Moqueca de peixe (pirarucu)","","169,99"],["Moqueca de peixe (pirarucu) com camarão","","199,99"],["Moqueca de lagosta","","299,99"]],
+        "acompanham arroz, pirão e farofa de dendê"),
+      G("Outros pratos para 2", [
+        ["Parmegiana de angus com molho de camarão","Acompanha arroz e batata frita","179,99"],
+        ["Parmegiana de peixe recheada de camarão com molho de camarão","Acompanha arroz e batata frita","169,99"],
+        ["Pirarucu com arroz de castanha e purê de abóbora","","159,99"],
+        ["Bobó de camarão","Acompanha arroz e batata frita","169,99"],
+        ["Chiclete de camarão","Acompanha arroz e batata frita","179,99"],
+        ["Camarão na moranga","Acompanha arroz e farofa de dendê","199,99"]])
+    ]
+  },
+  "Especiais da casa": {
+    fotos: [F("polvo","Polvo mediterrâneo","Polvo mediterrâneo com purê de abóbora e legumes assados"),F("truta-salmonada","Truta salmonada","Truta salmonada com linguini")],
+    grupos: [
+      G("Pratos especiais da casa", [
+        ["Truta defumada com risoto de pesto com manjericão","","89,99"],
+        ["Truta salmonada com linguini ao molho de sálvia","","79,99"],
+        ["Lagosta maçaricada com risoto de açafrão","","109,99"],
+        ["Salmão com linguini ao molho cacio e pepe","","79,99"],
+        ["Lagosta com fettuccine ao molho rosé","","109,99"],
+        ["Polvo mediterrâneo com purê de abóbora e legumes assados","","109,99"],
+        ["Parmegiana de angus com molho de camarão","Acompanha arroz e batata frita","84,99"]], "individuais")
+    ]
+  },
+  "Individuais e kids": {
+    fotos: [F("salmao-legumes","Salmão com legumes","Salmão grelhado com legumes e arroz")],
+    grupos: [
+      G("Pratos individuais", [
+        ["Bobó de camarão","Acompanha arroz branco e fritas","79,99"],
+        ["Filé de tilápia à parmegiana","Acompanha arroz branco e fritas","67,99"],
+        ["Salmão com legumes","Acompanha arroz branco e legumes","86,99"],
+        ["Filé de tilápia com legumes","Acompanha arroz branco e legumes","64,99"],
+        ["Camarão 10","10 camarões empanados, com arroz branco e purê","47,99"],
+        ["Strogonoff de camarão","Acompanha arroz branco e fritas","49,99"],
+        ["Bife acebolado","Acompanha arroz branco, feijão e fritas","49,99"]]),
+      G("Pratos kids", [["Bife","","35,99"],["Filé de peixe empanado","","32,99"],["Filé de frango empanado","","32,99"]],
+        "acompanham arroz com batata frita")
+    ]
+  },
+  "Lanches": {
+    fotos: [F("surf-and-turf","Hambúrguer surf and turf","Hambúrguer surf and turf com batata rústica")],
+    grupos: [
+      G("Que tal um lanche?", [
+        ["Lobster roll","Pão leve e amanteigado recheado com lagosta suculenta, finalizado com maionese da casa","79,99"],
+        ["Roll de polvo","Pão macio e tostado com polvo bem temperado e macio, finalizado com molho especial da casa","74,99"],
+        ["Hambúrguer surf and turf","Pão brioche com blend de lagosta, camarão e peixe, anéis de lula à dorê, pulled pork e maionese da casa. Acompanha batata rústica","59,99"]])
+    ]
+  },
+  "Sobremesas": {
+    fotos: [F("bolo-mar-de-rosas","Bolo mar de rosas","Bolo mar de rosas com sorvete de morango e Nutella"),F("maracujawnie","Maracujawnie","Brownie com sorvete de maracujá")],
+    grupos: [
+      G("Sobremesas", [
+        ["Cheesecake","Com calda de frutas vermelhas","27,99"],
+        ["Bolo mar de rosas","Bolo de morango com calda de frutas vermelhas, sorvete de morango e chuva de Nutella","94,99"],
+        ["Maracujawnie","Brownie trufado com cocada de maracujá e sorvete de maracujá, na base de Nutella","53,99"],
+        ["Pudim de leite condensado","Pudim cremoso de leite condensado com calda de caramelo","17,99"],
+        ["Cookie de panela com marshmallow","Cookie macio de baunilha com gotas de chocolate, coberto com marshmallows, uma bola de sorvete e cobertura de chocolate","53,99"]])
+    ]
+  },
+  "Bebidas": {
+    grupos: [
+      G("Bebidas", [
+        ["Coca-Cola KS","","10,99"],["Coca-Cola Zero KS","","10,99"],["Guaraná Antarctica","","10,99"],["Guaraná Antarctica Zero","","10,99"],
+        ["Água tônica Antarctica","","10,99"],["Schweppes Citrus","","10,99"],["Fanta Uva","","10,99"],["Fanta Laranja","","10,99"],
+        ["Água sem gás","","7,99"],["Água com gás","","8,99"],["H2OH / H2OH Limoneto","","10,99"],["Café Três Corações","","9,99"],
+        ["Água de coco","","19,99"],["Soda italiana","Morango, tangerina, cranberry, maçã verde ou framboesa","16,99"]]),
+      G("Sucos naturais", [
+        ["Uma fruta","Limão, laranja, maracujá, abacaxi, abacaxi com hortelã, acerola ou morango","12,90"],
+        ["Duas frutas","Laranja com acerola, laranja com morango, maracujá com morango ou frutas vermelhas","15,90"],
+        ["Sucos com leite","Maracujá com leite, morango com leite ou limonada suíça","16,90"]]),
+      G("Cervejas 600 ml", [
+        ["Heineken","","23,99"],["Baden Baden","IPA, Golden, Witbier ou Cristal","29,99"],["Original","","20,99"],
+        ["Spaten","","19,99"],["Serramalte","","20,99"],["Stella Pure Gold","","23,99"]]),
+      G("Long neck e chopp", [
+        ["Heineken long neck","","15,99"],["Heineken Zero long neck","","15,99"],["Corona long neck","","15,99"],
+        ["Brahma Malzbier long neck","","13,99"],["Chopp Amstel","355 ml","13,99"]])
+    ]
+  },
+  "Drinks": {
+    fotos: [F("tudo-azul","Tudo azul","Drink Tudo Azul com espuma de gengibre")],
+    grupos: [
+      G("Queridinhos Santo Mar", [
+        ["Santo Mar","Gin, syrup artesanal de maracujá, manjericão fresco, água tônica e pimenta rosa","37,99"],
+        ["Ocean Love","Gin, syrup artesanal de morango, sumo de limão-taiti, água tônica, espuma de gengibre e anis-estrelado","39,99"],
+        ["Mar Vermelho","Gin, morango, amora e Red Bull de melancia","39,99"],
+        ["Maldivas","Rum, canela defumada, rodelas de limão-siciliano e Red Bull Tropical","39,99"],
+        ["Sangue de Tubarão","Saquê, hibisco, suco de limão e Licor 43","39,99"],
+        ["Tudo Azul","Gin, curaçau blue, H2OH Limão, espuma de gengibre e raspas de limão","38,99"],
+        ["Santo Tropical","Grenadine, suco de abacaxi, soda, rum e cereja","38,99"],
+        ["Pôr do Sol na Praia","Limão, vodka, mel, tangerina, água com gás, limão-siciliano e espuma de gengibre","39,99"]]),
+      G("Clássicos Santo Mar", [
+        ["Moscow Mule","Vodka, sumo de limão-taiti, syrup artesanal de gengibre e espuma artesanal de gengibre","33,99"],
+        ["Negroni","Bitter Campari, vermute rosso, gin e bitter Angostura","34,99"],
+        ["Mojito","Rum ouro, syrup simples, sumo de limão-taiti, hortelã fresca e água gaseificada","28,99"],
+        ["Margarita","Tequila prata, licor de laranja Triple Sec, sumo de limão-taiti e borda com sal marinho","29,99"],
+        ["Aperol Spritz","Bitter Aperol, espumante brut seco, água gaseificada e laranja","29,99"],
+        ["Sex on the Beach","Vodka, sumo de laranja, Triple Sec Peach e xarope de cranberry","32,99"],
+        ["Jack & Coke","Jack Daniel's, Coca-Cola e limão","39,99"],
+        ["Dry Martini","Gin, vermute e azeitona verde","34,99"],
+        ["Piña Colada","Rum, suco de abacaxi, leite de coco, leite condensado, grenadine e cereja","34,99"],
+        ["Jack Honey Limonade","Jack Honey, Schweppes Citrus e limão-siciliano","39,99"]])
+    ]
+  },
+  "Caipirinhas e doses": {
+    caipi: [
+      ["Caipirinha exótica","Maracujá, pimenta e manjericão",["30,99","33,99","30,99","39,99"]],
+      ["Caipirinha cítrica","Tangerina, limão-siciliano e hortelã",["30,99","33,99","30,99","39,99"]],
+      ["Caipirinha de morango, maracujá ou frutas vermelhas","",["30,99","35,99","32,99","39,99"]],
+      ["Caipirinha de limão","",["28,99","30,99","28,99","35,99"]]
+    ],
+    grupos: [
+      G("Energéticos", [["Red Bull Tradicional","","19,99"],["Red Bull Tropical","","19,99"],["Red Bull Melancia","","19,99"]]),
+      G("Doses", [
+        ["Vodka nacional","","18,99"],["Absolut","","30,99"],["Gin Tanqueray","","28,99"],["Gin Bombay","","28,99"],
+        ["Whisky Red Label","","25,99"],["Whisky Jack Daniel's","","33,99"],["Licor nacional","","22,99"],["Licor 43","","32,99"],
+        ["Tequila José Cuervo Prata","","25,99"],["Tequila José Cuervo Ouro","","30,99"],
+        ["Cachaça Espírito de Minas","","19,99"],["Cachaça Salina","","12,99"],["Cachaça Seleta","","12,99"]])
+    ]
+  }
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lista = itens => `<ul class="itens">${itens.map(([n,d,v]) =>
+  `<li><div><b>${esc(n)}</b>${d ? `<small>${esc(d)}</small>` : ""}</div><span class="v">R$ ${v}</span></li>`).join("")}</ul>`;
+const fotos = fs => fs && fs.length ? `<div class="fotos">${fs.map(f =>
+  `<figure><img src="img/${f.img}.webp" alt="${esc(f.alt)}" loading="lazy"><figcaption>${esc(f.legenda)}</figcaption></figure>`).join("")}</div>` : "";
+const caipis = cs => cs ? `<div class="grupo"><h3>Caipirinhas</h3><div class="rolagem"><table class="tabela-caipi">
+  <thead><tr><th scope="col">Sabor</th><th scope="col">Cachaça</th><th scope="col">Vodka nacional</th><th scope="col">Saquê</th><th scope="col">Vodka importada</th></tr></thead>
+  <tbody>${cs.map(([n,d,p]) => `<tr><td>${esc(n)}${d ? `<small>${esc(d)}</small>` : ""}</td>${p.map(v => `<td>R$ ${v}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div></div>` : "";
+
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+const nomes = Object.keys(ABAS);
+abas.innerHTML = nomes.map((k,i) => `<button class="aba" role="tab" id="aba-${i}" aria-controls="painel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${k}</button>`).join("");
+const botoes = [...abas.querySelectorAll(".aba")];
+function mostrar(i, foco){
+  const a = ABAS[nomes[i]];
+  botoes.forEach((b,j) => { b.setAttribute("aria-selected", j===i); b.tabIndex = j===i ? 0 : -1; });
+  painel.setAttribute("aria-labelledby", "aba-" + i);
+  painel.innerHTML = fotos(a.fotos) + caipis(a.caipi) + a.grupos.map(g =>
+    `<div class="grupo"><h3>${esc(g.titulo)}${g.nota ? `<small>${esc(g.nota)}</small>` : ""}</h3>${lista(g.itens)}</div>`).join("");
+  if (foco) { botoes[i].focus(); botoes[i].scrollIntoView({block:"nearest", inline:"nearest"}); }
+}
+botoes.forEach((b,i) => b.addEventListener("click", () => mostrar(i)));
+abas.addEventListener("keydown", e => {
+  const i = botoes.indexOf(document.activeElement); if (i < 0) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); mostrar((i+1) % botoes.length, true); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); mostrar((i-1+botoes.length) % botoes.length, true); }
+});
+mostrar(0);
+</script>
+</body>
+</html>

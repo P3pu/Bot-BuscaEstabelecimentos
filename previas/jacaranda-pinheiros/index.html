@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jacarandá Restaurante · Pinheiros</title>
+<meta name="description" content="A Villa Jacarandá em Pinheiros: cozinha sul-americana na brasa, café da manhã, almoço executivo, drinks e carta de vinhos. Reserve sua mesa.">
+<meta name="theme-color" content="#F8F3E5">
+<link rel="icon" href="img/logo-villa.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;700&family=Pinyon+Script&display=swap">
+<style>
+:root{
+  --papel:#F8F3E5; --papel2:#F1E9D4; --card:#FFFDF7; --linha:#DCD3BC;
+  --tinta:#1F2420; --muted:#55584F;
+  --folha:#396850; --folha-esc:#24473A; --folha-clara:#608972; --salvia:#A3B7A5;
+  --serif:"Cormorant Garamond",Georgia,serif; --body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif; --script:"Pinyon Script",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--folha);outline-offset:3px;border-radius:4px}
+
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(248,243,229,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo img{height:46px;width:auto}
+.menu{display:flex;gap:26px}
+.menu a{text-decoration:none;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.menu a:hover{color:var(--folha)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font:700 .82rem var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1.5px solid var(--folha);transition:background .2s,color .2s}
+.btn-folha{background:var(--folha);color:#fff}
+.btn-folha:hover{background:var(--folha-esc);border-color:var(--folha-esc)}
+.btn-linha{background:transparent;color:var(--folha)}
+.btn-linha:hover{background:var(--folha);color:#fff}
+.btn svg{width:18px;height:18px}
+
+.olho{font:700 .74rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--folha);margin:0 0 16px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;margin:0}
+h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--folha-esc);text-wrap:balance;padding-top:.08em}
+.script{font-family:var(--script);font-weight:400;color:var(--folha);letter-spacing:0}
+
+/* hero */
+.hero{padding:56px 0 40px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.3rem);color:var(--folha-esc);margin-bottom:20px}
+.hero h1 .script{display:block;font-size:.86em;line-height:1.25;margin-top:6px}
+.hero p.intro{color:var(--muted);font-size:1.08rem;max-width:520px;margin:0 0 26px}
+.nota{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--linha);border-radius:999px;background:var(--card);font-size:.85rem;color:var(--muted);margin-bottom:22px}
+.nota b{color:var(--tinta)}
+.nota .est{color:#b7862b}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.fachada{position:relative}
+.fachada img{width:100%;mix-blend-mode:multiply}
+.ramo{position:absolute;width:90px;opacity:.85;pointer-events:none}
+
+/* faixa de horários */
+.faixa{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--papel2)}
+.faixa .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.faixa div{padding:20px 18px;text-align:center}
+.faixa div+div{border-left:1px solid var(--linha)}
+.faixa small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--folha)}
+.faixa span{font-family:var(--serif);font-size:1.25rem;font-weight:600}
+
+section.bloco{padding:88px 0}
+.cab{text-align:center;max-width:640px;margin:0 auto 40px}
+.cab p{color:var(--muted);margin:14px 0 0}
+
+/* destaques */
+.destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dest{background:var(--card);border:1px solid var(--linha);border-radius:4px;padding:26px 24px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.dest img{height:150px;width:auto;object-fit:contain;margin-bottom:16px}
+.dest h3{font-size:1.45rem;color:var(--folha-esc)}
+.dest p{color:var(--muted);font-size:.92rem;margin:8px 0 12px;flex:1}
+.dest .preco{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--folha)}
+
+/* cardápio */
+.cardapio{background:var(--card);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.abas{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 0 34px;justify-content:flex-start}
+.abas::-webkit-scrollbar{display:none}
+.aba{appearance:none;flex:none;white-space:nowrap;border:1px solid var(--linha);background:var(--papel);color:var(--muted);border-radius:999px;padding:10px 18px;font:700 .78rem var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.aba:hover{color:var(--folha);border-color:var(--folha-clara)}
+.aba[aria-selected="true"]{background:var(--folha);border-color:var(--folha);color:#fff}
+.painel-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.painel-topo p{margin:0;color:var(--muted);max-width:620px}
+.selo{display:inline-block;font:700 .7rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--folha);border:1px solid var(--folha-clara);border-radius:999px;padding:5px 12px;background:var(--papel)}
+.grupos{columns:2;column-gap:56px}
+.grupo{break-inside:avoid;margin:28px 0 0;display:inline-block;width:100%}
+.grupo h3{font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--folha-esc);padding-bottom:8px;border-bottom:1px solid var(--linha);margin-bottom:4px}
+.grupo .gnota{font-size:.88rem;color:var(--muted);margin:8px 0 2px;font-style:italic}
+.itens{list-style:none;margin:0;padding:0}
+.itens li{padding:12px 0;border-bottom:1px dashed var(--linha)}
+.itens li:last-child{border-bottom:0}
+.linha1{display:flex;align-items:baseline;gap:10px}
+.linha1 b{font-family:var(--serif);font-size:1.16rem;font-weight:700;line-height:1.25}
+.linha1 .pont{flex:1;border-bottom:1px dotted #b9b19b;transform:translateY(-4px);min-width:16px}
+.linha1 .v{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--folha);white-space:nowrap}
+.itens small{display:block;color:var(--muted);font-size:.88rem;line-height:1.45;margin-top:3px}
+.tag{display:inline-block;font:700 .64rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:#7a5a12;background:#f6e7bf;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.pais{display:inline-block;min-width:38px;font:700 .66rem var(--body);letter-spacing:.1em;color:var(--folha);border:1px solid var(--salvia);border-radius:4px;padding:1px 5px;margin-right:8px;text-align:center;vertical-align:2px}
+.combo{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:22px 22px 18px;margin-top:28px;break-inside:avoid;display:inline-block;width:100%}
+.combo h3{font-size:1.5rem;color:var(--folha-esc);display:flex;justify-content:space-between;gap:12px}
+.combo h3 span{color:var(--folha)}
+.combo p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+.combo ul{margin:10px 0 0;padding-left:18px;color:var(--tinta);font-size:.92rem;columns:2;column-gap:28px}
+.ilus-painel{float:right;width:150px;margin:0 0 10px 20px;mix-blend-mode:multiply}
+
+/* ambientes */
+.ambientes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.amb{border:1px solid var(--linha);background:var(--card);border-radius:4px;padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+.amb .marca{height:86px;display:flex;align-items:center}
+.amb .marca img{max-height:86px;width:auto}
+.amb h3{font-size:1.5rem;color:var(--folha-esc)}
+.amb p{margin:0;color:var(--muted);font-size:.95rem}
+.amb.raiz{background:#1b1410;color:#efe6d6;border-color:#1b1410;position:relative;overflow:hidden}
+.amb.raiz h3{color:#f3e6c8}
+.amb.raiz p{color:#cdbfa8}
+.amb.raiz .foto{position:absolute;inset:0;background:url(img/raiz-club.webp) center/cover;opacity:.38}
+.amb.raiz>*:not(.foto){position:relative}
+.amb.raiz .marca img{filter:invert(1) brightness(1.6)}
+
+/* reserva */
+.reserva{background:var(--folha-esc);color:#eef2ea;position:relative;overflow:hidden}
+.reserva .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.reserva h2{color:#fff}
+.reserva .olho{color:var(--salvia)}
+.reserva p{color:#cfdccf;margin:16px 0 0;max-width:520px}
+.reserva .ramo{right:-10px;top:-30px;width:120px;opacity:.25;transform:rotate(20deg) scaleX(-1)}
+.cartao{background:var(--papel);color:var(--tinta);border-radius:4px;padding:30px 28px;display:flex;flex-direction:column;gap:14px}
+.cartao h3{font-size:1.6rem;color:var(--folha-esc)}
+.cartao p{color:var(--muted);margin:0;font-size:.95rem}
+.cartao .btn{width:100%}
+.cartao .ou{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;margin:4px 0 -2px}
+
+/* local */
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.info dl{margin:26px 0 0;display:flex;flex-direction:column;gap:18px}
+.info dt{font:700 .72rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--folha)}
+.info dd{margin:4px 0 0;font-size:1.05rem}
+.info .acoes{margin-top:28px}
+.mapa{border:1px solid var(--linha);border-radius:4px;overflow:hidden;min-height:360px;background:var(--papel2)}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;filter:sepia(.25) saturate(.85)}
+
+footer{border-top:1px solid var(--linha);padding:40px 0 110px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:38px;width:auto}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 8px 24px rgba(31,36,32,.18)}
+.barra .btn-linha{background:var(--papel)}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .topo .btn{display:none}
+  .hero{padding:36px 0 28px}
+  .hero .wrap,.reserva .wrap,.local .wrap{grid-template-columns:minmax(0,1fr)}
+  .fachada{order:-1;max-width:420px;margin:0 auto}
+  .destaques,.ambientes{grid-template-columns:minmax(0,1fr)}
+  .grupos{columns:1}
+  section.bloco{padding:64px 0}
+  .barra{display:flex}
+}
+@media (max-width:560px){
+  .faixa .wrap{grid-template-columns:minmax(0,1fr)}
+  .faixa div+div{border-left:0;border-top:1px solid var(--linha)}
+  .faixa div{padding:14px 12px}
+  .combo ul{columns:1}
+  .ilus-painel{width:96px}
+  .dest img{height:120px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Jacarandá poderia ficar. Cardápio e preços conforme o PDF da casa; fotos meramente ilustrativas.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#" aria-label="Jacarandá Restaurante, início"><img src="img/logo-jacaranda.webp" alt="Jacarandá Restaurante" width="520" height="195"></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#cardapio">Cardápio</a><a href="#ambientes">A Villa</a><a href="#reserva">Reservas</a><a href="#local">Como chegar</a>
+  </nav>
+  <a class="btn btn-folha" href="https://www.getinapp.com.br/sao-paulo/villa-jacaranda" target="_blank" rel="noopener">Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="nota"><span class="est" aria-hidden="true">★</span><b>4,4</b> · 2.859 avaliações no Google</div>
+    <p class="olho">A Villa Jacarandá · Pinheiros</p>
+    <h1>Cozinha sul-americana na brasa <span class="script">à sombra do jacarandá</span></h1>
+    <p class="intro">Uma das últimas casas antigas do bairro, com salão ajardinado em volta da árvore centenária que dá nome à casa. Cozinha leve e criativa, com foco no produtor e cortes Angus na parrilla.</p>
+    <div class="acoes">
+      <a class="btn btn-folha" href="https://www.getinapp.com.br/sao-paulo/villa-jacaranda" target="_blank" rel="noopener">Reservar mesa</a>
+      <a class="btn btn-linha" href="#cardapio">Ver cardápio</a>
+    </div>
+  </div>
+  <div class="fachada">
+    <img src="img/fachada.webp" alt="Ilustração a nanquim da entrada da Villa Jacarandá, com árvores e banco de jardim" width="720" height="794">
+  </div>
+</div></section>
+
+<div class="faixa"><div class="wrap">
+  <div><small>Café da manhã</small><span>Terça a domingo · 8h às 12h</span></div>
+  <div><small>Almoço executivo · R$ 119</small><span>Seg. a sex. · 12h às 16h</span></div>
+  <div><small>Parrilla</small><span>Cortes 100% Angus na brasa</span></div>
+</div></div>
+
+<section class="bloco"><div class="wrap">
+  <div class="cab">
+    <p class="olho">Da nossa cozinha</p>
+    <h2>Sabores marcantes, <span class="script">feitos na brasa</span></h2>
+  </div>
+  <div class="destaques">
+    <article class="dest"><img src="img/carpaccio.webp" alt="" width="560" height="402"><h3>Carpaccio rústico do chef</h3><p>Roastbeef de lagarto Angus fatiado, chimichurri, alcaparras, queijo artesanal e rúcula selvática.</p><span class="preco">R$ 69</span></article>
+    <article class="dest"><img src="img/cordeiro.webp" alt="" width="480" height="339"><h3>Carré de cordeiro</h3><p>Lombo do cordeiro com parte do osso da costela, macio e suculento, grelhado no carvão.</p><span class="preco">R$ 189</span></article>
+    <article class="dest"><img src="img/empanadas.webp" alt="" width="480" height="250"><h3>Empanadas argentinas</h3><p>Massa dourada e recheios que mudam sempre. Pergunte os sabores do dia ao garçom.</p><span class="preco">R$ 68</span></article>
+  </div>
+</div></section>
+
+<section class="bloco cardapio" id="cardapio"><div class="wrap">
+  <div class="cab">
+    <p class="olho">Cardápio</p>
+    <h2>Tudo o que sai <span class="script">da nossa cozinha</span></h2>
+    <p>Do café da manhã à carta de vinhos, com os preços da casa.</p>
+  </div>
+  <div class="abas" role="tablist" aria-label="Seções do cardápio" id="abas"></div>
+  <div id="painel" role="tabpanel" tabindex="0"></div>
+</div></section>
+
+<section class="bloco" id="ambientes"><div class="wrap">
+  <div class="cab">
+    <p class="olho">A Villa</p>
+    <h2>Três ambientes <span class="script">que conversam entre si</span></h2>
+    <p>Muito verde, uma árvore centenária e propostas diferentes para cada momento do dia.</p>
+  </div>
+  <div class="ambientes">
+    <article class="amb">
+      <div class="marca"><img src="img/logo-jacaranda.webp" alt="Jacarandá Restaurante" width="520" height="195"></div>
+      <h3>O Jacarandá Restaurante</h3>
+      <p>O salão ajardinado em volta da árvore, com cozinha sul-americana, parrilla a carvão e carta de vinhos.</p>
+    </article>
+    <article class="amb">
+      <div class="marca"><img src="img/logo-padoca.webp" alt="Padoca do Jaca" width="360" height="284"></div>
+      <h3>Padoca do Jaca</h3>
+      <p>De onde vem o pão de fermentação natural dos sanduíches e o café da manhã de terça a domingo.</p>
+    </article>
+    <article class="amb raiz">
+      <div class="foto" aria-hidden="true"></div>
+      <div class="marca"><img src="img/logo-raiz.webp" alt="Raiz Club" width="420" height="167"></div>
+      <h3>Raiz Club</h3>
+      <p>Na porta lateral à adega do salão principal. Basta descer quinze degraus rumo à melhor experiência.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="bloco reserva" id="reserva"><div class="wrap">
+  <div>
+    <p class="olho">Reservas</p>
+    <h2>Guarde uma mesa <span class="script" style="color:var(--salvia)">embaixo da árvore</span></h2>
+    <p>As reservas são feitas pelo Get In, o sistema oficial da casa. Para eventos e outras informações, fale com a equipe pelo WhatsApp.</p>
+  </div>
+  <div class="cartao">
+    <h3>Reservar no Jacarandá</h3>
+    <p>Escolha o dia, o horário e o número de pessoas. A confirmação chega na hora.</p>
+    <a class="btn btn-folha" href="https://www.getinapp.com.br/sao-paulo/villa-jacaranda" target="_blank" rel="noopener">Reservar pelo Get In</a>
+    <p class="ou">eventos e informações</p>
+    <a class="btn btn-linha" href="http://wa.me/551130833003" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      WhatsApp (11) 3083-3003
+    </a>
+  </div>
+  <img class="ramo" src="img/ramo.webp" alt="" width="260" height="567">
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div class="info">
+    <p class="olho">Onde estamos</p>
+    <h2>Villa Jacarandá <span class="script">Pinheiros</span></h2>
+    <dl>
+      <div><dt>Endereço</dt><dd>R. Alves Guimarães, 153<br>Pinheiros, São Paulo – SP, 05410-000</dd></div>
+      <div><dt>Telefone e WhatsApp</dt><dd><a href="tel:+551130833003">(11) 3083-3003</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jacarandabr/" target="_blank" rel="noopener">@jacarandabr</a></dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="btn btn-folha" href="https://www.google.com/maps/dir//R.+Alves+Guimar%C3%A3es,+153+-+Pinheiros,+S%C3%A3o+Paulo+-+SP,+05410-000" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-linha" href="tel:+551130833003">Ligar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Villa Jacarandá em Pinheiros" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Alves%20Guimar%C3%A3es%2C%20153%20-%20Pinheiros%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo-villa.webp" alt="A Villa Jacarandá" width="420" height="315">
+  <span>R. Alves Guimarães, 153 · Pinheiros · São Paulo</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-folha" href="https://www.getinapp.com.br/sao-paulo/villa-jacaranda" target="_blank" rel="noopener">Reservar</a>
+  <a class="btn btn-linha" href="#cardapio">Cardápio</a>
+</div>
+
+<script>
+// Cardápio da Villa Jacarandá, transcrito dos PDFs da casa (cardápio e carta de vinhos).
+// item: [nome, descrição, preço, selo opcional]
+const R = v => "R$ " + v;
+
+const CAFE = [
+  { t: "Sanduíches e toasts", itens: [
+    ["Bauru Artesanal","Presunto royale, tomate e queijo artesanal no pão de fermentação natural",R(52)],
+    ["Rosbife e Coalhada","Rosbife feito na casa com tomate confit, coalhada de ovelha no pão caseirinho",R(48)],
+    ["Ovos Portenhos","Ovos fritos, coalhada de ovelha, quinoa frita, manjericão, cítricos no pão de fermentação natural",R(42)],
+    ["Cogumelo Shitake","Cogumelo salteado, cream cheese, rúcula selvática no pão de fermentação natural",R(48)],
+    ["Figo no Mel","Figo caramelizado com mel, presunto royale, ricota temperada",R(52)],
+    ["Queijo Quente","Pão de fermentação natural, blend de queijos e geleia de tomate",R(52)],
+    ["Salmão Defumado","Salmão defumado, guacamole, cebola roxa e coentro",R(62)],
+    ["Camarão Grelhado","Camarão, maionese de ervas, coentro",R(64)],
+  ]},
+  { t: "Extras", itens: [
+    ["Pão de queijo","",R(9)],["Empanada argentina","",R(24)],["Bolo do dia","",R(18)],
+    ["Ovos mexidos com nata","",R(22)],["Iogurte, frutas, granola e mel","",R(29)],["Fruta do dia","",R(18)],
+    ["Mousse de chocolate","",R(25)],["Panna cotta de frutas vermelhas","",R(28)],["Brownie de chocolate","",R(26)],
+  ]},
+  { t: "Café e infusões", itens: [
+    ["Matte com limão","",R(22)],["Matte com pêssego","",R(22)],["Chá de hibisco","",R(21)],["Chá de capim-santo","",R(20)],
+    ["Chá de hortelã","",R(20)],["Café expresso","",R(14)],["Café coado","",R(10)],["Cappuccino","",R(20)],["Chocolate quente","",R(22)],
+  ]},
+  { t: "Softs", itens: [
+    ["Água Sempre Pura","",R(12)],["Coca-Cola","",R(12)],["Água tônica","",R(12)],["Acqua Panna","",R(37)],["San Pellegrino","",R(39)],
+  ]},
+  { t: "Sucos", itens: [
+    ["Laranja","",R(20)],["Limão","",R(20)],["Maracujá com gengibre","",R(22)],["Abacaxi e purê de pêssego","",R(22)],
+  ]},
+];
+
+const EXECUTIVO = [
+  { t: "Entrada", nota: "Escolha uma opção", itens: [
+    ["Salada de mix de folhas","Finalizada com gergelim, semente de abóbora tostada e parmesão",""],
+    ["Creme do dia","Nossos cremes preparados todos os dias",""],
+  ]},
+  { t: "Principal", nota: "Escolha uma opção", itens: [
+    ["Arroz de Cupim","Arroz caldoso com cupim desfiado e aioli",""],
+    ["Arroz de Lula","Arroz caldoso de lula, ervilha torta, grão-de-bico e aioli",""],
+    ["Fettuccine com Ragu","Massa com ragu de carne e chimichurri",""],
+    ["Sobrecoxa na brasa Korin","Corte de 200 g de frango acompanhado de batata-doce grelhada",""],
+    ["Baby Beef","Miolo da alcatra bovino de 200 g acompanhado de batatas fritas rústicas",""],
+    ["Fettuccine com Abobrinha","Massa feita na manteiga e queijo com abobrinha e manjericão",""],
+  ]},
+  { t: "Sobremesa", nota: "Escolha uma opção", itens: [
+    ["Sobremesa do dia","",""],["Fruta do dia","",""],["Sorvete do dia","",""],
+  ]},
+];
+
+const ENTRADAS = [
+  { t: "Entradas", itens: [
+    ["Croqueta de Matambre a la Leche","Croqueta cremosa de matambre a la leche e aioli",R(48)],
+    ["Beringela Defumada","Beringela defumada na brasa, refrito vasco, coalhada de ovelha, mix de ervas e croutons de zaatar",R(52)],
+    ["Salada com Burrata","Figos, jamón, burrata, azeitonas e tomate-cereja",R(84)],
+    ["Lomito","Sanduíche no pão de fermentação natural da Padoca do Jaca com chorizo grelhado na brasa, queijo mandala, tomate assado e chimichurri",R(66)],
+    ["Empanadas Argentinas","Consulte os sabores",R(68)],
+    ["Salada Jacarandá","Mix de folhas, maçã assada, mini mussarela de búfala, semente de abóbora e molho de mostarda e mel com páprica doce",R(72)],
+  ]},
+  { t: "Para dividir", itens: [
+    ["Provoleta ao Nosso Estilo","Provolone artesanal defumado, tomate assado, escabeche de pimentão, azeite de ervas, manjericão e nosso pão do campo",R(68)],
+    ["Carpaccio Rústico do Chef","Roastbeef fatiado de lagarto Angus, servido com chimichurri e alcaparras, queijo artesanal e rúcula selvática, acompanha pão",R(69)],
+    ["Burrata","Queijo cremoso de leite de búfala, tomate assado e tapenade de azeitonas pretas",R(76)],
+    ["Choripán","Clássico sanduíche argentino e uruguaio, feito com pão de fermentação natural, linguiça finocchiona, chimichurri, maionese defumada na brasa e escabeche de pimentão",R(54)],
+    ["Lulas na Brasa","Lulinhas na brasa, emulsão de ají amarillo, chimichurri, batata-doce na brasa e siciliano",R(68)],
+  ]},
+];
+
+const GRELHA = [
+  { t: "Carnes da nossa grelha", nota: "Da fazenda ao nosso prato. Cortes nobres 100% Angus, individuais, grelhados na brasa de carvão em nossa parrilla.", itens: [
+    ["Carré de Cordeiro","Lombo do cordeiro com parte do osso da costela, macio e suculento",R(189)],
+    ["Chorizo Angus","Corte bovino Angus de 300 g, com ótimo marmoreio e perfeita gordura lateral",R(159)],
+    ["Ancho Angus","Corte bovino Angus de 300 g, perfeita combinação entre o “Ojo de Bife Ancho” e gordura que derrete na boca",R(169)],
+    ["Assado de Tiras","Corte bovino argentino de 320 g, costela do dianteiro cortada na transversal, com tira e marmoreio perfeito",R(186)],
+    ["Entraña Black Angus","Corte bovino argentino de 320 g, pouca gordura, muito popular na América Latina",R(169)],
+    ["Paleta de Cordeiro","Paleta de cordeiro assada inteira na brasa, chimichurri de hortelã",R(340),"para 2 pessoas"],
+    ["Prime Rib Suíno","Corte de prime rib de porco Duroc de 350 g, regado com chimichurri da casa e limão-siciliano",R(139)],
+    ["Sobrecoxa Grelhada","Sobrecoxa desossada de frango Korin grelhada na brasa e refrito vasco",R(110)],
+    ["Prancha de Frutos do Mar","Polvo, camarão, lulinhas, mexilhão, batata bolinha, cenoura e molho bisque",R(420)],
+  ]},
+  { t: "Acompanhamentos", itens: [
+    ["Mix de folhas e ervas","Queijo Tulha, semente de abóbora e emulsão de siciliano",R(52)],
+    ["Batata-doce na brasa","Molho huancaína (gergelim e ají amarillo), azeite de salsa e coentro",R(48)],
+    ["Papas fritas rústicas","Com azeite de salsa e alho",R(45)],
+    ["Couve-flor na brasa","Emulsão de castanha e manjericão",R(52)],
+    ["Cebolas assadas e gratinadas","Com queijo provolone",R(56)],
+  ]},
+];
+
+const CLASSICOS = [
+  { t: "Clássicos do Jacarandá", itens: [
+    ["Milanesa Fugazzeta","Milanesa de chorizo, blend de queijos gratinados com cebola tostada e orégano, acompanhada de papas fritas rústicas",R(168)],
+    ["Terra e Mar","Arroz caldoso de camarão, finalizado com camarão grelhado, guanciale, ervas, siciliano e emulsão de alho confitado",R(168)],
+    ["Pescado na Brasa","Peixe na brasa, purê de cenoura e zimbro, coalhada de ovelha, cenouras assadas, refrito vasco e ervas",R(126)],
+    ["Fettuccine com Ragu","Massa com ragu de carne e chimichurri",R(99)],
+    ["Fettuccine com Pesto Portenho","Massa com pesto de manjericão, orégano e amêndoas, chimichurri e queijo Tulha",R(92)],
+    ["Arroz de Lula","Arroz caldoso de lula, ervilha torta, grão-de-bico e aioli",R(139)],
+    ["Polvo Grelhado","Polvo grelhado com arroz negro, romesco, tomate-cereja e chimichurri",R(196)],
+    ["Ravioli di Zucca do Antonietta","Massa fresca do pastifício Antonietta, recheada com creme de abóbora cabotiá e mostarda de Cremona, fonduta de queijos e sementes de abóbora tostadas",R(185),"Boa Lembrança 2026"],
+  ]},
+];
+
+const SOBREMESAS = [
+  { t: "Sobremesas", itens: [
+    ["Pudim de Queijo","Pudim de queijo da Serra da Canastra",R(38)],
+    ["Crumble de Pera","Peras assadas, crumble de castanha-do-pará, sorvete de nata e toffee de mascavo e canela",R(64),"para 2 pessoas"],
+    ["Alfajor Jacarandá","Biscoito de amêndoas, doce de leite e calda de chocolate 70%",R(42)],
+    ["Sorvete ou Sorbet do Dia","Consulte os sabores",R(24)],
+    ["Brownie de Chocolate com Sorvete","Brownie de chocolate com sorvete",R(46)],
+  ]},
+];
+
+const BEBIDAS = [
+  { t: "Bebidas", itens: [
+    ["Água Sempre Pura","",R(12)],["Coca-Cola","",R(12)],["Água tônica","",R(12)],["Acqua Panna","",R(37)],["San Pellegrino","",R(39)],
+  ]},
+  { t: "Sucos", itens: [["Laranja","",R(20)],["Limão","",R(20)]] },
+  { t: "Cervejas", itens: [["Heineken","",R(20)],["Stella Artois","",R(20)],["Corona","",R(24)]] },
+  { t: "Café e infusões", itens: [
+    ["Matte com limão","",R(22)],["Matte com pêssego","",R(22)],["Chá de hibisco","",R(21)],["Chá de capim-santo","",R(20)],["Chá de hortelã","",R(20)],["Café expresso","",R(14)],
+  ]},
+  { t: "Mocktails", itens: [
+    ["Pink Ginger Mule","Água com gás, xarope de grenadine, suco de limão e espuma de gengibre",R(34)],
+    ["Dolange","Purê de pêssego, suco de limão, suco de abacaxi concentrado e água com gás",R(30)],
+    ["Passion Ginger","Maracujá, água de coco e gengibre",R(22)],
+  ]},
+];
+
+const DRINKS = [
+  { t: "Clássicos", itens: [
+    ["Banzeiro","Cachaça, suco de limão, xarope de açúcar, vinho tinto e espuma de gengibre",R(46)],
+    ["Basil Smash","Gin, suco de limão, xarope de açúcar e manjericão",R(46)],
+    ["Bee’s Knees","Gin, suco de limão, mel e clara de ovo",R(45)],
+    ["Espresso Martini","Vodka, café espresso e licor de café",R(47)],
+    ["Fitzgerald","Gin, suco de limão, xarope de açúcar e angostura bitter",R(46)],
+    ["French 75","Gin, suco de limão, xarope de açúcar e espumante brut",R(47)],
+    ["Old Fashioned","Whiskey, xarope de açúcar e angostura bitter",R(49)],
+    ["Tom Collins","Gin, suco de limão, xarope de açúcar e água com gás",R(44)],
+    ["Boulevardier","Whisky, vermute tinto e amaro",R(49)],
+    ["Kingston","Rum envelhecido, vermute tinto e amaro",R(48)],
+    ["Manhattan","Whisky, vermute tinto, angostura bitter e cereja amarena",R(46)],
+    ["Margarita","Tequila prata, suco de limão, Cointreau e flor de sal",R(44)],
+    ["Moscow Mule","Vodka, suco de limão, xarope de açúcar e espuma de gengibre",R(45)],
+    ["NY Sour","Whisky, xarope de açúcar, suco de limão e vinho tinto",R(48)],
+    ["White Lady","Gin, Cointreau, suco de limão, xarope de açúcar e clara de ovo",R(46)],
+    ["Penicillin","Whisky, mel, xarope de gengibre e suco de limão",R(49)],
+    ["Pisco Sour","Pisco, suco de limão, xarope de açúcar e clara de ovo",R(47)],
+    ["Whisky Sour","Whiskey, xarope de açúcar, suco de limão e clara de ovo",R(48)],
+    ["Negroni","Gin, vermute tinto e amaro",R(48)],
+    ["Carajillo","Café espresso e Licor 43",R(42)],
+  ]},
+  { t: "Autorais", itens: [
+    ["NY Sour Clarificado","Whisky, suco de limão, açúcar e vinho tinto clarificado com leite",R(52)],
+    ["Hibiscus Lady","Gin, hibisco, suco de limão, açúcar e clara de ovo",R(49)],
+    ["Forbidden","Vinho do Porto, aceto balsâmico, purê de frutas vermelhas e água com gás",R(52)],
+    ["After Midnight","Infusão de rum com óleo de coco, Cynar 70 e vermute rosso",R(55)],
+  ]},
+  { t: "Doses", itens: [
+    ["Red Label","",R(38)],["Black Label","",R(42)],["Gold Label","",R(65)],["Blue Label","",R(140)],
+    ["Ballantine’s 10","",R(40)],["Old Parr","",R(45)],["Glenfiddich 12","",R(58)],["Glenfiddich 15","",R(68)],
+    ["Cardhu 12","",R(60)],["Jameson","",R(35)],["Bulleit","",R(48)],["Jack Daniel’s","",R(45)],
+    ["Jack Daniel’s Honey","",R(42)],["Jack Daniel’s Fire","",R(42)],["Chivas 12","",R(40)],["Singleton","",R(42)],
+    ["Talisker","",R(72)],["Royal Salute","",R(140)],["Buchanan’s","",R(52)],["Swing","",R(62)],
+    ["Frangelico","",R(35)],["Baileys","",R(42)],["Licor 43","",R(42)],["Cachaça Jacarandá","",R(30)],
+    ["Cachaça de Jambu","",R(30)],["Cachaça Weber Haus Amburana","",R(30)],["Tanqueray","",R(38)],["Hendrick’s","",R(52)],
+    ["Bombay Sapphire","",R(38)],["Grey Goose","",R(45)],["Vodka VDK APTK Spirits","",R(35)],
+  ]},
+];
+
+// vinho: [país, rótulo, preço]
+const V = (p, n, v, d) => [n, d || "", R(v), null, p];
+const VINHOS = [
+  { t: "Espumantes", itens: [V("BRA","Marzarotto Espumante Brut",160),V("ITA","Prosecco Millesimato Extra Dry",175)] },
+  { t: "Brancos", itens: [
+    V("CHI","Maturana Trohe Sauvignon Blanc · Valle de Colchagua",300),V("CHI","Salto Grande Reserva Chardonnay · Valle Central",177),
+    V("CHI","Puente Austral Sauvignon Blanc · Valle Central",180),V("CHI","Laguna Andina Sauvignon Blanc",150),
+    V("URU","El Capricho Verdejo · Durazno",199),V("ARG","Uma Torrontés · Mendoza",159),V("ARG","Flores Blancas Viognier",177),
+    V("ARG","Balsa de Piedra Semillón",180),V("NZL","Stoneburn Riesling · Marlborough",275),
+    V("POR","Torre de Menagem Alvarinho · Vinhos Verdes",193),V("AFR","Kyburg Chenin Blanc · Stellenbosch",370),
+  ]},
+  { t: "Rosés", itens: [V("URU","El Capricho Tannat · Durazno",189),V("ARG","Mikron Rosé Syrah e Tempranillo",160)] },
+  { t: "Laranjas", itens: [V("CHI","Maturana Vox Viognier",316),V("CHI","Maturana Naranjo Torontel",316),V("ARG","El Zorrito Chardonnay",235)] },
+  { t: "Sem álcool", itens: [
+    V("ESP","Natureo Sparkling 0,0 · Moscatel · Catalunha",149,"Espumante"),V("ESP","Natureo Muscat 0,0 · Moscatel · Catalunha",149,"Vinho branco"),
+  ]},
+  { t: "Tintos", itens: [
+    V("CHI","Puente Austral Gran Reserva Cabernet Sauvignon",222),V("CHI","Puente Austral Carménère Reserva Privada",196),
+    V("CHI","Laguna Andina Reserva Carménère",165),V("CHI","Laguna Andina Reserva Cabernet Sauvignon",165),
+    V("CHI","Laguna Andina Reserva Merlot",165),V("CHI","Salto Grande Reserva Merlot · Valle Central",177),
+    V("CHI","Maturana Etéreo Carménère · Valle de Colchagua",278),V("CHI","Panchita San Francisco · Maule",316),
+    V("CHI","MW Maturana Wines Carménère 2018",800),V("CHI","Puente Austral Reserva Privada Cabernet Sauvignon · Valle Central",172),
+    V("URU","El Capricho Tannat",204),V("URU","El Capricho Aguará Tannat · Durazno",580),
+    V("ARG","Agostino Estate Malbec · Mendoza",200),V("ARG","Balsa de Piedra Blend de Tintas · Mendoza",216),
+    V("ARG","Bodega Mauricio Lorca Graffiti Cabernet Sauvignon · Mendoza",152),V("ARG","Flores Negras Pinot Noir · Mendoza",187),
+    V("ARG","Tintillo Bonarda e Malbec · Mendoza",195),V("ARG","Santa Julia El Burro Malbec Orgânico",235),
+    V("ARG","Uma Cabernet Sauvignon · Mendoza",167),V("ESP","Finca Valdeguinea (Joven) 2023 · Rioja",229),
+    V("ITA","Arenile Montepulciano d’Abruzzo DOC 2023 · Abruzzo",201),V("ITA","Brezza Dolcetto d’Alba DOC 2023 · Piemonte",340),
+    V("ITA","Paololeo Primitivo · Puglia",239),V("ITA","Montostoli Chianti DOCG 2023 · Toscana",221),
+    V("ITA","Podere La Vigna Dragone IGT Toscana 2022",219),V("ITA","Monteleone Etna Rosso DOC",585),
+    V("POR","Duas Árvores Gran Reserva · Douro",720),V("POR","Lobo de Vasconcellos Perescuma Tinto 2021 · Alentejo",230),
+    V("FRA","Cave des Hautes Côtes Pinot Noir · Bourgogne",407),V("AFR","Kyburg Merlot · Stellenbosch",370),
+    V("AFR","Kyburg Cabernet Sauvignon · Stellenbosch",370),
+  ]},
+  { t: "Seleção especial", itens: [
+    V("FRA","Château Durfort-Vivens 1982 · Margaux, 2ème Grand Cru Classé","4.000","Cabernet Sauvignon, com Merlot e Cabernet Franc"),
+    V("FRA","Château d’Anglès La Clape Grand Vin 2014","1.800","Mourvèdre, Syrah e Grenache"),
+    V("POR","Casa Ferreirinha Reserva Especial 2009","3.500","Touriga Nacional, Touriga Franca, Tinta Roriz e Tinta Cão"),
+  ]},
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const item = ([n, d, p, tag, pais]) => `<li><div class="linha1"><b>${pais ? `<span class="pais">${pais}</span>` : ""}${esc(n)}${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</b>${p ? `<span class="pont"></span><span class="v">${p}</span>` : ""}</div>${d ? `<small>${esc(d)}</small>` : ""}</li>`;
+const grupos = gs => `<div class="grupos">${gs.map(g => `<div class="grupo"><h3>${esc(g.t)}</h3>${g.nota ? `<p class="gnota">${esc(g.nota)}</p>` : ""}<ul class="itens">${g.itens.map(item).join("")}</ul></div>`).join("")}</div>`;
+const topo = (txt, selo, img) => `<div class="painel-topo"><p>${txt}</p>${selo ? `<span class="selo">${selo}</span>` : ""}</div>${img ? `<img class="ilus-painel" src="img/${img}.webp" alt="" loading="lazy">` : ""}`;
+
+const ABAS = {
+  "Café da manhã": () => topo("Pão de fermentação natural da Padoca do Jaca, ovos caipiras e produtos de pequenos produtores.", "Ter. a dom. · 8h às 12h") +
+    `<div class="combo"><h3>Café Jacarandá <span>${R(99)}</span></h3><p>Um café completo para começar o dia:</p><ul>
+      <li>Pão de brioche</li><li>Pão de queijo (2 unid.)</li><li>Ovos caipiras mexidos com natas</li><li>Requeijão defumado</li>
+      <li>Bolo do dia</li><li>Presunto feito na casa</li><li>Queijo artesanal Pé do Morro</li><li>Iogurte artesanal da Fazenda Atalaia</li>
+      <li>Granola feita na casa</li><li>Mel</li><li>Fruta da estação</li></ul>
+      <p><b>+ 1 tostada à escolha:</b> Ovos Portenhos, Rosbife, Cogumelo Shitake ou Bauru.</p></div>` + grupos(CAFE),
+  "Almoço executivo": () => topo(`Entrada, principal e sobremesa por <b>${R(119)}</b>. Servido de segunda a sexta, exceto feriados.`, "Seg. a sex. · 12h às 16h") + grupos(EXECUTIVO),
+  "Entradas": () => topo("Para começar ou dividir na mesa.", "", "carpaccio") + grupos(ENTRADAS),
+  "Da grelha": () => topo("Cortes grelhados na brasa de carvão da nossa parrilla.", "100% Angus", "cordeiro") + grupos(GRELHA),
+  "Clássicos": () => topo("Os pratos que contam a história da casa.", "") + grupos(CLASSICOS),
+  "Sobremesas": () => topo("Para fechar com doçura.", "") + grupos(SOBREMESAS),
+  "Bebidas": () => topo("Sucos, cervejas, cafés e mocktails sem álcool.", "", "drink") + grupos(BEBIDAS),
+  "Drinks": () => topo("Não encontrou o seu drink favorito? Consulte o garçom.", "", "martini") + grupos(DRINKS),
+  "Vinhos": () => topo("Rótulos da América do Sul e do mundo, servidos em garrafa.", "Carta de vinhos") + grupos(VINHOS),
+};
+
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+const nomes = Object.keys(ABAS);
+abas.innerHTML = nomes.map((k, i) => `<button class="aba" role="tab" id="aba-${i}" aria-controls="painel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${k}</button>`).join("");
+const botoes = [...abas.querySelectorAll(".aba")];
+function mostrar(i, foco){
+  botoes.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  painel.setAttribute("aria-labelledby", "aba-" + i);
+  painel.innerHTML = ABAS[nomes[i]]();
+  const b = botoes[i]; // rola só a fileira de abas, sem mexer na página
+  if (b.offsetLeft < abas.scrollLeft || b.offsetLeft + b.offsetWidth > abas.scrollLeft + abas.clientWidth)
+    abas.scrollLeft = b.offsetLeft - 16;
+  if (foco) botoes[i].focus();
+}
+botoes.forEach((b, i) => {
+  b.addEventListener("click", () => mostrar(i));
+  b.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { e.preventDefault(); mostrar((i + d + botoes.length) % botoes.length, true); }
+  });
+});
+mostrar(0);
+</script>
+</body>
+</html>
