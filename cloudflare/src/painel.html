@@ -313,6 +313,7 @@ select.status{font-size:.82rem}
       <select id="fStatus" aria-label="Status"><option value="">Qualquer status</option></select>
       <select id="fSort" aria-label="Ordenar"><option value="p">Prioridade de contato</option><option value="a">Mais avaliações</option><option value="r">Melhor nota</option><option value="u">Atualizados por último</option></select>
       <label class="chk"><input type="checkbox" id="fWa"> Só com WhatsApp</label>
+      <label class="chk"><input type="checkbox" id="fPp"> Só com prévia feita</label>
       </div>
     </div>
     <div class="chips" id="chips"></div>
@@ -373,7 +374,7 @@ const IC={
   down:SVG('<path d="m6 9 6 6 6-6"/>').replace("<svg ",'<svg class="chev" '),
 };
 let LEADS=[], STATE={}, db=null, canWrite=false, shown=40, openId=null;
-const PADRAO={q:"",n:"",b:"",s:"",st:"",sort:"p",wa:false,fu:false};
+const PADRAO={q:"",n:"",b:"",s:"",st:"",sort:"p",wa:false,fu:false,pp:false};
 const F={...PADRAO};
 let DIAS_FU=3;
 const diasDesde=iso=>iso?Math.floor((Date.now()-new Date(iso).getTime())/864e5):0;
@@ -441,7 +442,7 @@ function hbars(el,key,field){
 /* ---------- lista ---------- */
 function filtered(f=F){
   const ts=termos(f.q).map(t=>[t,dig(t)]);
-  let r=LEADS.filter(l=>(!f.n||l.n===f.n)&&(!f.b||l.b===f.b)&&(f.s===""||l.s===+f.s)&&(!f.wa||l.w)&&(!f.fu||fuEstado(l)==="pendente")&&stOk(stOf(l.id),f.st)
+  let r=LEADS.filter(l=>(!f.n||l.n===f.n)&&(!f.b||l.b===f.b)&&(f.s===""||l.s===+f.s)&&(!f.wa||l.w)&&(!f.pp||l.pp)&&(!f.fu||fuEstado(l)==="pendente")&&stOk(stOf(l.id),f.st)
     &&ts.every(([t,d])=>l._ix.includes(t)||(d.length>=3&&l._dg.includes(d))));
   if(f===F)r=ordenar(r);
   return r;
@@ -509,7 +510,7 @@ function chipsAtivos(){
   if(F.q.trim())c.push(["q",`“${F.q.trim()}”`]);
   if(F.n)c.push(["n",F.n]);if(F.b)c.push(["b",F.b]);if(F.st&&(GRUPOS[F.st]||SL[F.st]))c.push(["st",(GRUPOS[F.st]||SL[F.st]).l]);
   if(F.s!=="")c.push(["s",F.s==="0"?"sem site":"só rede social"]);if(F.wa)c.push(["wa","com WhatsApp"]);
-  if(F.fu)c.push(["fu","acompanhamento pendente"]);
+  if(F.fu)c.push(["fu","acompanhamento pendente"]);if(F.pp)c.push(["pp","com prévia feita"]);
   return c;
 }
 function vazioHTML(ativos){
@@ -701,7 +702,7 @@ $("list").addEventListener("click",e=>{
   else if(a==="wa"&&stOf(id)==="novo"&&canWrite){const antes=foto();save(id,{status:"contatado"}).then(ok=>{refresh();if(ok)comemorar(antes,"marcado como contatado")})}
 });
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b)removerFiltro(b.dataset.k)});
-function syncControls(){$("fNicho").value=F.n;$("fBairro").value=F.b;$("fStatus").value=F.st;$("fSit").value=F.s;$("fWa").checked=F.wa;$("fSort").value=F.sort;$("q").value=F.q}
+function syncControls(){$("fNicho").value=F.n;$("fBairro").value=F.b;$("fStatus").value=F.st;$("fSit").value=F.s;$("fWa").checked=F.wa;$("fPp").checked=F.pp;$("fSort").value=F.sort;$("q").value=F.q}
 let qT;$("q").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value;shown=40;renderList()},120)});
 // atalhos: "/" vai para a busca; Esc limpa a busca ou fecha o detalhe aberto
 document.addEventListener("keydown",e=>{
@@ -726,6 +727,7 @@ $("fToggle").onclick=()=>{const o=$("fmore").classList.toggle("open");$("fToggle
 window.addEventListener("hashchange",()=>{lerHash();syncControls();shown=40;refresh()});
 [["fNicho","n"],["fBairro","b"],["fSit","s"],["fStatus","st"],["fSort","sort"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{F[k]=e.target.value;shown=40;refresh()}));
 $("fWa").addEventListener("change",e=>{F.wa=e.target.checked;shown=40;refresh()});
+$("fPp").addEventListener("change",e=>{F.pp=e.target.checked;shown=40;refresh()});
 $("more").onclick=()=>{shown+=40;renderList()};
 
 /* ---------- inicialização ---------- */
