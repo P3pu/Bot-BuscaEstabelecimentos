@@ -68,14 +68,17 @@ export function nichoPorSlug(slug) {
 }
 
 // Leads com prévia feita à mão em previas/<pasta>/ (servida em /previa/<pasta>/).
-// Chave: id do lead (o mesmo que aparece em /exemplo/<id>). Valor: nome da pasta.
+// Chave: id do lead (o mesmo que aparece em /exemplo/<id>).
+//   pasta:       nome da pasta em previas/
+//   cardapioPdf: true se a prévia foi montada a partir do cardápio em PDF do lead;
+//                ele passa a receber a mensagem E (ver mensagens.js)
 export const PREVIAS_PROPRIAS = {
-  "13744464837021591671": "croma-burguers-itaquera", // Croma Burguers Itaquera
+  "13744464837021591671": { pasta: "croma-burguers-itaquera", cardapioPdf: true }, // Croma Burguers Itaquera
 };
 
 export function linkPrevia(base, lead) {
-  const pasta = PREVIAS_PROPRIAS[lead.id];
-  if (pasta) return `${base}/previa/${pasta}/`;
+  const propria = PREVIAS_PROPRIAS[lead.id];
+  if (propria) return `${base}/previa/${propria.pasta}/`;
   return `${base}/exemplo/${encodeURIComponent(lead.id)}`;
 }
 
