@@ -74,6 +74,11 @@ export function nichoPorSlug(slug) {
 //                ele passa a receber a mensagem E (ver mensagens.js)
 export const PREVIAS_PROPRIAS = {
   "13744464837021591671": { pasta: "croma-burguers-itaquera", cardapioPdf: true }, // Croma Burguers Itaquera
+  "4673954353754659111": { pasta: "santo-mar-tatuape", cardapioPdf: true },     // Santo Mar Tatuapé
+  "9773259598721470861": { pasta: "tantin-bar-pinheiros", cardapioPdf: true },  // Tantin Bar Pinheiros
+  "4857617974623389399": { pasta: "cadillac-bbq-mooca", cardapioPdf: true },    // Cadillac BBQ
+  "14538618271644018723": { pasta: "jacaranda-pinheiros", cardapioPdf: true },  // Jacarandá Restaurante
+  "3977733140173633507": { pasta: "bar-mooca", cardapioPdf: true },             // Bar Mooca
 };
 
 export function linkPrevia(base, lead) {

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tantin Bar & Cozinha · Pinheiros</title>
+<meta name="description" content="Boteco brasileiro em Pinheiros: belisquetes, pratos para compartilhar, menu executivo e drinks com cachaça. Reserve sua mesa.">
+<meta name="theme-color" content="#CA3D4C">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;500;700&family=Yellowtail&display=swap">
+<style>
+:root{
+  --vermelho:#CA3D4C; --vermelho-esc:#A72F3D; --verde:#033922; --verde2:#0B4A2F; --vinho:#5E2F2E;
+  --mostarda:#DDAF4A; --laranja:#E3945A; --preto:#141010; --branco:#fff; --creme:#FBF1E6;
+  --display:"Anton",Impact,"Arial Narrow",sans-serif; --body:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --script:"Yellowtail",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--preto);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--mostarda);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* aviso */
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.marca{display:block;height:auto;aspect-ratio:1200/341}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--vermelho);border-bottom:3px solid var(--preto)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.topo .marca{width:132px}
+.menu{display:flex;gap:22px;font:400 1rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.menu a{text-decoration:none;color:var(--branco)}.menu a:hover{color:var(--preto)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2.5px solid var(--preto);border-radius:6px;padding:12px 20px;
+  font:400 1.05rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  box-shadow:4px 4px 0 var(--preto);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--preto)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--preto)}
+.btn-verde{background:var(--verde);color:var(--branco)}
+.btn-mostarda{background:var(--mostarda);color:var(--preto)}
+.btn-branco{background:var(--branco);color:var(--preto)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:9px 14px;font-size:.92rem;box-shadow:3px 3px 0 var(--preto)}
+
+/* hero */
+.hero{background:var(--vermelho);color:var(--branco);padding:56px 0 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero .marca{width:min(100%,460px);margin:22px 0 0}
+.script{font:400 clamp(1.9rem,4.6vw,2.8rem)/1 var(--script);color:var(--branco);margin:18px 0 4px;transform:rotate(-3deg);transform-origin:left}
+.script b{font:400 1.3em/1 var(--display);color:var(--preto);letter-spacing:.02em;margin-left:.2em}
+h1{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.15 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:22px 0 14px;max-width:24ch}
+.hero p.sub{font-size:1.08rem;max-width:44ch;margin:0 0 26px}
+.nota{display:inline-flex;align-items:center;gap:8px;background:var(--preto);color:var(--branco);border-radius:999px;padding:7px 14px;font-size:.88rem}
+.nota b{color:var(--mostarda)}
+.acoes{display:flex;flex-wrap:wrap;gap:14px}
+.cartaz{background:var(--verde);border:3px solid var(--preto);box-shadow:10px 10px 0 var(--preto);padding:28px 26px;transform:rotate(1.5deg);clip-path:polygon(0 2%,100% 0,98% 100%,2% 97%)}
+.cartaz h2{font:400 1.7rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px;color:var(--mostarda)}
+.cartaz ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cartaz li{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.25);padding-bottom:10px}
+.cartaz li span{font:400 1.02rem/1.2 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.cartaz li small{display:block;font:400 .86rem/1.35 var(--body);text-transform:none;letter-spacing:0;color:#d8e6dd;margin-top:3px}
+.cartaz li b{font:400 1.05rem/1.2 var(--display);color:var(--mostarda);white-space:nowrap}
+.cartaz .ver{display:inline-block;margin-top:16px;color:var(--branco);font-weight:700}
+
+/* faixa */
+.faixa{background:var(--preto);color:var(--mostarda);overflow:hidden;border-block:3px solid var(--preto)}
+.faixa div{display:flex;gap:36px;padding:12px 0;white-space:nowrap;width:max-content;animation:corre 30s linear infinite;font:400 1.2rem/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.faixa span:nth-child(even){color:var(--branco)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* seções */
+section.bloco{padding:80px 0}
+.olho{font:400 1rem/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--vermelho);margin:0 0 10px}
+h2.tit{font:400 clamp(2.1rem,5vw,3.3rem)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+h2.tit em{font:400 .9em/1 var(--script);text-transform:none;color:var(--vermelho);letter-spacing:0}
+.intro{max-width:60ch;color:#4b3a39;margin:0 0 30px}
+
+/* cardápio */
+.abas{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:4px 4px 10px;margin:0 -4px 14px}
+.abas::-webkit-scrollbar{display:none}
+.aba{appearance:none;flex:none;border:2.5px solid var(--preto);background:var(--branco);color:var(--preto);border-radius:6px;padding:10px 16px;
+  font:400 1rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.aba[aria-selected="true"]{background:var(--verde);color:var(--mostarda);box-shadow:3px 3px 0 var(--preto)}
+.filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;font-size:.92rem;color:#4b3a39}
+.filtro{appearance:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #c9b8ae;background:transparent;border-radius:999px;padding:7px 13px;font:500 .88rem var(--body);color:var(--preto);cursor:pointer}
+.filtro[aria-pressed="true"]{background:var(--preto);color:var(--branco);border-color:var(--preto)}
+.ico{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font:700 .66rem/1 var(--body);flex:none}
+.painel{background:var(--verde);color:var(--branco);border:3px solid var(--preto);box-shadow:8px 8px 0 var(--preto);padding:30px clamp(18px,4vw,40px)}
+.painel h3{font:400 1.5rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--mostarda);margin:30px 0 14px}
+.painel h3:first-child{margin-top:0}
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.itens li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px dashed rgba(255,255,255,.22)}
+.itens .nome{font:400 1.1rem/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--mostarda);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.itens .nome .ico{color:var(--branco)}
+.itens .preco{font:400 1.1rem/1.2 var(--display);white-space:nowrap;color:var(--branco)}
+.itens p{grid-column:1/-1;margin:0;color:#d8e6dd;font-size:.95rem}
+.itens li[hidden]{display:none}
+.nota-painel{margin:18px 0 0;font-size:.9rem;color:#d8e6dd}
+.vazio{color:#d8e6dd;margin:8px 0 0}
+
+/* almoço executivo */
+.almoco{background:var(--laranja)}
+.almoco .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:44px;align-items:start}
+.almoco .olho{color:var(--preto)}
+.almoco h2.tit em{color:var(--preto)}
+.almoco .intro{color:#3b2417}
+.combo{display:inline-block;background:var(--preto);color:var(--branco);padding:10px 16px;font:400 1.05rem/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.dias{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dias li{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:start;background:#f1b27f;border:2.5px solid var(--preto);padding:14px 16px}
+.dias li.hoje{background:var(--branco);box-shadow:6px 6px 0 var(--preto)}
+.dias .dia{font:400 1.05rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.dias .dia small{display:block;font:700 .7rem/1 var(--body);letter-spacing:.12em;color:var(--vermelho-esc);margin-top:6px}
+.dias .prato{font-size:.97rem}
+.dias .valor{font:400 1.1rem/1.2 var(--display);white-space:nowrap}
+.semana{margin-top:22px}
+.semana h3{font:400 1.3rem/1 var(--display);text-transform:uppercase;letter-spacing:.05em;margin:0 0 10px}
+
+/* reservas */
+.reserva{background:var(--verde);color:var(--branco)}
+.reserva .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.reserva .olho{color:var(--mostarda)}
+.reserva h2.tit em{color:var(--mostarda)}
+.reserva .intro{color:#d8e6dd}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:14px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--verde2);border:2.5px solid var(--preto);padding:16px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:48px;height:48px;background:var(--mostarda);color:var(--preto);font:400 1.5rem/1 var(--display);border:2.5px solid var(--preto)}
+.passos b{display:block;font:400 1.1rem/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--mostarda)}
+.passos span{font-size:.95rem;color:#d8e6dd}
+
+/* local */
+.local .wrap.grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:stretch}
+.info dl{margin:0 0 24px;display:grid;gap:16px}
+.info dt{font:400 .95rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--vermelho)}
+.info dd{margin:5px 0 0;font-size:1.05rem}
+.mapa{border:3px solid var(--preto);box-shadow:8px 8px 0 var(--preto);min-height:340px;background:#eadfd3}
+.mapa iframe{display:block;width:100%;height:100%;min-height:340px;border:0}
+
+footer{background:var(--preto);color:#cfc6c3;padding:36px 0 110px;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .marca{width:110px}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:14px 10px}
+
+@media (max-width:880px){
+  .menu{display:none}
+  .hero{padding:40px 0 56px}
+  .hero .wrap,.almoco .wrap,.reserva .wrap,.local .wrap.grade{grid-template-columns:minmax(0,1fr)}
+  .cartaz{transform:none;box-shadow:6px 6px 0 var(--preto)}
+  .itens{grid-template-columns:minmax(0,1fr)}
+  section.bloco{padding:60px 0}
+  .topo .btn{display:none}
+  .barra{display:flex}
+  footer{padding-bottom:100px}
+}
+@media (max-width:480px){
+  .dias li{grid-template-columns:minmax(0,1fr) auto}
+  .dias .prato{grid-column:1/-1;grid-row:2}
+  .painel{box-shadow:5px 5px 0 var(--preto)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Tantin Bar &amp; Cozinha poderia ficar. Cardápio e preços conforme o PDF da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a href="#topo"><img class="marca" src="img/logo.webp" alt="Tantin Bar &amp; Cozinha" width="132" height="38"></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#cardapio">Cardápio</a><a href="#almoco">Almoço</a><a href="#reservas">Reservas</a><a href="#local">Como chegar</a>
+  </nav>
+  <a class="btn btn-verde" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar mesa</a>
+</div></header>
+
+<main id="topo">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="nota"><span aria-hidden="true">★</span> <b>4,8</b> · 4.771 avaliações no Google</span>
+    <img class="marca" src="img/logo.webp" alt="" width="460" height="131">
+    <p class="script" aria-hidden="true">para encher o <b>BUCHIN</b></p>
+    <h1>Boteco brasileiro em Pinheiros: belisquete, prato pra dividir e cachaça da casa</h1>
+    <p class="sub">A famosa coxinha, carne de sol feita na casa, costela de 12 horas, caipirinhas de fruta brasileira e menu executivo de segunda a sexta.</p>
+    <div class="acoes">
+      <a class="btn btn-verde" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar mesa</a>
+      <a class="btn btn-branco" href="#cardapio">Ver cardápio</a>
+    </div>
+  </div>
+  <aside class="cartaz" aria-labelledby="cartaz-t">
+    <h2 id="cartaz-t">Os queridinhos</h2>
+    <ul>
+      <li><span>A famosa e premiada coxinha<small>Coxa creme, recheada de frango assado, batata, queijo e milho verde.</small></span><b>R$ 20</b></li>
+      <li><span>Carne de onça<small>A versão tupiniquim do steak tartar, prato típico de Curitiba.</small></span><b>R$ 56</b></li>
+      <li><span>Costela do Véio Edson<small>Assada por 12 horas, com mandioca, arroz de domingo e farofa de alho.</small></span><b>R$ 232</b></li>
+    </ul>
+    <a class="ver" href="#cardapio">Cardápio completo →</a>
+  </aside>
+</div></section>
+
+<div class="faixa" aria-hidden="true"><div>
+  <span>Belisquetes</span><span>Caipirinhas</span><span>Batidas geladinhas</span><span>Cachaça Tantin</span><span>Almocin</span><span>Pinheiros</span>
+  <span>Belisquetes</span><span>Caipirinhas</span><span>Batidas geladinhas</span><span>Cachaça Tantin</span><span>Almocin</span><span>Pinheiros</span>
+</div></div>
+
+<section class="bloco" id="cardapio"><div class="wrap">
+  <p class="olho">Cardápio</p>
+  <h2 class="tit">O que tem pra <em>encher o buchin</em></h2>
+  <p class="intro">O cardápio completo da casa, do belisquete à sobremesa, e a carta de drinks para encher o copin.</p>
+  <div class="abas" role="tablist" id="abas" aria-label="Seções do cardápio"></div>
+  <div class="filtros" id="filtros">
+    <span>Mostrar só:</span>
+    <button type="button" class="filtro" data-tag="v" aria-pressed="false"><span class="ico" aria-hidden="true">V</span>Vegetarianos</button>
+    <button type="button" class="filtro" data-tag="g" aria-pressed="false"><span class="ico" aria-hidden="true">GF</span>Sem glúten</button>
+  </div>
+  <div class="painel" id="painel" role="tabpanel" tabindex="0"></div>
+</div></section>
+
+<section class="bloco almoco" id="almoco"><div class="wrap">
+  <div>
+    <p class="olho">Menu executivo</p>
+    <h2 class="tit">Só no <em>almocin</em></h2>
+    <p class="intro">De segunda a sexta tem prato do dia, com entrada, principal, sobremesa e café.</p>
+    <span class="combo">Entrada + principal + sobremesa + café</span>
+  </div>
+  <div>
+    <ul class="dias" id="dias">
+      <li data-dia="1"><span class="dia">Segunda</span><span class="prato">Bife a cavalo com fritas, arroz, feijão, farofa de alho e vinagrete.</span><span class="valor">R$ 58</span></li>
+      <li data-dia="2"><span class="dia">Terça</span><span class="prato">Carne de panela com batata, arroz, feijão, farofa de alho e vinagrete.</span><span class="valor">R$ 58</span></li>
+      <li data-dia="3"><span class="dia">Quarta</span><span class="prato">Feijoada, arroz, farofa de alho, pururuca, laranja, couve e vinagrete.</span><span class="valor">R$ 58</span></li>
+      <li data-dia="4"><span class="dia">Quinta</span><span class="prato">Frango assado com batata, arroz, feijão, farofa e vinagrete.</span><span class="valor">R$ 58</span></li>
+      <li data-dia="5"><span class="dia">Sexta</span><span class="prato">Parmegiana de mignon, fritas com páprica e arroz.</span><span class="valor">R$ 62</span></li>
+    </ul>
+    <div class="semana">
+      <h3>Todo dia, de segunda a sexta</h3>
+      <ul class="dias">
+        <li><span class="dia">Baião de dois vegetariano</span><span class="prato">Com ovo frito.</span><span class="valor">R$ 58</span></li>
+        <li><span class="dia">Picadinho de carne de sol</span><span class="prato">Arroz, feijão, couve, farofa de alho, vinagrete e ovo frito.</span><span class="valor">R$ 62</span></li>
+        <li><span class="dia">Parmegiana de frango</span><span class="prato">Arroz e batata frita com páprica.</span><span class="valor">R$ 58</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco reserva" id="reservas"><div class="wrap">
+  <div>
+    <p class="olho">Reservas</p>
+    <h2 class="tit">Garanta a <em>sua mesa</em></h2>
+    <p class="intro">As reservas do Tantin são feitas pela plataforma Get In, direto pelo celular: escolha o dia, o horário e quantas pessoas vão.</p>
+    <div class="acoes">
+      <a class="btn btn-mostarda" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar pelo Get In</a>
+      <a class="btn btn-branco" href="https://www.ifood.com.br/delivery/sao-paulo-sp/tantin-pinheiros/30ede07a-70ba-4bf6-a0d2-7cf94c3f47a4" target="_blank" rel="noopener">Pedir no iFood</a>
+    </div>
+  </div>
+  <ol class="passos">
+    <li><div><b>Escolha o dia</b><span>Pro almocin de segunda a sexta ou pra noite com os amigos.</span></div></li>
+    <li><div><b>Diga quantos vão</b><span>Tem prato para compartilhar e prato para a molecada.</span></div></li>
+    <li><div><b>Chegue e peça</b><span>Mesa garantida, é só pedir a primeira rodada.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap grade">
+  <div class="info">
+    <p class="olho">Onde estamos</p>
+    <h2 class="tit">Tantin <em>Pinheiros</em></h2>
+    <dl>
+      <div><dt>Endereço</dt><dd>R. dos Pinheiros, 987<br>Pinheiros, São Paulo – SP, 05422-012</dd></div>
+      <div><dt>Telefone e WhatsApp</dt><dd><a href="https://wa.me/5511963335414" target="_blank" rel="noopener">(11) 96333-5414</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/tantinbar/" target="_blank" rel="noopener">@tantinbar</a></dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="btn btn-verde" href="https://www.google.com/maps/dir//R.+dos+Pinheiros,+987+-+Pinheiros,+S%C3%A3o+Paulo+-+SP,+05422-012" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-branco" href="https://wa.me/5511963335414" target="_blank" rel="noopener">Falar com a casa</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa do Tantin Bar &amp; Cozinha em Pinheiros" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20dos%20Pinheiros%2C%20987%20-%20Pinheiros%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img class="marca" src="img/logo-vermelho.webp" alt="" width="110" height="31">
+  <span>Tantin Bar &amp; Cozinha · R. dos Pinheiros, 987</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-verde" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar</a>
+  <a class="btn btn-mostarda" href="#cardapio">Cardápio</a>
+</div>
+
+<script>
+// Cardápio conforme o PDF da casa. Item: [nome, descrição, preço, selos] (selos: v = vegetariano, g = sem glúten)
+const CARDAPIO = {
+  "Belisquetes": [["", [
+    ["A famosa e premiada coxinha (1 unid.)","Coxa creme, recheada de frango assado, batata, queijo e milho verde.","20"],
+    ["Milhô!!! (2 unids.)","Bolinho com massa de milho recheado de queijo provolone e orégano.","18","v"],
+    ["Bolinho Tradição 3.0 (2 unids.)","Cremoso croquete recheado de carne assada.","20"],
+    ["Bolinho de carne queijudo (2 unids.)","Bolinho de carne com bacon recheado de queijo.","24","g"],
+    ["Bolinho de bacalhau (2 unids.)","Bolinho de bacalhau suculento.","28"],
+    ["Empada do Gordim (1 unid.)","Com recheio cremoso de palmito.","10"],
+    ["Empada sertaneja (1 unid.)","Com carne de sol e nata.","12"],
+    ["Empada de camarão (1 unid.)","Tradicional e deliciosa.","14"],
+    ["Pastel do Mineiro","Recheado de queijo, couve e alho frito.","22","v"],
+    ["Saudades da Bahia (2 unids.)","Crocante pastel com cremoso recheio de camarão. Axé!!!","26"],
+    ["Torresmo","300 g de barriga de porco crocante.","42"],
+    ["Mandioca + provolone + provolone","Mandioca frita temperada com lemon pepper, provolone ralado e finalizada com provolone crocante e orégano.","50","vg"],
+    ["Frango a Little Bird","Tulipas de frango marinadas e fritas, finalizadas com alho crocante, gergelim e cebolinha.","56"],
+    ["Carne de onça","Sabe o steak tartar?! Essa é a nossa versão tupiniquim, prato típico de Curitiba.","56"],
+    ["Queijo coalho","Com melaço de gengibre e finalizado com gergelim dourado.","60","vg"],
+    ["Carne de sol de chorizo","Carne de sol feita na casa, grelhada na manteiga de garrafa, acompanha pão de alho, farofa e vinagrete.","95"]
+  ]]],
+  "Acepipes frios": [["", [
+    ["Itália Pandeiro","Burrata com molho de coentro e pimenta de cheiro, tomate fresco, acompanha pão francês.","60","v"],
+    ["Dupla perfeita","Salame artesanal e muçarela bolinha.","50"],
+    ["Conservas da Dona Ruth","Batata, ovo colorido, azeitona preta e cebola.","38","vg"]
+  ]]],
+  "Principais": [["", [
+    ["Arroz Maria Isabel","Puxado na manteiga de garrafa, carne de sol, queijo coalho, pimenta de cheiro, cebola, tomate e cheiro verde, finalizado com ovo na manteiga de garrafa e crocante de batata-doce.","86"],
+    ["Peixe do dia","Peixe empanado, arroz cremoso de moqueca, com leite de coco, gengibre, dendê, cheiro verde e um toque de limão.","76"],
+    ["Macarrão pantaneiro","Com carne de sol, queijo coalho, cerveja, tomate, cebola e cheiro verde.","76"],
+    ["Baião de dois vegetariano","Puxado na manteiga de garrafa, vegetais, feijão de corda, arroz, queijo coalho, tomate, cheiro verde, finalizado com ovo na manteiga de garrafa e crocante de batata-doce.","72","vg"],
+    ["Salada de caju com queijo coalho","Mix de folhas, molho de cítricos, caju, queijo coalho, tomatinhos e castanha de caju.","50","vg"],
+    ["Prato para a molecada","Consulte o garçom.","50"],
+    ["Pratos veganos","Consulte o garçom.",""]
+  ]]],
+  "Para compartilhar": [["", [
+    ["Costela do Véio Edson","Costela assada por 12 horas, mandioca na manteiga, arroz de domingo com cenoura e bacon, farofa de alho e vinagrete.","232"],
+    ["Parmegiana de mignon","Arroz e fritas com páprica defumada.","220"],
+    ["Arroz caiçara","Puxado com camarões no leite de coco, manjericão, gengibre e tomate. Finalizado com peixe empanado e alho crocante.","260"]
+  ]]],
+  "Sobremesas": [["", [
+    ["Cocada cremosa","Com sorbet de limão e telha de gergelim.","26"],
+    ["Pudim de leite","Com caramelo de Aridan e pé de moleque com flor de sal.","18"],
+    ["Brigadeiro da Rosinha","Brigadeiro cremoso, finalizado com xerém de caju e morango.","24"]
+  ]]],
+  "Drinks": [
+    ["Coquetéis", [
+      ["Treme treme","Cachaça com jambu, cítricos, hortelã e xarope de capim-santo.","42"],
+      ["Tropicana","Gin, purê de pitanga, limão-siciliano e bitter de laranja.","40"],
+      ["A mula","Cachaça, suco de limão, gengibre, xarope e espuma de caju.","38"],
+      ["Sá Marina","Gin, purê de manga, xarope, limão-siciliano e angostura.","40"],
+      ["Pérola negra","Cachaça, xarope, jabuticaba, gengibre e suco de limão.","40"],
+      ["Hortênsia","Rum, abacaxi, hortelã, suco de limão e espuma de gengibre.","42"]
+    ]],
+    ["Clássicos", [
+      ["Carajillo","","44"],["Gin tônica Fy's","","40"],["Aperol spritz","","44"],["Negroni","","44"],
+      ["Penicillin","","44"],["Margarita","","44"],["Fitzgerald","","42"]
+    ]],
+    ["Caipirinhas", [
+      ["Cigana do Norte","Uva verde e cupuaçu.",""],["Tropicalia","Maracujá e lichia.",""],["Chega +","Caju, limão-cravo e manjericão.",""],
+      ["Quintal","Tangerina, maracujá e capim-santo.",""],["Gabriela","Abacaxi, limão-siciliano e canela.",""],["Flora","Jabuticaba e lima-da-pérsia.",""],
+      ["Francesinha","Abacaxi, limão-siciliano e creme de cassis.",""],["Mangaio","Manga, abacaxi e pimenta dedo-de-moça.",""],
+      ["Carnaval","Limão-siciliano, limão, lima-da-pérsia e rapadura.",""],["Patricinha","Frutas vermelhas e limão-siciliano.",""],
+      ["Maracangalha","Morango, limão-cravo e hortelã.",""]
+    ], "Consulte o valor das caipirinhas com a casa."],
+    ["Batidas", [["Batida, servida geladinha","Sabores: amendoim, goiaba, coco ou maracujá.","26"]]],
+    ["Doses", [["Cachaça Tantin","","14"],["Cachaça Tantin Reserva","","18"],["Da Tulha Carvalho","","16"],["Da Tulha Jequitibá","","16"]]]
+  ],
+  "Cervejas e bebidas": [
+    ["Cervejas", [
+      ["Amstel 600 ml","","18"],["Heineken 600 ml","","26"],["Baden Golden 600 ml","","28"],["Praya Clássica Golden Ale 600 ml","","30"],
+      ["Heineken long neck","","17"],["Heineken 0.0% long neck","","17"],["Praya Lager long neck","","14"],
+      ["Lagunitas IPA long neck","","26"],["Blue Moon Witbier long neck","","26"],["Amstel Ultra long neck","Sem glúten.","14","g"]
+    ]],
+    ["Sucos", [
+      ["Suco natural","Laranja ou limão.","16"],
+      ["Limonada Tantin","Suco de limão, xarope de cereja e água com gás.","17"],
+      ["Limonada Juquinha","Suco de limão, xarope de maçã verde, capim-santo e água com gás.","21"]
+    ]],
+    ["Bebidas", [
+      ["Chá gelado com limão e gengibre","","16"],["Coca-Cola","","10"],["Coca-Cola Zero","","10"],["Itubaína","","10"],["Itubaína Zero","","10"],
+      ["Água sem gás","","9"],["Água com gás","","9"],["Baer-Mate","","17"],["Café expresso","","9"]
+    ]]
+  ]
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const selo = t => (t.includes("v") ? '<span class="ico" title="Vegetariano"><span aria-hidden="true">V</span><span class="sr">Vegetariano</span></span>' : "")
+  + (t.includes("g") ? '<span class="ico" title="Sem glúten"><span aria-hidden="true">GF</span><span class="sr">Sem glúten</span></span>' : "");
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+const filtros = new Set();
+let atual = Object.keys(CARDAPIO)[0];
+
+function render(){
+  let total = 0;
+  painel.innerHTML = CARDAPIO[atual].map(([titulo, itens, nota]) => {
+    const lis = itens.map(([n, d, p, t = ""]) => {
+      const ok = [...filtros].every(f => t.includes(f)); if (ok) total++;
+      return `<li${ok ? "" : " hidden"}><span class="nome">${esc(n)} ${selo(t)}</span><span class="preco">${p ? "R$ " + p : ""}</span>${d ? `<p>${esc(d)}</p>` : ""}</li>`;
+    }).join("");
+    return (titulo ? `<h3>${esc(titulo)}</h3>` : "") + `<ul class="itens">${lis}</ul>` + (nota ? `<p class="nota-painel">${esc(nota)}</p>` : "");
+  }).join("") + (total ? "" : '<p class="vazio">Nenhum item desta seção tem esse selo. Tente outra aba ou tire o filtro.</p>');
+}
+function mostrar(k){
+  atual = k;
+  abas.querySelectorAll(".aba").forEach(b => { const on = b.dataset.k === k; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  render();
+}
+abas.innerHTML = Object.keys(CARDAPIO).map(k => `<button type="button" class="aba" role="tab" data-k="${esc(k)}" aria-controls="painel">${esc(k)}</button>`).join("");
+abas.addEventListener("click", e => { const b = e.target.closest(".aba"); if (b) mostrar(b.dataset.k); });
+abas.addEventListener("keydown", e => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const bs = [...abas.querySelectorAll(".aba")], i = bs.findIndex(b => b.dataset.k === atual);
+  const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; mostrar(n.dataset.k); n.focus();
+});
+document.getElementById("filtros").addEventListener("click", e => {
+  const b = e.target.closest(".filtro"); if (!b) return;
+  const t = b.dataset.tag, on = !filtros.has(t);
+  on ? filtros.add(t) : filtros.delete(t); b.setAttribute("aria-pressed", on); render();
+});
+mostrar(atual);
+
+// Destaca o prato do dia do almoço executivo
+const hoje = new Date().getDay();
+const li = document.querySelector(`#dias li[data-dia="${hoje}"]`);
+if (li) { li.classList.add("hoje"); li.querySelector(".dia").insertAdjacentHTML("beforeend", "<small>Hoje</small>"); }
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cadillac BBQ Mooca</title>
+<meta name="description" content="Barbecue texano defumado no pit smoker, na Mooca. Brisket, costelas, sanduíches, smash burgers e coquetéis. Coma e beba sem frescuras.">
+<meta name="theme-color" content="#0D0B0E">
+<link rel="icon" href="img/logo-preto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600;700&family=Caveat+Brush&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --preto:#0D0B0E; --papel:#FBFBFB; --papel2:#F1F0EE; --grafite:#615C61; --cinza:#A39FA3; --linha:#D9D6D9;
+  --brasa:#B5401B; /* acento quente discreto: estrelas, foco */
+  --titulo:"Alfa Slab One",Georgia,serif;
+  --cond:"Oswald","Arial Narrow",sans-serif;
+  --script:"Caveat Brush","Comic Sans MS",cursive;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--preto);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.bisao,.cranio{mix-blend-mode:multiply}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--brasa);outline-offset:3px}
+.script{font-family:var(--script);font-weight:400}
+
+/* aviso de prévia */
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--preto);color:var(--papel);border-bottom:3px double #3a363b}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.marca{display:flex;align-items:center;text-decoration:none}
+.marca img{height:50px;width:auto}
+.menu{display:flex;gap:28px;font:600 .9rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.menu a{text-decoration:none;color:#d8d5d8}.menu a:hover{color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--preto);border-radius:4px;padding:13px 22px;font:700 .95rem/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-preto{background:var(--preto);color:var(--papel)}
+.btn-preto:hover{background:#2a262b;border-color:#2a262b}
+.btn-borda{background:transparent;color:var(--preto)}
+.btn-borda:hover{background:var(--preto);color:var(--papel)}
+.btn-branco{background:var(--papel);color:var(--preto);border-color:var(--papel)}
+.btn-branco:hover{background:#fff}
+.btn-borda-branca{background:transparent;color:var(--papel);border-color:rgba(251,251,251,.7)}
+.btn-borda-branca:hover{background:var(--papel);color:var(--preto)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:10px 16px;font-size:.85rem}
+
+/* hero */
+.hero{padding:64px 0 72px;background:
+  radial-gradient(circle at 85% 20%,rgba(13,11,14,.05),transparent 45%),var(--papel)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--preto);border-radius:4px;padding:6px 12px;font:600 .85rem/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.selo .est{color:var(--brasa)}
+.hero .script{display:block;font-size:clamp(1.9rem,4vw,2.6rem);line-height:1;margin:26px 0 6px;transform:rotate(-2deg);transform-origin:left}
+h1{font:400 clamp(2.3rem,6vw,4.2rem)/1.04 var(--titulo);margin:0 0 18px;text-wrap:balance}
+.hero p.sub{font-size:1.1rem;color:var(--grafite);max-width:48ch;margin:0 0 28px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.poster{position:relative;justify-self:center;max-width:400px;width:100%}
+.poster img{width:100%;border:3px solid var(--preto);box-shadow:10px 10px 0 var(--preto);background:#fff}
+.poster figcaption{position:absolute;left:-14px;bottom:28px;background:var(--preto);color:var(--papel);padding:10px 14px;font:600 .8rem/1.3 var(--cond);letter-spacing:.08em;text-transform:uppercase;transform:rotate(-3deg)}
+.poster figcaption b{display:block;font:400 1.4rem/1 var(--titulo);letter-spacing:0;text-transform:none}
+
+/* faixa */
+.faixa{background:var(--preto);color:var(--papel);overflow:hidden;border-block:3px double #3a363b}
+.faixa-trilho{display:flex;gap:34px;width:max-content;padding:14px 0;animation:corre 40s linear infinite;font:600 1.05rem/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.faixa-trilho span::after{content:"★";margin-left:34px;color:var(--cinza)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* blocos */
+section.bloco{padding:88px 0}
+.olho{font:600 .8rem/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--grafite);margin:0 0 12px}
+h2{font:400 clamp(1.9rem,4.4vw,3rem)/1.08 var(--titulo);margin:0 0 14px;text-wrap:balance}
+.intro{color:var(--grafite);max-width:60ch;margin:0 0 36px}
+.rotulo{display:inline-block;background:var(--preto);color:var(--papel);font:400 1.15rem/1 var(--titulo);padding:10px 16px 9px;margin:0 0 18px}
+
+/* pit smoker */
+.pit .wrap{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:center}
+.destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.destaque{border:2px solid var(--preto);padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px;min-width:0}
+.destaque h3{font:700 1.2rem/1.15 var(--cond);letter-spacing:.04em;text-transform:uppercase;margin:0}
+.destaque p{margin:0;color:var(--grafite);font-size:.95rem}
+.destaque .v{margin-top:auto;font:400 1.6rem/1 var(--titulo)}
+.executivo{margin-top:16px;border:2px dashed var(--preto);padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+.executivo strong{font:700 1.05rem/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.executivo span{color:var(--grafite)}
+.bisao{opacity:.95}
+
+/* cardápio */
+.cardapio{background:var(--papel2);border-block:1px solid var(--linha)}
+.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;margin:0 0 32px}
+.abas::-webkit-scrollbar{display:none}
+.aba{appearance:none;flex:none;border:2px solid var(--preto);background:transparent;color:var(--preto);border-radius:4px;padding:10px 16px;font:600 .9rem/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.aba:hover{background:#e4e2e4}
+.aba[aria-selected="true"]{background:var(--preto);color:var(--papel)}
+.grupo{margin:0 0 40px}.grupo:last-child{margin-bottom:0}
+.grupo-nota{color:var(--grafite);margin:-8px 0 16px;font-size:.92rem}
+.tabela{list-style:none;margin:0;padding:0;columns:2;column-gap:44px}
+.tabela li{break-inside:avoid;padding:14px 0;border-bottom:1px dashed var(--cinza)}
+.tabela .topo-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.tabela b{font:600 1.05rem/1.25 var(--cond);letter-spacing:.05em;text-transform:uppercase;min-width:0;overflow-wrap:anywhere}
+.tabela .v{font:600 1rem/1.25 var(--cond);letter-spacing:.04em;white-space:nowrap;text-align:right}
+.tabela small{display:block;color:var(--grafite);font-size:.92rem;line-height:1.45;margin-top:4px}
+.tabela ul{list-style:none;margin:8px 0 0;padding:0}
+.tabela ul li{border:0;padding:3px 0;font-size:.92rem;color:var(--grafite)}
+.tabela ul li em{font-style:normal;font-weight:600;color:var(--preto)}
+.lema{font-family:var(--script);font-size:1.6rem;text-align:center;margin:40px 0 0}
+
+/* reserva */
+.reserva{background:var(--preto);color:var(--papel)}
+.reserva .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.reserva .olho{color:var(--cinza)}
+.reserva .intro{color:#cfcbcf}
+.contatos{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+.contatos li{display:flex;gap:14px;align-items:flex-start}
+.contatos svg{width:22px;height:22px;flex:none;margin-top:3px}
+.contatos b{display:block;font:600 .8rem/1.2 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--cinza)}
+.contatos a{text-decoration:none;font-size:1.1rem}
+.contatos a:hover{text-decoration:underline}
+.procurado{justify-self:center;max-width:300px;transform:rotate(3deg);border:3px solid var(--papel);box-shadow:8px 8px 0 #2a262b}
+
+/* local */
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.info dl{margin:0 0 26px;display:grid;gap:18px}
+.info dt{font:600 .8rem/1.2 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--grafite)}
+.info dd{margin:4px 0 0;font-size:1.08rem}
+.mapa{border:3px solid var(--preto);min-height:360px;background:#e8e6e8;box-shadow:8px 8px 0 var(--preto)}
+.mapa iframe{width:100%;height:100%;min-height:354px;border:0;display:block;filter:grayscale(1) contrast(1.05)}
+.cranio{width:160px;margin:28px 0 0;opacity:.9}
+
+footer{background:var(--preto);color:#cfcbcf;padding:40px 0 110px;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer img{height:44px;width:auto}
+
+/* barra fixa no celular */
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .topo .btn{display:none}
+  .barra{display:flex}
+  .hero{padding:40px 0 56px}
+  .hero .wrap,.reserva .wrap,.local .wrap,.pit .wrap{grid-template-columns:minmax(0,1fr)}
+  .poster{max-width:320px;order:-1}
+  .destaques{grid-template-columns:minmax(0,1fr)}
+  .bisao,.cranio{display:none}
+  .tabela{columns:1}
+  section.bloco{padding:64px 0}
+  .procurado{max-width:220px}
+  footer{padding-bottom:100px}
+}
+@media (max-width:420px){
+  .acoes .btn{flex:1 1 100%}
+  .poster figcaption{left:-6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Cadillac BBQ poderia ficar. Cardápio e preços conforme o PDF da casa; fotos meramente ilustrativas.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#" aria-label="Cadillac BBQ, início"><img src="img/logo-branco.png" alt="Cadillac BBQ" width="360" height="270"></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#pit">Pit smoker</a><a href="#cardapio">Cardápio</a><a href="#reserva">Reservas</a><a href="#local">Como chegar</a>
+  </nav>
+  <a class="btn btn-branco" href="https://criarmeulink.com.br/u/1754622146" target="_blank" rel="noopener">Reservar</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="selo"><span class="est" aria-hidden="true">★</span> 4,6 · 4.835 avaliações no Google</span>
+    <span class="script">In Farm We Trust</span>
+    <h1>Barbecue defumado no pit smoker, aqui na Mooca</h1>
+    <p class="sub">Brisket, costela de porco, costela bovina e linguiça artesanal defumados no pit smoker, sanduíches, smash burgers e coquetéis com Jack Daniel's. Coma e beba sem frescuras.</p>
+    <div class="acoes">
+      <a class="btn btn-preto" href="https://criarmeulink.com.br/u/1754622146" target="_blank" rel="noopener">Reservar mesa</a>
+      <a class="btn btn-borda" href="#cardapio">Ver cardápio</a>
+    </div>
+  </div>
+  <figure class="poster" style="margin:0">
+    <img src="img/capa.webp" alt="Ilustração em nanquim de um cowboy ao lado do defumador, com o lema In Farm We Trust e o logo do Cadillac BBQ" width="760" height="1065">
+    <figcaption>Combo Barbecue<b>R$ 136</b></figcaption>
+  </figure>
+</div></section>
+
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho">
+  <span>Coma e beba sem frescuras</span><span>Pit smoker</span><span>Brisket</span><span>Pork ribs</span><span>Smash burgers</span><span>Jack Daniel's</span><span>Mooca</span>
+  <span>Coma e beba sem frescuras</span><span>Pit smoker</span><span>Brisket</span><span>Pork ribs</span><span>Smash burgers</span><span>Jack Daniel's</span><span>Mooca</span>
+</div></div>
+
+<section class="bloco pit" id="pit"><div class="wrap">
+  <div>
+    <p class="olho">Direto do pit smoker</p>
+    <h2>Carne defumada sem pressa</h2>
+    <p class="intro">Os pratos de barbecue saem do pit smoker com molho da casa, pickles, coleslaw e acompanhamentos do jeito americano.</p>
+    <div class="destaques">
+      <article class="destaque"><h3>Combo Barbecue</h3><p>Brisket, costela de porco, sobrecoxa e linguiça defumados. Com mac &amp; cheese, feijão adocicado, arroz amarillo, coleslaw, pickles e bolo de milho.</p><span class="v">R$ 136</span></article>
+      <article class="destaque"><h3>Pork Ribs Cadillac</h3><p>Costela de porco defumada, molho barbecue da casa, pickles, cebola roxa em conserva, coleslaw e batatas fritas.</p><span class="v">R$ 148</span></article>
+      <article class="destaque"><h3>Costela Bovina</h3><p>Costela de boi defumada, molho bourbon da casa, pickles, abóbora assada, coleslaw e batatas fritas.</p><span class="v">R$ 158</span></article>
+    </div>
+    <div class="executivo">
+      <strong>Combo executivo</strong>
+      <span>Terça a sexta, das 12h às 15h (exceto feriados) · a partir de R$ 73 com refrigerante</span>
+    </div>
+  </div>
+  <img class="bisao" src="img/bisao.webp" alt="" width="360" height="849" loading="lazy">
+</div></section>
+
+<section class="bloco cardapio" id="cardapio"><div class="wrap">
+  <p class="olho">Cardápio</p>
+  <h2>Escolha o seu e chega de frescura</h2>
+  <p class="intro">Tudo o que está no cardápio da casa, separado por categoria.</p>
+  <div class="abas" role="tablist" id="abas" aria-label="Categorias do cardápio"></div>
+  <div id="painel" role="tabpanel" tabindex="0"></div>
+  <p class="lema">★ Coma e beba sem frescuras ★</p>
+</div></section>
+
+<section class="bloco reserva" id="reserva"><div class="wrap">
+  <div>
+    <p class="olho">Reservas</p>
+    <h2>Guarde sua mesa no saloon</h2>
+    <p class="intro">Faça a reserva pelo link oficial da casa ou ligue para a equipe.</p>
+    <ul class="contatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><b>Reservas</b><a href="https://criarmeulink.com.br/u/1754622146" target="_blank" rel="noopener">Fazer reserva online →</a></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Telefone</b><a href="tel:+551123090484">(11) 2309-0484</a></span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg><span><b>Instagram</b><a href="https://www.instagram.com/cadillacbbq/" target="_blank" rel="noopener">@cadillacbbq</a></span></li>
+    </ul>
+    <div class="acoes">
+      <a class="btn btn-branco" href="https://criarmeulink.com.br/u/1754622146" target="_blank" rel="noopener">Reservar</a>
+      <a class="btn btn-borda-branca" href="tel:+551123090484">Ligar agora</a>
+    </div>
+  </div>
+  <img class="procurado" src="img/procurado.webp" alt="Cartaz de procurado no estilo faroeste com o cowboy do Cadillac BBQ" width="360" height="469" loading="lazy">
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div class="info">
+    <p class="olho">Onde estamos</p>
+    <h2>Cadillac BBQ na Mooca</h2>
+    <dl>
+      <div><dt>Endereço</dt><dd>R. Borges de Figueiredo, 60<br>Mooca, São Paulo – SP, 03110-010</dd></div>
+      <div><dt>Telefone</dt><dd><a href="tel:+551123090484">(11) 2309-0484</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cadillacbbq/" target="_blank" rel="noopener">@cadillacbbq</a></dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="btn btn-preto" href="https://www.google.com/maps/dir//R.+Borges+de+Figueiredo,+60+-+Mooca,+S%C3%A3o+Paulo+-+SP,+03110-010" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-borda" href="tel:+551123090484">Ligar</a>
+    </div>
+    <img class="cranio" src="img/cranio.webp" alt="" width="400" height="460" loading="lazy">
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa do Cadillac BBQ na Mooca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Borges%20de%20Figueiredo%2C%2060%20-%20Mooca%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003110-010&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo-branco.png" alt="Cadillac BBQ" width="360" height="270">
+  <span>Barbecue · Mooca · Coma e beba sem frescuras</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-preto" href="https://criarmeulink.com.br/u/1754622146" target="_blank" rel="noopener">Reservar</a>
+  <a class="btn btn-branco" style="border-color:var(--preto)" href="tel:+551123090484">Ligar</a>
+</div>
+
+<script>
+// Cardápio do Cadillac BBQ, conforme os PDFs da casa (comida e bar).
+// item: [nome, descrição, preço] ou [nome, descrição, preço, [[variação, descrição], ...]]
+const CARDAPIO = {
+  "Entradas": [
+    { t: "Appetizers", itens: [
+      ["French Fries", "As tradicionais batatas fritas crocantes e temperadas com sal da casa.", "R$ 32"],
+      ["Hard Tacos", "3 unidades por R$ 45 ou 6 unidades por R$ 90.", "R$ 45", [
+        ["Brisket", "brisket desfiado, creme de queijo, pico de gallo, alface picada e molho sour cream"],
+        ["Chicken", "frango desfiado, cream cheese, pico de gallo, alface picada e creme de queijo"],
+        ["Pork", "porco desfiado, cebola caramelizada, coleslaw, alface picada e maionese sriracha (picante)"],
+        ["Misto", "3 unidades à sua escolha"]]],
+      ["Mac & Cheese Rolls", "4 unidades. Bolinhos empanados de mac & cheese, servidos com molho de tomate fresco e parmesão.", "R$ 40"],
+      ["Linguiça", "Linguiça artesanal em espiral, servida com cebolas caramelizadas.", "R$ 48"],
+      ["Chicken Lollipop", "3 unidades. Coxas de frango defumadas, acompanham molho barbecue da casa e rancheiro.", "R$ 44"],
+      ["Sweet Corn", "2 unidades. Milho doce cozido, coberto com molho rancheiro, parmesão e cebolinha.", "R$ 32"]]},
+    { t: "Salad", itens: [
+      ["Western Bean Salad", "Alface roxa, rúcula, mix de feijão vermelho com milho, coentro, cebola, tomate e lascas de parmesão (mix sem alteração). Acompanha molho de mostarda e mel.", "R$ 45"]]}
+  ],
+  "Barbecue": [
+    { t: "Barbecue", nota: "Defumados no pit smoker.", itens: [
+      ["Combo Barbecue", "Brisket, costela de porco, sobrecoxa e linguiça defumados no pit smoker. Acompanhamentos: mac & cheese, feijão adocicado, arroz amarillo, coleslaw, pickles e bolo de milho (sem alteração).", "R$ 136"],
+      ["Pork Ribs Cadillac", "Costela de porco defumada no pit smoker, molho barbecue da casa, pickles, cebola roxa em conserva, coleslaw e batatas fritas.", "R$ 148"],
+      ["Costela Bovina", "Costela de boi defumada no pit smoker, molho bourbon da casa, pickles, abóbora assada, coleslaw e batatas fritas.", "R$ 158"],
+      ["Mac & Cheese com Brisket", "O famoso macarrão americano com muito queijo derretido, acompanhado de brisket defumado no pit smoker.", "R$ 83"],
+      ["Plato Combinado Cubano", "Frijoles negros (feijão preto), ropa vieja (carne desfiada), arroz amarillo e banana frita. Picância moderada.", "R$ 71"],
+      ["Ranch Burger", "2 burgers de 70 g, arroz amarillo, feijão adocicado e batatas fritas.", "R$ 71"]]},
+    { t: "Combos executivos", nota: "Terça a sexta, das 12h às 15h (exceto feriados).", itens: [
+      ["Combo Executivo I", "Brisket, costela de porco, sobrecoxa e linguiça defumados no pit smoker. Acompanhamentos: mac & cheese, feijão adocicado, arroz amarillo, coleslaw, pickles e bolo de milho (sem alteração) + 1 refrigerante.", "R$ 106"],
+      ["Combo Executivo II", "Brisket ou costela de porco ou sobrecoxa ou linguiça defumados no pit smoker. Acompanhamentos: mac & cheese ou arroz amarillo e feijão adocicado, coleslaw, pickles e bolo de milho + 1 refrigerante.", "R$ 73"]]},
+    { t: "Adicionais", itens: [
+      ["Brisket", "", "R$ 38"], ["Costela de porco", "", "R$ 38"], ["Sobrecoxa", "", "R$ 16"], ["Linguiça", "", "R$ 19"],
+      ["Mac & cheese", "", "R$ 22"], ["Feijão adocicado", "", "R$ 18"], ["Arroz amarillo", "", "R$ 18"], ["Taco", "", "R$ 16"],
+      ["Lollipop", "", "R$ 16"], ["Sweet corn", "", "R$ 16"], ["Coleslaw", "", "R$ 13"], ["Pickles", "", "R$ 12"],
+      ["Cebola roxa em conserva", "", "R$ 12"], ["Abóbora assada", "", "R$ 14"], ["Bolo de milho", "", "R$ 13"],
+      ["Molhos", "Maionese verde, maionese sriracha, sour cream e rancheiro.", "R$ 10"]]}
+  ],
+  "Sanduíches & burgers": [
+    { t: "Sandwiches", nota: "Todos acompanham batatas fritas.", itens: [
+      ["Brisket Sandwich", "Brisket desfiado com mix de pimentões e cebola (mix sem alteração), creme de queijo e molho barbecue da casa, no pão semi italiano.", "R$ 59"],
+      ["Pulled Pork", "Porco desfiado, cebola caramelizada, pickles, maionese sriracha (picante) e molho barbecue da casa, no pão de brioche (sem alteração).", "R$ 59"],
+      ["Pulled Chicken", "Frango desfiado com mix de pimentão e cebola (mix sem alteração), creme de queijo, cebola roxa, rúcula e cream cheese, no pão semi italiano.", "R$ 59"],
+      ["Sausage Sandwich", "Linguiça artesanal defumada, creme de queijo e pico de gallo, no pão semi italiano.", "R$ 54"]]},
+    { t: "Smash Burgers", itens: [
+      ["Cheese Burger", "Burger de 70 g, american cheese, ketchup e pickles, no pão de brioche (sem alteração).", "R$ 30"],
+      ["BLT Burger", "Burger de 70 g, american cheese, bacon, tomate, alface e maionese verde da casa, no pão de brioche (sem alteração).", "R$ 36"],
+      ["Cadillac Burger", "Burger de 70 g, queijo cheddar, pickles, tomate e maionese sriracha (picante), no pão de brioche (sem alteração).", "R$ 36"]]}
+  ],
+  "Sobremesas & shakes": [
+    { t: "Desserts", itens: [
+      ["Cheesecake", "Torta doce à base de cream cheese, servida com geleia de frutas vermelhas e chantilly de laranja.", "R$ 37"],
+      ["Brownie", "Bolo de chocolate belga com nozes, servido com calda de chocolate, chantilly de laranja e sorvete artesanal de baunilha.", "R$ 34"],
+      ["Key Lime Pie", "Torta de limão, servida com raspas de limão taiti e sorvete artesanal de leite.", "R$ 34"]]},
+    { t: "Shakes", itens: [
+      ["Shake Chocolate", "", "R$ 37"], ["Shake Vanilla", "", "R$ 37"], ["Shake Frutas Vermelhas", "", "R$ 37"],
+      ["Adult Western Shake", "Shake de chocolate batido com rum.", "R$ 47"]]}
+  ],
+  "Coquetéis": [
+    { t: "House cocktails", itens: [
+      ["Adult Hard Tea", "Hard western tea com uma dose de Jack Daniel's.", "R$ 36"],
+      ["El Dorado", "Jack Fire, Cointreau, suco de laranja, mel, hortelã e laranja desidratada.", "R$ 38"],
+      ["Dakota", "Tequila, suco de lima-da-pérsia, xarope de mel, Aperol, hortelã e amora.", "R$ 38"],
+      ["Gipsy Rose", "Gin pink London, suco de limão, morango, xarope de rosas e hortelã.", "R$ 40"],
+      ["Jesse James", "Jack Daniel's, suco de limão siciliano, xarope de flor de sabugueiro e manjericão.", "R$ 38"],
+      ["Jack Rose", "Jack Daniel's, Aperol, suco de limão, morango, hortelã e xarope de rosas.", "R$ 38"],
+      ["Billy the Kid", "Jack Apple, xarope de capim-santo, suco de limão e chá de capim-santo.", "R$ 38"],
+      ["Kentuck Mule", "Jack Daniel's, suco de limão, xarope simples e espuma de gengibre.", "R$ 38"],
+      ["Jack Pleasure", "Jack Daniel's, vermouth rosso, xarope de cranberry, limão siciliano e água com gás.", "R$ 38"],
+      ["Blood Sand", "Jack Daniel's, vermouth rosso, licor de cereja e suco de laranja.", "R$ 38"],
+      ["Boulevardier", "Jack Daniel's, Campari e vermouth rosso.", "R$ 38"],
+      ["Aperol Spritz", "Aperol, espumante, laranja e água com gás.", "R$ 36"],
+      ["Gin Tônica", "Gin, limão siciliano, tônica e zimbro.", "R$ 36"],
+      ["Caipirinha", "Cachaça, suco de limão taiti ou frutas vermelhas e xarope simples.", "R$ 30"],
+      ["Caipiroska", "Vodka, suco de limão taiti ou frutas vermelhas e xarope simples.", "R$ 32"]]},
+    { t: "Special gins", itens: [
+      ["Special Gins", "Escolha o sabor:", "R$ 40", [
+        ["Melão", "gin, xarope de melão, suco de laranja, tônica e toranja"],
+        ["Sabugueira", "gin, xarope de flor de sabugueiro, limão siciliano, manjericão, tônica e zimbro"],
+        ["Blue", "gin, suco de limão, curaçao blue, anis-estrelado e refrigerante de limão"],
+        ["Amora", "gin, hortelã, frutas vermelhas, amora, limão, xarope de grenadine e tônica"],
+        ["Gengibre", "gin, limão, xarope de gengibre, citrus e zimbro"]]]]},
+    { t: "Classic cocktails", itens: [
+      ["Negroni", "Gin, Campari e vermouth rosso.", "R$ 38"],
+      ["Old Fashioned", "Jack Daniel's, xarope simples e angostura.", "R$ 38"],
+      ["Penicilin", "Jack Daniel's, xarope de mel, xarope de gengibre e suco de limão siciliano.", "R$ 38"],
+      ["Rob Roy", "Whisky escocês, vermouth rosso e angostura.", "R$ 38"],
+      ["Moscow Mule", "Vodka, suco de limão, xarope de gengibre e espuma de gengibre.", "R$ 36"],
+      ["Jack Coke", "Jack Daniel's com Coca-Cola.", "R$ 36"],
+      ["Jack Coffee Fire", "Jack Fire, suco de limão, café expresso, Licor 43 e noz-moscada.", "R$ 38"],
+      ["Maracujack", "Jack Daniel's, suco de maracujá e citrus.", "R$ 36"],
+      ["Whiskey Sour", "Jack Daniel's, suco de limão, xarope simples e albumina.", "R$ 38"],
+      ["Mojito", "Rum, suco de limão, hortelã e água com gás.", "R$ 36"],
+      ["Margarita", "Tequila prata, suco de limão, Cointreau e sal da casa na borda.", "R$ 38"]]}
+  ],
+  "Cervejas & doses": [
+    { t: "Beers", itens: [
+      ["Heineken 330 ml", "", "R$ 15"], ["Corona 330 ml", "", "R$ 15"], ["Budweiser 330 ml", "", "R$ 15"], ["Red Stripe 330 ml", "", "R$ 20"]]},
+    { t: "Craft beers", itens: [
+      ["Lagunitas IPA 330 ml", "", "R$ 28"], ["Zev Session IPA 473 ml", "", "R$ 32"], ["Zev Dry Stout 473 ml", "", "R$ 32"],
+      ["Zev New England IPA 473 ml", "", "R$ 38"], ["Tarantino Witbier 473 ml", "", "R$ 32"], ["Tarantino Miracle IPA 473 ml", "", "R$ 32"],
+      ["Roleta Russa Imperial IPA 500 ml", "", "R$ 40"], ["Paulaner Weiss 500 ml", "", "R$ 38"]]},
+    { t: "Doses", itens: [
+      ["Jack Daniel's Nº 7", "", "R$ 28"], ["Whisky bourbon", "", "R$ 32"], ["Whisky escocês", "", "R$ 32"],
+      ["Tequila", "", "R$ 26"], ["Vodka", "", "R$ 26"], ["Licor", "", "R$ 28"], ["Cachaça", "", "R$ 24"]]}
+  ],
+  "Sem álcool": [
+    { t: "Beverages", itens: [
+      ["Hard Western Tea", "Base de chá preto com raspas e suco de limão siciliano.", "R$ 18"],
+      ["Refrigerantes", "Coca-Cola, Guaraná, Schweppes tônica e citrus, H2O limão e limoneto.", "R$ 11"],
+      ["Suco de laranja", "Suco de laranja natural.", "R$ 16"],
+      ["Água sem gás ou com gás", "", "R$ 8"],
+      ["Café", "", "R$ 8"],
+      ["Café Kansas", "Café com doce de leite.", "R$ 12"],
+      ["Iced Western Coffee", "Café expresso, xarope de amêndoas, suco de limão e água tônica.", "R$ 18"]]},
+    { t: "Pink lemonade", itens: [
+      ["Pink Lemonade", "Escolha o sabor:", "R$ 16", [
+        ["Rosas", "xarope de morango e rosas, suco de limão e água com gás"],
+        ["Gengibre", "xarope de morango e gengibre, suco de limão e água com gás"],
+        ["Hortelã", "xarope de morango e hortelã, suco de limão e água com gás"]]]]}
+  ]
+};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const item = ([n, d, v, vars]) => `<li><div class="topo-item"><b>${esc(n)}</b>${v ? `<span class="v">${esc(v)}</span>` : ""}</div>` +
+  (d ? `<small>${esc(d)}</small>` : "") +
+  (vars ? `<ul>${vars.map(([a, b]) => `<li><em>${esc(a)}:</em> ${esc(b)}</li>`).join("")}</ul>` : "") + `</li>`;
+const grupo = g => `<div class="grupo"><span class="rotulo">${esc(g.t)}</span>` +
+  (g.nota ? `<p class="grupo-nota">${esc(g.nota)}</p>` : "") +
+  `<ul class="tabela">${g.itens.map(item).join("")}</ul></div>`;
+
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+const nomes = Object.keys(CARDAPIO);
+abas.innerHTML = nomes.map((k, i) => `<button class="aba" role="tab" id="aba-${i}" aria-controls="painel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(k)}</button>`).join("");
+const botoes = [...abas.querySelectorAll(".aba")];
+function mostrar(i, foco){
+  botoes.forEach((b, j) => { b.setAttribute("aria-selected", j === i); b.tabIndex = j === i ? 0 : -1; });
+  painel.setAttribute("aria-labelledby", "aba-" + i);
+  painel.innerHTML = CARDAPIO[nomes[i]].map(grupo).join("");
+  if (foco) { botoes[i].focus(); botoes[i].scrollIntoView({block:"nearest", inline:"nearest"}); }
+}
+botoes.forEach((b, i) => {
+  b.addEventListener("click", () => mostrar(i));
+  b.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) { e.preventDefault(); mostrar((i + d + botoes.length) % botoes.length, true); }
+  });
+});
+mostrar(0);
+</script>
+</body>
+</html>

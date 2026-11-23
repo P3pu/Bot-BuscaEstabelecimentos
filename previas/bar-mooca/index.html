@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bar Mooca</title>
+<meta name="description" content="Bar Mooca no Belenzinho: porções, pratos da casa, especiais no rechaud, chopp Brahma, caipirinhas e coquetéis.">
+<meta name="theme-color" content="#521F18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lato:ital,wght@0,400;0,700;0,900;1,700;1,900&display=swap">
+<style>
+:root{
+  --creme:#F1E6BE; --creme2:#F7EFD3; --papel:#FBF6E6; --bege:#D2C1AB;
+  --cobre:#AC5A30; --cobre-esc:#8E4523; --vinho:#521F18; --vinho2:#3A140F; --dourado:#D09651;
+  --ink:#3A140F; --muted:#6E4A3C; --line:rgba(82,31,24,.16);
+  --display:"Marcellus",Georgia,"Times New Roman",serif; --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--cobre);outline-offset:3px;border-radius:6px}
+
+.aviso{background:var(--vinho2);color:#f3e5c9;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(241,230,190,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.marca{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.marca b{font:400 1.55rem var(--display);letter-spacing:.08em;color:var(--vinho)}
+.marca small{font:700 .62rem var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--cobre-esc);margin-top:4px}
+.menu{display:flex;gap:26px}
+.menu a{text-decoration:none;font-weight:700;font-size:.92rem;color:var(--muted)}
+.menu a:hover{color:var(--vinho)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font:900 .92rem var(--body);letter-spacing:.02em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-vinho{background:var(--vinho);color:var(--creme2)}
+.btn-vinho:hover{background:var(--vinho2)}
+.btn-borda{border-color:var(--vinho);color:var(--vinho);background:transparent}
+.btn-borda:hover{background:rgba(82,31,24,.06)}
+
+/* hero */
+.hero{position:relative;padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--papel);font-size:.85rem;color:var(--muted)}
+.selo b{color:var(--vinho)}
+.selo .est{color:var(--dourado)}
+.hero h1{font:400 clamp(2.9rem,7vw,5.2rem)/.98 var(--display);color:var(--vinho);margin:20px 0 6px;letter-spacing:.02em;text-transform:uppercase}
+.hero h1 span{color:var(--cobre)}
+.hero .sub{font:italic 900 1.05rem var(--body);color:var(--cobre);letter-spacing:.04em;text-transform:uppercase;margin:0 0 16px}
+.hero p.lead{font-size:1.1rem;color:var(--muted);max-width:30em;margin:0 0 26px}
+.acoes{display:flex;gap:12px;flex-wrap:wrap}
+.foto-hero{position:relative}
+.foto-hero img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 24px 50px -24px rgba(58,20,15,.55);border:8px solid var(--papel)}
+.foto-hero::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1.5px solid var(--cobre);border-radius:6px;z-index:-1}
+.carimbo{position:absolute;right:-10px;bottom:-22px;background:var(--vinho);color:var(--creme2);border-radius:50%;width:124px;height:124px;display:grid;place-items:center;text-align:center;font:400 .95rem/1.15 var(--display);letter-spacing:.06em;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 10px 24px -10px rgba(0,0,0,.5);border:3px double var(--dourado)}
+.carimbo small{display:block;font:700 .62rem var(--body);letter-spacing:.14em;color:var(--dourado);margin-top:4px}
+
+/* faixa destaques */
+.faixa{background:var(--vinho);color:var(--creme2)}
+.faixa .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 36px;padding:16px}
+.faixa span{font:400 1rem var(--display);letter-spacing:.14em;text-transform:uppercase}
+.faixa span::before{content:"✦";color:var(--dourado);margin-right:12px;font-size:.8rem}
+
+section.bloco{padding:84px 0}
+.olho{font:900 .74rem var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--cobre-esc);margin:0 0 10px}
+h2{font:400 clamp(2rem,4.6vw,3rem)/1.05 var(--display);color:var(--vinho);margin:0 0 14px;text-transform:uppercase;letter-spacing:.02em}
+.intro{color:var(--muted);max-width:42em;margin:0 0 30px;font-size:1.05rem}
+
+/* destaques com foto */
+.destaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.dest{background:var(--papel);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.dest:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(58,20,15,.5)}
+.dest img{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto}
+.dest div{padding:16px 18px 18px}
+.dest h3{font:400 1.25rem var(--display);color:var(--vinho);margin:0 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.dest p{margin:0;color:var(--muted);font-size:.92rem}
+.dest .preco{font:900 .95rem var(--body);color:var(--cobre-esc);margin-top:8px;display:block}
+
+/* cardápio */
+.cardapio{background:var(--creme2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px;margin:0 -16px 24px;padding-left:16px;padding-right:16px;scroll-snap-type:x proximity}
+.abas::-webkit-scrollbar{display:none}
+.aba{appearance:none;flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--papel);color:var(--muted);border-radius:999px;padding:10px 18px;font:700 .9rem var(--body);cursor:pointer;white-space:nowrap}
+.aba:hover{color:var(--vinho);border-color:var(--cobre)}
+.aba[aria-selected="true"]{background:var(--vinho);color:var(--creme2);border-color:var(--vinho)}
+.secao{margin:0 0 44px}
+.secao:last-child{margin-bottom:0}
+.secao-top{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:start}
+.secao-top.sem-foto{grid-template-columns:minmax(0,1fr)}
+.secao h3{font:400 1.7rem var(--display);color:var(--cobre);text-transform:uppercase;letter-spacing:.03em;margin:0 0 6px;display:flex;align-items:center;gap:14px}
+.secao h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.secao-top img{border-radius:6px;border:6px solid var(--papel);box-shadow:0 12px 26px -16px rgba(58,20,15,.55);aspect-ratio:4/3;object-fit:cover;width:100%}
+.lista{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+.sem-foto .lista{columns:2}
+.lista li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.lista .nome{display:flex;flex-direction:column;min-width:0}
+.lista b{font:italic 900 1rem/1.3 var(--body);color:var(--vinho);text-transform:uppercase;letter-spacing:.01em}
+.lista small{color:var(--muted);font-size:.84rem;line-height:1.45;margin-top:2px}
+.lista .v{font:900 .95rem var(--body);color:var(--cobre-esc);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nota{font-size:.8rem;color:var(--muted);margin:28px 0 0;text-transform:uppercase;letter-spacing:.08em}
+
+/* onde estamos */
+.local .grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:stretch}
+.info{display:flex;flex-direction:column;gap:22px}
+.info dl{margin:0;display:flex;flex-direction:column;gap:18px}
+.info dt{font:900 .72rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--cobre-esc)}
+.info dd{margin:4px 0 0;font-size:1.08rem;color:var(--vinho)}
+.info dd a{font-weight:700}
+.mapa{border-radius:6px;overflow:hidden;border:8px solid var(--papel);box-shadow:0 18px 40px -26px rgba(58,20,15,.6);min-height:360px;background:var(--bege)}
+.mapa iframe{width:100%;height:100%;min-height:344px;border:0;display:block;filter:sepia(.25) saturate(.9)}
+
+footer{background:var(--vinho2);color:#e9d9b8;padding:40px 0 110px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer b{font:400 1.2rem var(--display);letter-spacing:.1em;color:var(--creme)}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 10px 26px -10px rgba(0,0,0,.45)}
+.barra .btn-borda{background:var(--creme)}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .topo .btn{display:none}
+  .hero{padding:36px 0 64px}
+  .hero .wrap,.local .grade{grid-template-columns:minmax(0,1fr)}
+  .foto-hero{order:-1;margin:0 10px 0 14px}
+  .carimbo{width:100px;height:100px;font-size:.8rem;right:-6px;bottom:-18px}
+  .destaques{grid-template-columns:minmax(0,1fr)}
+  .dest{flex-direction:row}
+  .dest img{width:36%;height:auto;aspect-ratio:auto;min-height:120px;align-self:stretch;flex:none}
+  .secao-top{grid-template-columns:minmax(0,1fr)}
+  .secao-top img{order:-1;max-height:200px}
+  .lista,.sem-foto .lista{columns:1}
+  section.bloco{padding:60px 0}
+  .barra{display:flex}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Bar Mooca poderia ficar. Cardápio e preços conforme o PDF da casa; fotos meramente ilustrativas.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#inicio" aria-label="Bar Mooca, início"><b>BAR MOOCA</b><small>Belenzinho · São Paulo</small></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#destaques">Destaques</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#local">Como chegar</a>
+  </nav>
+  <a class="btn btn-vinho" href="tel:+551126067064">Ligar (11) 2606-7064</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="selo"><span class="est" aria-hidden="true">★</span> <b>4,5</b> · 3.667 avaliações no Google</span>
+    <h1>Bar <span>Mooca</span></h1>
+    <p class="sub">Petiscos, chopp e boa mesa</p>
+    <p class="lead">Bolinhos, porções, especiais no rechaud, pratos da casa e chopp Brahma gelado, com caipirinhas e coquetéis para acompanhar.</p>
+    <div class="acoes">
+      <a class="btn btn-vinho" href="#cardapio">Ver o cardápio</a>
+      <a class="btn btn-borda" href="tel:+551126067064">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Ligar para o bar</a>
+    </div>
+  </div>
+  <div class="foto-hero">
+    <img src="img/hero.webp" alt="Dadinhos de tapioca com molho de pimenta" width="1100" height="513">
+    <div class="carimbo" aria-hidden="true"><span>Feijoada<small>aos sábados</small></span></div>
+  </div>
+</div></section>
+
+<div class="faixa" aria-label="Destaques da casa"><div class="wrap">
+  <span>Chopp Brahma</span><span>Especiais no rechaud</span><span>Feijoada aos sábados</span><span>Caipirinhas</span>
+</div></div>
+
+<section class="bloco" id="destaques"><div class="wrap">
+  <p class="olho">Da cozinha do Bar Mooca</p>
+  <h2>Para pedir na mesa</h2>
+  <p class="intro">Alguns dos clássicos da casa. O cardápio completo, com todos os preços, está logo abaixo.</p>
+  <div class="destaques">
+    <a class="dest" href="#cardapio" data-aba="Rechaud"><img src="img/rechaud.webp" alt="Carré de cordeiro com farofa" loading="lazy" width="900" height="420"><div><h3>Especiais no rechaud</h3><p>Picanha, maminha, fraldinha, carré de cordeiro e o misto da casa.</p><span class="preco">a partir de R$ 169,90</span></div></a>
+    <a class="dest" href="#cardapio" data-aba="Pratos da casa"><img src="img/parmegiana.webp" alt="Filé à parmegiana com fritas e arroz" loading="lazy" width="900" height="420"><div><h3>Pratos da casa</h3><p>Parmegianas, contra à cavalo, frutos do mar e feijoada aos sábados.</p><span class="preco">feijoada à vontade R$ 79,90</span></div></a>
+    <a class="dest" href="#cardapio" data-aba="Caipirinhas e drinks"><img src="img/caipirinhas.webp" alt="Caipirinhas de frutas variadas" loading="lazy" width="900" height="420"><div><h3>Caipirinhas e drinks</h3><p>Da tradicional à Caipmooca com sorvete, gins e coquetéis clássicos.</p><span class="preco">a partir de R$ 28,90</span></div></a>
+  </div>
+</div></section>
+
+<section class="bloco cardapio" id="cardapio"><div class="wrap">
+  <p class="olho">Cardápio</p>
+  <h2>O que tem no Bar Mooca</h2>
+  <p class="intro">Do petisco ao prato principal, da cerveja ao destilado. Escolha uma categoria.</p>
+  <div class="abas" role="tablist" aria-label="Categorias do cardápio" id="abas"></div>
+  <div id="painel" role="tabpanel" tabindex="0"></div>
+  <p class="nota">Valores expressos em reais · fotos meramente ilustrativas</p>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap grade">
+  <div class="info">
+    <div>
+      <p class="olho">Como chegar</p>
+      <h2>Venha para o bar</h2>
+    </div>
+    <dl>
+      <div><dt>Endereço</dt><dd>R. Dr. João Batista de Lacerda, 728<br>Belenzinho, São Paulo – SP, 03177-010</dd></div>
+      <div><dt>Telefone</dt><dd><a href="tel:+551126067064">(11) 2606-7064</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/barmoocasp/" target="_blank" rel="noopener">@barmoocasp</a></dd></div>
+    </dl>
+    <div class="acoes">
+      <a class="btn btn-vinho" href="https://www.google.com/maps/dir//R.+Dr.+Jo%C3%A3o+Batista+de+Lacerda,+728+-+Belenzinho,+S%C3%A3o+Paulo+-+SP,+03177-010" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-borda" href="tel:+551126067064">Ligar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa do Bar Mooca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Dr.%20Jo%C3%A3o%20Batista%20de%20Lacerda%2C%20728%20-%20Belenzinho%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003177-010&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>BAR MOOCA</b> · Belenzinho, São Paulo</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-vinho" href="tel:+551126067064">Ligar</a>
+  <a class="btn btn-borda" href="https://www.google.com/maps/dir//R.+Dr.+Jo%C3%A3o+Batista+de+Lacerda,+728+-+Belenzinho,+S%C3%A3o+Paulo+-+SP,+03177-010" target="_blank" rel="noopener">Como chegar</a>
+</div>
+
+<script>
+// Cardápio transcrito do PDF da casa. Item: [nome, descrição, preço]
+const IMGS = {frios:"Tábua de frios com azeitonas e queijos", pasteis:"Pastéis com vinagrete", sanduba:"Sanduíche na baguete com fritas", espeto:"Espeto com farofa e vinagrete", rechaud:"Carré de cordeiro no rechaud", parmegiana:"Filé à parmegiana", chopp:"Caneca de chopp", destilados:"Garrafas de cachaça e destilados no balcão", caipirinhas:"Caipirinhas de frutas", coqueteis:"Coquetéis coloridos", pudim:"Pudim de leite com chantilly"};
+const CARDAPIO = [
+  {aba:"Petiscos", secoes:[
+    {t:"Porções e petiscos", img:"frios", itens:[
+      ["Bolinho de queijo brie","8 unidades","56,90"],
+      ["Bolinho de abóbora com carne seca","8 unidades","56,90"],
+      ["Bolinho de bacalhau","8 unidades","56,90"],
+      ["Bolinho de pernil","8 unidades","56,90"],
+      ["Bolinho de costela bovina","8 unidades","56,90"],
+      ["Tulipa com polenta","","89,90"],
+      ["Berinjela na cerveja","A eterna favorita","56,90"],
+      ["Dadinho de tapioca","Porção","49,90"],
+      ["Isca de frango à milanesa","350 g","89,90"],
+      ["Frango a passarinho","900 g","76,90"],
+      ["Panceta","Porção","79,90"],
+      ["Tábua de frios","Porção","89,90"],
+      ["Caldinho de feijão","","24,90"],
+      ["Carpaccio","Carpaccio, parmesão e mix de folhas verdes, servidas ao molho de alcaparras","59,90"],
+      ["Carpaccio de polvo","Porção","79,90"]]},
+    {t:"Porções quentes", img:"pasteis", itens:[
+      ["Batata frita","Porção","43,90"],
+      ["Batata frita com cheddar e bacon","Porção","54,90"],
+      ["Mandioca frita","Porção","39,90"],
+      ["Provolone à milanesa","Porção","56,90"],
+      ["Pastel de carne","10 unidades","56,90"],
+      ["Pastel de queijo","10 unidades","56,90"],
+      ["Polenta frita","Porção","44,90"],
+      ["Bruschetta","9 unidades","56,90"],
+      ["Tomate gratinado","Porção","59,90"]]}]},
+  {aba:"Porções e espetos", secoes:[
+    {t:"Porções e espetos", img:"espeto", itens:[
+      ["Iscas de filet mignon à parmegiana","350 g","149,90"],
+      ["Filet mignon black com queijo coalho","Suculenta porção mista de filet mignon, cebola e queijo coalho","139,90"],
+      ["Combinados da casa","Filet mignon acebolado, calabresa acebolada, fritas e polenta","139,90"],
+      ["Escondidinho de carne seca","","124,90"],
+      ["Carne seca acebolada com mandioca","Carne seca desfiada e refogada com cebola e salsinha","124,90"],
+      ["Calabresa artesanal","Calabresa artesanal exclusiva do Bar Moóca, acebolada e flambada na cachaça","79,90"],
+      ["Linguiça com cerveja e queijo","","79,90"],
+      ["Torresmo","","49,90"],
+      ["Isca de peixe à milanesa","","79,90"],
+      ["Camarão empanado","","129,90"],
+      ["Espeto","Carne, kafta, coração, queijo coalho, medalhão de frango, linguiça cuiabana ou costela bovina","14,90"],
+      ["Espeto de pão de alho","","11,90"]]}]},
+  {aba:"Sandubas", secoes:[
+    {t:"Sandubas", img:"sanduba", itens:[
+      ["Churrasco da Moóca","Coração de alcatra black, mussarela, maionese e vinagrete, na baguete","49,90"],
+      ["Sanduba do chef","Filet de frango grelhado, mussarela de búfala, tomate seco e rúcula, na baguete","46,90"],
+      ["Sanduíche de pernil pequeno","","34,90"],
+      ["Sanduíche de pernil grande","","49,90"]]}]},
+  {aba:"Rechaud", secoes:[
+    {t:"Especiais no rechaud", img:"rechaud", itens:[
+      ["Rechaud misto da casa","600 g de coração de alcatra black, costelinha suína e calabresa. Acompanha farofa, vinagrete e cesta de pães","169,90"],
+      ["Picanha no rechaud","600 g de pura suculência, textura e sabor, servidos no rechaud, acompanhada de vinagrete, farofa e cestas de pães e alho","199,90"],
+      ["Maminha","600 g de pura suculência, textura e sabor, servidos no rechaud, acompanhada de vinagrete, farofa e cesta de pães","189,90"],
+      ["Fraldinha no rechaud","Regada ao molho chimichurri, com salada de rúcula, molho 4 queijos e cesta de pães","189,90"],
+      ["Carré de cordeiro","Com farofa de ovos e molho de hortelã","199,90"]]},
+    {t:"Acompanhamentos", img:"", itens:[
+      ["Porção de arroz","","12,90"],
+      ["Porção de arroz com brócolis","","17,90"],
+      ["Porção de arroz biro biro","","19,90"],
+      ["Porção de feijão","","14,90"]]}]},
+  {aba:"Pratos da casa", secoes:[
+    {t:"Pratos da casa", img:"parmegiana", itens:[
+      ["Feijoada","Buffet à vontade aos sábados","79,90"],
+      ["Filet mignon à parmegiana","350 g de filet mignon à parmegiana, acompanhado de arroz biro biro e batata frita","179,90"],
+      ["Frango à parmegiana","Acompanhado de arroz e batata frita","139,90"],
+      ["Contra à cavalo (filet mignon)","Arroz, feijão, bife de filé mignon, fritas e ovo","89,90"],
+      ["Spaghetti à bolonhesa","","64,90"],
+      ["Isca de filé gratinada","","129,90"],
+      ["Isca de frango gratinada","","109,90"],
+      ["Costela barbecue","Serve 3 pessoas","189,90"],
+      ["Coração de alcatra à la Luizão","","119,90"],
+      ["Lula à grega","","149,90"],
+      ["Camarão à grega","","159,90"],
+      ["Camarão com catupiry","Acompanha arroz","169,90"],
+      ["Salmão grelhado","Acompanha arroz e legumes grelhados","99,90"],
+      ["Salmão gratinado","Acompanha arroz. Sugestão do Passarinho","149,90"]]},
+    {t:"Saladas", img:"", itens:[
+      ["Salada à moda da casa","Folhas verdes, ovos, palmito, tomates, azeitonas pretas e torradas de alho","54,90"],
+      ["Salada Ceasar","Mix de folhas verdes, tirinhas de frango, croutons, parmesão e um delicioso molho especial","54,90"]]},
+    {t:"Kids", img:"", itens:[
+      ["Filet mignon grelhado","Acompanha arroz e batata frita","39,90"],
+      ["Filet de frango com purê","Mini bife de peito de frango, servido com arroz e purê de batatas","39,90"],
+      ["Spaghetti","Molho 4 queijos, ao sugo ou bolonhesa","37,90"]]}]},
+  {aba:"Sucos e cia", secoes:[
+    {t:"Águas e refrigerantes", img:"", itens:[
+      ["Água mineral sem gás Ama","350 ml","7,90"],
+      ["Água mineral Prata com ou sem gás","","7,90"],
+      ["Água de côco","Consulte a marca disponível","13,90"],
+      ["Água tônica Antarctica","Lata 350 ml","9,90"],
+      ["Refrigerante H2OH limão","Garrafa 500 ml","11,90"],
+      ["Pepsi","Lata 350 ml","9,90"],
+      ["Guaraná Antártica","","9,90"],
+      ["Antarctica Soda","Lata 350 ml","9,90"],
+      ["Sukita uva","Lata 350 ml","9,90"]]},
+    {t:"Sucos", img:"", itens:[
+      ["Suco de abacaxi","Copo","17,90"],
+      ["Suco de laranja","Copo","17,90"],
+      ["Suco de limão","Copo","17,90"],
+      ["Suco de morango","Copo","17,90"],
+      ["Suco de abacaxi com hortelã","Copo","18,90"],
+      ["Suco de morango com leite","Copo","18,90"],
+      ["Suco de laranja com acerola","Copo","18,90"],
+      ["Limonada suíça","Copo","18,90"],
+      ["Suco","Jarra 750 ml","36,90"]]},
+    {t:"Energéticos", img:"", itens:[
+      ["Red Bull Energy Drink","250 ml","21,90"],
+      ["Red Bull Zero Açúcar","Lata 250 ml","21,90"],
+      ["Red Bull Tropical","250 ml","21,90"],
+      ["Red Bull Melancia","250 ml","21,90"]]}]},
+  {aba:"Cervejas e chopp", secoes:[
+    {t:"Chopps", img:"chopp", itens:[
+      ["Chopp Brahma","","14,99"],
+      ["Chopp Brahma Black","","16,99"]]},
+    {t:"Cervejas", img:"", itens:[
+      ["Colorado Ribeirão Lager","Garrafa 600 ml","26,90"],
+      ["Cerveja Becks","Garrafa 600 ml","23,90"],
+      ["Stella Artois","Garrafa 600 ml","21,90"],
+      ["Spaten","Garrafa 600 ml","20,90"],
+      ["Original","Garrafa 600 ml","20,90"],
+      ["Puro Malte Extra Serramalte","Garrafa 600 ml","21,90"],
+      ["Budweiser","600 ml","20,90"],
+      ["Corona","Long neck 330 ml","15,90"],
+      ["Corona Zero","","15,90"],
+      ["Beck's","Long neck 330 ml","14,90"],
+      ["Stella Artois","Long neck 330 ml","14,90"],
+      ["Stella Artois sem glúten","Garrafa 330 ml","15,90"],
+      ["Spaten","Long neck 330 ml","14,90"],
+      ["Budweiser","Long neck 330 ml","14,90"],
+      ["Brahma Malzbier","Long neck 355 ml","14,90"]]},
+    {t:"Drinks prontos", img:"", itens:[
+      ["Beats Senses","269 ml","17,90"],
+      ["Beats GT","269 ml","17,90"]]}]},
+  {aba:"Destilados", secoes:[
+    {t:"Destilados", img:"destilados", itens:[
+      ["Red Label","","23,90"],["Black Label","","29,90"],["Jack Daniels","","29,90"],
+      ["Chivas 12 anos","","34,90"],["Buchanan's","","36,90"],["Smirnoff","","15,90"],
+      ["Absolut","","19,90"],["Ciroc","","24,90"],["Blue Label","","180,00"],
+      ["Chivas 18 anos","","60,00"],["Beefeater London Dry","","24,90"],["Tanqueray","","29,90"],
+      ["Aperitivo Busca Vida","","14,90"],["Aperitivo Bananinha","","14,90"],["Cabaré Fire Canela","","12,00"],
+      ["Cachaça Boazinha","","12,00"],["Cachaça Seleta","","14,00"],["Espírito de Minas","","16,90"],
+      ["Weber Haus","","16,99"],["Vale Verde","","17,99"]]},
+    {t:"Licores", img:"", itens:[
+      ["Licor de cacau com conhaque","","23,90"],["Jagermeister","","24,99"],["Cuarenta y Tres","","26,90"],
+      ["Amarula","","24,90"],["Cointreau","","26,90"]]},
+    {t:"Combos e kits", img:"", itens:[
+      ["Smirnoff + 3 energéticos","","229,00"],["Absolut + 3 Red Bulls","","299,00"],["Bacardi + 3 Pepsi","","179,00"],
+      ["Jack Daniels + 3 Red Bulls","","399,00"],["Ciroc + 3 Red Bulls","","399,00"],["Red Label + 3 Red Bulls","","329,00"],
+      ["Black Label + 3 Red Bulls","","399,90"],["Chivas 12 anos + 3 Red Bulls","","399,90"],["Tanqueray + 3 Red Bulls","","299,90"]]}]},
+  {aba:"Caipirinhas e drinks", secoes:[
+    {t:"Caipirinhas", img:"caipirinhas", itens:[
+      ["Caipiríssima","","39,90"],
+      ["Saquerita","Saquê","29,90"],
+      ["Caipirinha Sudosa","Vodka ou cachaça nacional com manga, kiwi e pimenta","29,90"],
+      ["Caipirinha tradicional nacional","Aguardente","28,90"],
+      ["Caipiroska","Vodka nacional","31,90"],
+      ["Caipiroska","Vodka especial Absolut","39,90"],
+      ["Caipiroska","Vodka especial importada","48,90"],
+      ["Caipirinha","Aguardente especial importada","39,90"],
+      ["Caipcerva","Caipirinha saborizada com cerveja Corona","44,90"],
+      ["Caipmooca","Caipirinha saborizada com sorvete e frutas. Frutas: limão, abacaxi, morango, maracujá e frutas vermelhas","44,90"]]},
+    {t:"Gins", img:"", itens:[
+      ["Tropical gin","Gin, Red Bull Tropical, morango, laranja e maracujá","38,90"],
+      ["Gin tônica clássico","Gin, tônica e limão","38,90"],
+      ["Gin tônica pink","Gin, tônica, morango e hortelã","38,90"],
+      ["Gin tônica Brighton","Gin, tônica e morango","38,90"]]},
+    {t:"Coquetéis", img:"coqueteis", itens:[
+      ["Moscow mule","50 ml de vodka, suco de meio limão taiti, ginger beer, uma fatia de limão e gelo","37,90"],
+      ["Mojito","Rum, hortelã, suco de limão e soda","29,90"],
+      ["Margarita","Tequila, Cointreau e limão","36,90"],
+      ["Piña colada","Rum, leite de côco e suco de abacaxi","31,90"],
+      ["Sex on the beach","Xarope de cranberry, suco de laranja e vodka","32,90"],
+      ["Aperol spritz","Aperol, espumante, água com gás e laranja","34,90"],
+      ["Negroni","Gin, Campari, vermouth e casca de laranja","37,90"],
+      ["Lagoa azul","Curaçau blue, vodka, soda e limão","31,90"],
+      ["Blood Mary","Vodka, suco de tomate, limão, tabasco, molho inglês, sal e pimenta do reino","31,90"],
+      ["Coquetel de frutas sem álcool","Suco de laranja ou soda, morango, maracujá, abacaxi e cranberry e leite condensado","28,90"],
+      ["Coquetel de frutas com álcool","Vodka, morango, maracujá, abacaxi e cranberry e leite condensado","31,90"]]}]},
+  {aba:"Sobremesas", secoes:[
+    {t:"Doces e sobremesas", img:"pudim", itens:[
+      ["Petit gateau","Servido com sorvete de creme e calda de chocolate","28,90"],
+      ["Brownie","Acompanhado de uma bola de sorvete de creme","29,90"],
+      ["Pudim de leite","","19,90"],
+      ["Banana caramelizada","Servida com sorvete de creme e calda de caramelo","27,90"],
+      ["Mooca split","Sorvetes de creme, chocolate e morango, fatias de banana, chantilly e cobertura","39,90"],
+      ["Sorvete","2 bolas","19,90"],
+      ["Milk shake","","26,00"],
+      ["Mini churros","","29,90"],
+      ["Choco l'amor","Sorvete de chocolate, farofa doce crocante, chantilly e calda de chocolate","34,90"],
+      ["Creme de papaia","Servido com licor de cassis","26,90"]]}]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+abas.innerHTML = CARDAPIO.map((a,i) => `<button class="aba" role="tab" id="aba-${i}" aria-controls="painel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(a.aba)}</button>`).join("");
+const botoes = [...abas.querySelectorAll(".aba")];
+function mostrar(i, foco){
+  botoes.forEach((b,j) => { b.setAttribute("aria-selected", j===i); b.tabIndex = j===i ? 0 : -1; });
+  painel.setAttribute("aria-labelledby", "aba-" + i);
+  painel.innerHTML = CARDAPIO[i].secoes.map(s => {
+    const foto = s.img ? `<img src="img/${s.img}.webp" alt="${esc(IMGS[s.img]||s.t)}" loading="lazy">` : "";
+    const lista = `<ul class="lista">${s.itens.map(([n,d,v]) => `<li><span class="nome"><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:""}</span><span class="v">R$ ${esc(v)}</span></li>`).join("")}</ul>`;
+    return `<div class="secao"><h3>${esc(s.t)}</h3><div class="secao-top${foto?"":" sem-foto"}"><div>${lista}</div>${foto}</div></div>`;
+  }).join("");
+  if (foco) { botoes[i].focus(); botoes[i].scrollIntoView({block:"nearest", inline:"nearest"}); }
+}
+botoes.forEach((b,i) => b.addEventListener("click", () => mostrar(i)));
+abas.addEventListener("keydown", e => {
+  const i = botoes.indexOf(document.activeElement); if (i < 0) return;
+  const n = e.key === "ArrowRight" ? (i+1) % botoes.length : e.key === "ArrowLeft" ? (i-1+botoes.length) % botoes.length : e.key === "Home" ? 0 : e.key === "End" ? botoes.length-1 : -1;
+  if (n >= 0) { e.preventDefault(); mostrar(n, true); }
+});
+document.querySelectorAll(".dest[data-aba]").forEach(a => a.addEventListener("click", () => {
+  const i = CARDAPIO.findIndex(c => c.aba === a.dataset.aba); if (i >= 0) mostrar(i);
+}));
+mostrar(0);
+</script>
+</body>
+</html>
