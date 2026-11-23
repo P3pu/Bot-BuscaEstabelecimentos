@@ -49,7 +49,8 @@ e dispare o cron em `http://localhost:8787/__scheduled`.
 Os textos ficam em `cloudflare/src/mensagens.js`, com quatro versões (A, B, C e D) adaptadas por nicho
 e por situação (sem site / só rede social). Cada lead recebe uma versão fixa, e ela é gravada quando
 o status sai de "A contatar". O painel mostra a taxa de resposta de cada versão.
-Para testar um texto novo, crie uma letra nova em vez de editar uma já usada.
+Para testar um texto novo, crie uma letra nova em vez de editar uma já usada e inclua-a em `SORTEIO`.
+A versão **E** (cardápio em PDF) não entra no sorteio: vai só para leads marcados com `cardapioPdf` (ver Prévias de site).
 
 ### Acompanhamento
 
@@ -69,4 +70,17 @@ Prévias feitas à mão para um cliente específico ficam em `previas/<pasta>/` 
 as imagens ao lado) e são publicadas pelo Worker em `/previa/<pasta>/`, também sem senha.
 Exemplo: `previas/croma-burguers-itaquera/` → `/previa/croma-burguers-itaquera/`.
 Use só letras minúsculas, números e hífen no nome da pasta.
+
+Para ligar a prévia ao lead, adicione o id dele em `PREVIAS_PROPRIAS` (`cloudflare/src/previa.js`).
+O link do lead nas mensagens passa a ser `/previa/<pasta>/`, e `/exemplo/<id>` redireciona para lá.
+Se a prévia foi montada a partir do cardápio em PDF do lead, marque `cardapioPdf: true`: ele recebe a
+mensagem **E**, que fala do cardápio em PDF (ela fica fora do sorteio A/B).
+
+Para extrair itens e preços de um cardápio em PDF (com OCR se o PDF for só imagem):
+
+    python3 scripts/cardapio_pdf.py cardapio.pdf --js
+
+O resultado é um rascunho; confira contra o PDF. Precisa de `pdftotext`/`pdftoppm` (poppler) e, para OCR,
+`tesseract` (com o idioma `por` para acertar acentos). O passo a passo completo está na skill
+`.claude/skills/previa-restaurante/`.
 

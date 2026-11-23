@@ -7,13 +7,19 @@
 //
 // Para trocar o texto de uma variante sem bagunçar o teste, crie uma letra
 // nova (ex.: "D") em vez de editar uma já usada.
+//
+// A variante E não entra no sorteio: vai só para leads com prévia feita à mão
+// montada a partir do cardápio em PDF deles (cardapioPdf em PREVIAS_PROPRIAS).
 
 export const VARIANTES = {
   A: "Elogio + benefício do nicho + pergunta",
   B: "Curta e direta, termina com pergunta",
   C: "Reputação + o que falta + saída educada",
   D: "Já manda o link da prévia com o nome da empresa",
+  E: "Cardápio em PDF virou site (só leads com prévia feita à mão)",
 };
+// Letras sorteadas entre os leads comuns. Adicione aqui só variantes de teste A/B.
+const SORTEIO = ["A", "B", "C", "D"];
 
 // Como cada nicho aparece no texto e qual dor o site resolve.
 const NICHOS = {
@@ -76,8 +82,7 @@ export function nomeLimpo(nome) {
 export function variantePara(id) {
   let h = 0;
   for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const letras = Object.keys(VARIANTES);
-  return letras[h % letras.length];
+  return SORTEIO[h % SORTEIO.length];
 }
 
 function redeSocial(link) {
@@ -102,6 +107,13 @@ export function mensagemPara(env, lead, variante, link) {
   const semSite = lead.situacao === 0;
   const rede = redeSocial(lead.link_atual);
   const temNota = lead.nota != null && lead.avaliacoes;
+
+  if (variante === "E") {
+    return `Olá, ${nome}! Meu nome é ${eu} e faço sites para ${n.plural} em São Paulo. ` +
+      `Vi que o cardápio de vocês está em PDF, e no celular o cliente precisa baixar o arquivo e dar zoom para ler. ` +
+      `Montei uma prévia do site de vocês com o cardápio de verdade, com os itens e preços direto na página: ${link} ` +
+      `O que acharam? Se não for o momento, é só me avisar.`;
+  }
 
   if (variante === "D") {
     const achado = semSite
@@ -144,7 +156,12 @@ export function mensagemPara(env, lead, variante, link) {
 }
 
 // Segunda mensagem, para quem não respondeu ao primeiro contato.
-export function acompanhamentoPara(env, lead, link) {
+export function acompanhamentoPara(env, lead, link, variante) {
+  if (variante === "E") {
+    return `Oi, ${nomeLimpo(lead.empresa)}! Só passando para saber se viram a prévia do site. ` +
+      `O cardápio que hoje está em PDF já aparece inteiro na página, fácil de ler no celular: ${link} ` +
+      `Se não for o momento, sem problema, é só me avisar 🙂`;
+  }
   return `Oi, ${nomeLimpo(lead.empresa)}! Só passando para saber se viram minha mensagem sobre o site. ` +
     `Montei uma prévia de como poderia ficar o de vocês, dá uma olhada: ${link} ` +
     `Se não for o momento, sem problema, é só me avisar 🙂`;

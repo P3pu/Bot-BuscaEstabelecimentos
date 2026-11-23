@@ -230,7 +230,9 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
 
-const varianteDe = (r) => r.variante || variantePara(r.id);
+// Leads com prévia montada do cardápio em PDF recebem a mensagem E; os outros entram no sorteio.
+const varianteInicial = (id) => (PREVIAS_PROPRIAS[id]?.cardapioPdf ? "E" : variantePara(id));
+const varianteDe = (r) => r.variante || varianteInicial(r.id);
 const textoDe = (env, r, base) => mensagemPara(env, r, varianteDe(r), linkPrevia(base, r));
 
 function csv(env, rows, base) {
@@ -256,7 +258,7 @@ async function api(req, env, url) {
       id: r.id, n: r.nicho, b: r.bairro, e: r.empresa, s: r.situacao, l: r.link_atual,
       t: r.telefone, w: r.whatsapp, r: r.nota, a: r.avaliacoes, end: r.endereco,
       m: r.google_maps, msg: textoDe(env, r, url.origin), v: varianteDe(r), c: r.criado_em,
-      fmsg: acompanhamentoPara(env, r, linkPrevia(url.origin, r)), pv: linkPrevia(url.origin, r),
+      fmsg: acompanhamentoPara(env, r, linkPrevia(url.origin, r), varianteDe(r)), pv: linkPrevia(url.origin, r),
       ce: r.contatado_em || (r.status !== "novo" ? r.atualizado_em : null), fu: r.acompanhado_em,
       status: r.status, obs: r.obs, upd: r.atualizado_em,
     })));
@@ -274,7 +276,7 @@ async function api(req, env, url) {
       `UPDATE leads SET status = COALESCE(?1, status), obs = COALESCE(?2, obs), atualizado_em = ?3,
          variante = CASE WHEN ?1 IS NOT NULL AND ?1 <> 'novo' THEN COALESCE(variante, ?5) ELSE variante END,
          contatado_em = CASE WHEN ?1 IS NOT NULL AND ?1 <> 'novo' THEN COALESCE(contatado_em, ?3) ELSE contatado_em END
-       WHERE id = ?4`).bind(status ?? null, obs ?? null, ts, id, variantePara(id)).run();
+       WHERE id = ?4`).bind(status ?? null, obs ?? null, ts, id, varianteInicial(id)).run();
     if (!r.meta.changes) return json({ erro: "Lead não encontrado" }, 404);
     return json({ ok: true, upd: ts });
   }
@@ -340,7 +342,7 @@ async function previa(env, resto) {
   const partes = resto.split("/").map(decodeURIComponent);
   // Lead com prévia feita à mão: links antigos (/exemplo/<id>) vão para ela.
   if (partes.length === 1 && PREVIAS_PROPRIAS[partes[0]]) {
-    return new Response(null, { status: 302, headers: { Location: `/previa/${PREVIAS_PROPRIAS[partes[0]]}/` } });
+    return new Response(null, { status: 302, headers: { Location: `/previa/${PREVIAS_PROPRIAS[partes[0]].pasta}/` } });
   }
   if (partes[0] === "nicho" && partes[1]) {
     nicho = nichoPorSlug(partes[1]);
