@@ -65,3 +65,8 @@ e o WhatsApp da empresa; há também prévias genéricas por nicho em `/exemplo/
 O link vai na mensagem D e no acompanhamento. Os serviços e preços são ilustrativos e a página
 avisa isso no topo. Textos e cores ficam em `cloudflare/src/previa.js`.
 
+Prévias feitas à mão para um cliente específico ficam em `previas/<pasta>/` (um `index.html` com
+as imagens ao lado) e são publicadas pelo Worker em `/previa/<pasta>/`, também sem senha.
+Exemplo: `previas/croma-burguers-itaquera/` → `/previa/croma-burguers-itaquera/`.
+Use só letras minúsculas, números e hífen no nome da pasta.
+

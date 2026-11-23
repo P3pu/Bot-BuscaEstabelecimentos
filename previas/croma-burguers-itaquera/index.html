@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Croma Burguers Itaquera</title>
+<meta name="description" content="Rodízio de pizza e burguer à vontade em Itaquera. Reserve pelo WhatsApp.">
+<meta name="theme-color" content="#08070c">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#08070c; --bg2:#110f18; --card:#16131f; --line:rgba(255,255,255,.09);
+  --ink:#f6f4ff; --muted:#a9a3bd;
+  --violeta:#7b6dff; --roxo:#a35cff; --magenta:#e04bf0; --rosa:#ff6fc4; --laranja:#ffa133; --ciano:#4fd6ff;
+  --croma:linear-gradient(100deg,var(--ciano) 0%,var(--violeta) 22%,var(--roxo) 42%,var(--magenta) 60%,var(--rosa) 74%,var(--laranja) 90%,#ffd27a 100%);
+  --display:"Unbounded",system-ui,sans-serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.croma-txt{background:var(--croma);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 8s ease-in-out infinite alternate}
+@keyframes brilho{to{background-position:100% 0}}
+
+/* aviso de prévia */
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(8,7,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1rem/1 var(--display);letter-spacing:.02em}
+.logo img{width:38px;height:38px;border-radius:50%}
+.logo small{display:block;font:500 .68rem/1.2 var(--body);color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.menu{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.menu a{text-decoration:none}.menu a:hover{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:700 .95rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-croma{background:var(--croma);color:#0b0911;box-shadow:0 8px 30px -8px rgba(224,75,240,.6)}
+.btn-croma:hover{box-shadow:0 10px 38px -6px rgba(224,75,240,.8)}
+.btn-borda{background:transparent;color:var(--ink);border:1.5px solid rgba(255,255,255,.22)}
+.btn-borda:hover{border-color:rgba(255,255,255,.5)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:10px 18px;font-size:.85rem}
+
+/* hero */
+.hero{position:relative;padding:72px 0 88px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;border-radius:50%;
+  background:conic-gradient(from 200deg,var(--ciano),var(--violeta),var(--magenta),var(--laranja),var(--ciano));filter:blur(110px);opacity:.33;z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.selo{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 14px;font-size:.86rem;color:var(--muted)}
+.selo b{color:#ffd27a}
+h1{font:900 clamp(2.3rem,6.4vw,4.6rem)/1.02 var(--display);letter-spacing:-.02em;margin:20px 0 18px;text-wrap:balance}
+.hero p.sub{font-size:1.12rem;color:var(--muted);max-width:46ch;margin:0 0 30px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.medalha{position:relative;justify-self:center;width:min(380px,80vw);aspect-ratio:1}
+.medalha img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 30px 90px -20px rgba(163,92,255,.7)}
+.medalha::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid transparent;
+  background:var(--croma) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7}
+.chip{position:absolute;background:rgba(17,15,24,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.82rem;line-height:1.3;white-space:nowrap}
+.chip strong{display:block;font:700 .95rem var(--display)}
+.chip.c1{left:-12%;top:14%}.chip.c2{right:-8%;bottom:12%}
+
+/* faixa */
+.faixa{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.faixa-trilho{display:flex;gap:44px;width:max-content;animation:rola 32s linear infinite;font:700 1.05rem var(--display);letter-spacing:.06em;text-transform:uppercase}
+.faixa-trilho span:nth-child(odd){color:var(--muted)}
+@keyframes rola{to{transform:translateX(-50%)}}
+
+/* seções */
+section.bloco{padding:88px 0}
+.olho{font:700 .75rem var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--magenta);margin:0 0 10px}
+h2{font:900 clamp(1.7rem,4vw,2.7rem)/1.1 var(--display);margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.intro{color:var(--muted);max-width:56ch;margin:0 0 40px}
+
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.passo .n{font:900 3rem/1 var(--display);opacity:.9}
+.passo h3{font:700 1.1rem var(--display);margin:16px 0 8px}
+.passo p{color:var(--muted);margin:0;font-size:.95rem}
+.passo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--croma)}
+
+/* cardápio */
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.aba{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:10px 18px;font:700 .9rem var(--body);cursor:pointer}
+.aba[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prato{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.prato h3{font:700 1rem var(--display);margin:0 0 4px}
+.prato p{margin:0;color:var(--muted);font-size:.9rem}
+.tag{flex:none;font:700 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(123,109,255,.16);color:#c9c2ff}
+.tag.quente{background:rgba(255,161,51,.15);color:#ffc47a}
+.nota-ilustr{font-size:.82rem;color:var(--muted);margin-top:18px}
+.rodizio-head{margin:8px 0 16px;max-width:640px}
+.rodizio-head h3{font:700 1.15rem var(--display);margin:0 0 4px}
+.rodizio-head p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.5}.rodizio-head p b{color:var(--ink)}
+.menu-head{padding-top:32px;border-top:1px solid var(--line);max-width:none}
+.precos-rodizio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 40px}
+.preco-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:2px}
+.preco-card span{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.preco-card strong{font:900 2rem/1.15 var(--display)}
+.preco-card small{color:var(--muted)}
+.preco-card p{margin:6px 0 0;font-size:.9rem;color:var(--muted);line-height:1.5}.preco-card p b{color:var(--ink)}
+.preco-card.destaque{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--croma) border-box}
+.abas{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:4px}
+.aba{white-space:nowrap}
+.sub-aba{font:700 1.1rem var(--display);margin:34px 0 6px}.sub-aba:first-child{margin-top:0}
+.sub-nota{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.item .foto{aspect-ratio:4/3;background:#000;overflow:hidden}
+.item .foto img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.item:hover .foto img{transform:scale(1.05)}
+.item .txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{font:700 .98rem/1.25 var(--display);margin:0}
+.item p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.45;flex:1}
+.item .pe{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
+.preco{font:700 1rem var(--display)}
+.novo{font:700 .68rem var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--croma);color:#0b0911}
+.combo{margin-top:16px;padding:14px 18px;border-radius:14px;background:rgba(255,161,51,.1);border:1px solid rgba(255,161,51,.3);color:#ffd8a8;font-size:.92rem}
+.banner-img{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+.banner-img img{border-radius:18px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tabela{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.tabela li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}
+.tabela li div{display:flex;flex-direction:column}
+.tabela b{font-weight:700}.tabela small{color:var(--muted);font-size:.84rem;line-height:1.4}
+.tabela .v{font:700 .92rem var(--display);white-space:nowrap}
+.precos-pizza{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.precos-pizza span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.precos-pizza span b{font-family:var(--display)}
+@media (max-width:880px){.precos-rodizio,.banner-img{grid-template-columns:minmax(0,1fr)}.tabela{columns:1}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item .txt{padding:12px}.item p{font-size:.8rem}}
+
+/* reserva */
+.reserva{background:var(--bg2);border-block:1px solid var(--line)}
+.reserva .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.lista-check{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px}
+.lista-check li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.lista-check li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--croma)}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.linha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:500;color:var(--muted);min-width:0}
+input,select,textarea{font:inherit;color:var(--ink);background:#0d0b13;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roxo);box-shadow:0 0 0 3px rgba(163,92,255,.25)}
+input[type=date]{color-scheme:dark}
+.campo-data{position:relative;display:block}
+.campo-data #dia{padding-right:48px}
+.campo-data button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.campo-data button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.campo-data button svg{width:20px;height:20px}
+#dia-cal{position:absolute;right:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.erro{color:#ff8a9a;font-size:.78rem;min-height:0}.erro:empty{display:none}
+.contador{display:flex;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0d0b13;overflow:hidden}
+.contador button{appearance:none;border:0;background:transparent;color:var(--ink);width:46px;height:46px;font-size:1.3rem;cursor:pointer}
+.contador output{flex:1;text-align:center;font-weight:700}
+form .btn{width:100%;padding:16px}
+.demo-msg{font-size:.85rem;color:var(--muted);white-space:pre-wrap;margin:0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);display:none}
+
+/* local */
+.local .local-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:stretch}
+.info{display:flex;flex-direction:column;gap:20px}
+.info dl{margin:0;display:flex;flex-direction:column;gap:18px}
+.info dt{font:700 .75rem var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.info dd{margin:4px 0 0;font-size:1.05rem}
+.mapa{border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:var(--card)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;filter:invert(.9) hue-rotate(180deg) saturate(.7)}
+
+.unidades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:56px}
+.unidade{display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--card);overflow-wrap:anywhere}
+.unidade{cursor:pointer;transition:border-color .2s,transform .2s}
+.unidade:hover{border-color:rgba(201,194,255,.45);transform:translateY(-2px)}
+.unidade.ativa{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--croma) border-box;border:1.5px solid transparent}
+.unidade h3{font:700 1rem var(--display);margin:0 0 4px}
+.unidade p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.unidade a{margin-top:auto;font-weight:700;font-size:.9rem;text-decoration:none;color:#c9c2ff}
+
+footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer a{text-decoration:none;font-weight:700;color:var(--ink)}
+
+/* barra fixa no celular */
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px}
+
+:focus-visible{outline:2px solid var(--ciano);outline-offset:3px}
+
+@media (max-width:880px){
+  .menu{display:none}
+  .hero{padding:44px 0 64px}
+  .hero .wrap,.reserva .wrap,.local .local-grid{grid-template-columns:minmax(0,1fr)}
+  .medalha{width:min(280px,70vw);order:-1}
+  .chip.c1{left:-6%}.chip.c2{right:-4%}
+  .passos{grid-template-columns:minmax(0,1fr)}
+  .unidades{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:40px}
+  .unidade{padding:16px}
+  .grade{grid-template-columns:minmax(0,1fr)}
+  section.bloco{padding:64px 0}
+  .topo .btn{display:none}
+  .barra{display:flex}
+}
+@media (max-width:420px){.linha,.unidades{grid-template-columns:minmax(0,1fr)}.chip{font-size:.74rem;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Croma Burguers Itaquera poderia ficar. Cardápio e preços conforme os PDFs da casa; fotos meramente ilustrativas.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#"><img src="logo.jpg" alt=""><span>CROMA<small>Pizza &amp; Burguers · Itaquera</small></span></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#rodizio">Rodízio</a><a href="#cardapio">Cardápio</a><a href="#reserva">Reservas</a><a href="#local">Como chegar</a>
+  </nav>
+  <a class="btn btn-croma" href="#reserva">Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="selo">★ <b>4,9</b> · 17.923 avaliações no Google</span>
+    <h1>Rodízio de <span class="croma-txt">pizza &amp; burguer</span> à vontade</h1>
+    <p class="sub">20 mini burguers, mais de 40 sabores de pizza, porções e bebidas, tudo num só rodízio a partir de R$ 64,90. Reserve sua mesa em Itaquera em menos de um minuto.</p>
+    <div class="acoes">
+      <a class="btn btn-croma" href="#reserva">Reservar pelo WhatsApp</a>
+      <a class="btn btn-borda" href="https://www.ifood.com.br/delivery/sao-paulo-sp/croma-pizza--burguer---itaquera-itaquera/a1e6b220-c787-47d1-b205-48060cc7c6ff" target="_blank" rel="noopener">Pedir no iFood</a>
+    </div>
+  </div>
+  <div class="medalha">
+    <img src="logo.jpg" alt="Logo da Croma Burguers">
+    <div class="chip c1"><strong class="croma-txt">R$ 64,90</strong>rodízio no almoço</div>
+    <div class="chip c2"><strong>4,9 ★</strong>17,9 mil avaliações</div>
+  </div>
+</div></section>
+
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho">
+  <span>Rodízio</span><span class="croma-txt">Pizza</span><span>à vontade</span><span class="croma-txt">Burguer</span><span>Drinks</span><span class="croma-txt">Itaquera</span>
+  <span>Rodízio</span><span class="croma-txt">Pizza</span><span>à vontade</span><span class="croma-txt">Burguer</span><span>Drinks</span><span class="croma-txt">Itaquera</span>
+  <span>Rodízio</span><span class="croma-txt">Pizza</span><span>à vontade</span><span class="croma-txt">Burguer</span><span>Drinks</span><span class="croma-txt">Itaquera</span>
+  <span>Rodízio</span><span class="croma-txt">Pizza</span><span>à vontade</span><span class="croma-txt">Burguer</span><span>Drinks</span><span class="croma-txt">Itaquera</span>
+</div></div>
+
+<section class="bloco" id="rodizio"><div class="wrap">
+  <p class="olho">Como funciona</p>
+  <h2>Senta, relaxa e <span class="croma-txt">vai pedindo</span></h2>
+  <p class="intro">O rodízio Croma junta os dois clássicos que todo mundo ama. Você escolhe o ritmo, a gente traz até a mesa.</p>
+  <div class="passos">
+    <article class="passo"><div class="n croma-txt">01</div><h3>Reserve a mesa</h3><p>Diga o dia, o horário e quantas pessoas. A confirmação vem no WhatsApp.</p></article>
+    <article class="passo"><div class="n croma-txt">02</div><h3>Peça à vontade</h3><p>20 mini burguers, pizzas salgadas e doces, porções e refri à vontade.</p></article>
+    <article class="passo"><div class="n croma-txt">03</div><h3>Turbine com milk shake ou chopp</h3><p>Milk shake ou chopp Brahma à vontade, e uma carta de drinks para brindar.</p></article>
+  </div>
+</div></section>
+
+<section class="bloco" id="cardapio" style="padding-top:0"><div class="wrap">
+  <p class="olho">Cardápio</p>
+  <h2>O que roda na <span class="croma-txt">sua mesa</span></h2>
+  <div class="rodizio-head">
+    <h3>Preço do rodízio completo</h3>
+    <p>É o mesmo rodízio o dia todo: mini burguers, pizzas salgadas e doces, porções e refri à vontade. Só o preço muda conforme o horário.</p>
+  </div>
+  <div class="precos-rodizio">
+    <div class="preco-card"><span>Rodízio no almoço</span><strong>R$ 64,90</strong><small>por pessoa · seg a sex, 12h às 15h</small></div>
+    <div class="preco-card destaque"><span>Rodízio no jantar</span><strong class="croma-txt">R$ 89,90</strong><small>por pessoa · noites, sábados e domingos</small></div>
+    <div class="preco-card kids"><span>Crianças no rodízio (com RG)</span><p><b>0 a 5:</b> isenta (1 por adulto pagante)<br><b>6 a 11:</b> R$ 39,90<br><b>12+:</b> valor integral</p></div>
+  </div>
+  <div class="rodizio-head menu-head">
+    <h3>Cardápio</h3>
+    <p>A aba <b>Rodízio</b> mostra o que vem incluso. As outras abas são para pedir à la carte, no salão ou pelo iFood.</p>
+  </div>
+  <div class="abas" role="tablist" id="abas"></div>
+  <div id="painel" role="tabpanel"></div>
+</div></section>
+
+<section class="bloco reserva" id="reserva"><div class="wrap">
+  <div>
+    <p class="olho">Reservas</p>
+    <h2>Garanta sua mesa <span class="croma-txt">sem fila</span></h2>
+    <p class="intro" style="margin-bottom:0">Escolha a unidade, preencha ao lado e a mensagem já sai pronta para o WhatsApp dela.</p>
+    <ul class="lista-check">
+      <li>Ideal para aniversários e grupos grandes</li>
+      <li>Confirmação direto com a equipe da casa</li>
+      <li>Sem cadastro e sem aplicativo</li>
+    </ul>
+  </div>
+  <form class="card" id="form">
+    <label>Unidade<select id="unidade">
+      <option value="5511939263603" selected>Itaquera · R. Fontoura Xavier, 421</option>
+      <option value="5511973885030">Carrão · Av. Guilherme Giorgi, 417</option>
+      <option value="5511939285005">Osasco · Av. Santo Antônio, 1719</option>
+    </select></label>
+    <label>Seu nome<input id="nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
+    <div class="linha">
+      <label>Dia<span class="campo-data">
+        <input id="dia" required inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" aria-describedby="dia-erro">
+        <button type="button" id="abrir-cal" aria-label="Abrir calendário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+        <input type="date" id="dia-cal" tabindex="-1" aria-hidden="true">
+      </span><small class="erro" id="dia-erro" aria-live="polite"></small></label>
+      <label>Horário<select id="hora"></select></label>
+    </div>
+    <div class="linha">
+      <label>Pessoas
+        <div class="contador">
+          <button type="button" id="menos" aria-label="Menos pessoas">−</button>
+          <output id="qtd" aria-live="polite">2</output>
+          <button type="button" id="mais" aria-label="Mais pessoas">+</button>
+        </div>
+      </label>
+      <label>Ocasião<select id="ocasiao"><option>Sem ocasião especial</option><option>Aniversário</option><option>Encontro a dois</option><option>Confraternização</option></select></label>
+    </div>
+    <label>Observação (opcional)<textarea id="obs" rows="2" placeholder="Cadeirão, mesa perto da janela…"></textarea></label>
+    <button class="btn btn-croma" type="submit">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Enviar reserva pelo WhatsApp
+    </button>
+    <p class="demo-msg" id="demo"></p>
+  </form>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap local-grid">
+  <div class="info">
+    <div>
+      <p class="olho">Onde estamos</p>
+      <h2>Croma <span class="croma-txt">Itaquera</span></h2>
+    </div>
+    <dl>
+      <div><dt>Endereço</dt><dd>R. Fontoura Xavier, 421<br>Itaquera, São Paulo – SP, 08295-300</dd></div>
+      <div><dt>WhatsApp e reservas</dt><dd>(11) 93926-3603</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cromaburguers/" target="_blank" rel="noopener">@cromaburguers</a></dd></div>
+    </dl>
+    <div class="acoes" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-croma" href="https://www.google.com/maps/dir//R.+Fontoura+Xavier,+421+-+Itaquera,+S%C3%A3o+Paulo+-+SP,+08295-300" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-borda" href="https://wa.me/5511939263603" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe id="mapa-frame" title="Mapa da Croma Burguers Itaquera" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=-23.5505406,-46.4568698&z=16&output=embed"></iframe>
+  </div>
+</div>
+<div class="wrap">
+  <div class="unidades">
+    <div class="unidade ativa" role="button" tabindex="0" aria-pressed="true" data-nome="Itaquera" data-mapa="-23.5505406,-46.4568698"><h3>Itaquera</h3><p>Você está aqui</p><a href="https://wa.me/5511939263603" target="_blank" rel="noopener">(11) 93926-3603 →</a></div>
+    <div class="unidade" role="button" tabindex="0" aria-pressed="false" data-nome="Carrão" data-mapa="Av. Guilherme Giorgi, 417 - Vila Carrão, São Paulo - SP"><h3>Carrão</h3><p>Av. Guilherme Giorgi, 417</p><a href="https://wa.me/5511973885030" target="_blank" rel="noopener">(11) 97388-5030 →</a></div>
+    <div class="unidade" role="button" tabindex="0" aria-pressed="false" data-nome="Osasco" data-mapa="Av. Santo Antônio, 1719 - Osasco - SP"><h3>Osasco</h3><p>Av. Santo Antônio, 1719</p><a href="https://wa.me/5511939285005" target="_blank" rel="noopener">(11) 93928-5005 →</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b class="croma-txt" style="font-family:var(--display)">CROMA</b> · Rodízio pizza &amp; burguers à vontade</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-croma" href="#reserva">Reservar</a>
+  <a class="btn btn-borda" style="background:rgba(8,7,12,.9)" href="https://www.ifood.com.br/delivery/sao-paulo-sp/croma-pizza--burguer---itaquera-itaquera/a1e6b220-c787-47d1-b205-48060cc7c6ff" target="_blank" rel="noopener">iFood</a>
+</div>
+
+<script>
+const ABRIR_WA = true; // trocar por false para o botão só mostrar a mensagem, sem abrir o WhatsApp
+// Cardápio real da Croma (PDFs: Rodízio, À la carte, Carta de drinks)
+// card: [imagem, nome, descrição, preço, novo?]
+const MINIS = [
+  ["tradicional","Tradicional","Pão brioche com parmesão, hambúrguer bovino, cheddar fatiado e maionese da casa"],
+  ["bacon","Bacon","Pão brioche com gergelim, hambúrguer bovino, cheddar, maionese da casa e tiras de bacon"],
+  ["salada","Salada","Pão brioche, hambúrguer bovino, cheddar, maionese da casa, alface e tomate"],
+  ["quarteiraozinho","Quarteirãozinho","Brioche com gergelim, hambúrguer bovino, cheddar, picles, cebola, ketchup e mostarda"],
+  ["mini-mac","Mini Mac","Brioche com gergelim, hambúrguer bovino, cheddar, alface, molho especial, cebola e picles"],
+  ["choripan","Choripan","Pão bisnaguinha, hambúrguer de linguiça toscana, cheddar, vinagrete e chimichurri"],
+  ["vegetariano","Vegetariano","Pão brioche, hambúrguer de brócolis empanado, maionese da casa, alface e tomate"],
+  ["picante","Picante","Brioche apimentado, hambúrguer bovino, cheddar, onion ring e molho picante"],
+  ["santo-alho","Santo Alho","Pão brioche, hambúrguer bovino, cheddar e creme de alho"],
+  ["cheddar","Cheddar","Pão australiano, hambúrguer bovino, cheddar, cebola caramelizada e cheddar cremoso"],
+  ["cromaraozinho","Cromarãozinho","Hambúrguer bovino, cheddar, camarões grelhados, sweet chili e cebolinha",1],
+  ["mini-fish","Mini Fish","Pão brioche, molho tártaro, peixe empanado e cheddar",1],
+  ["costelinha","Costelinha","Hambúrguer bovino, cheddar, onion rings e barbecue com costelinha suína desfiada",1],
+  ["mini-kafta","Mini Kafta","Pão brioche, molho rosé, hambúrguer de kafta e cheddar",1],
+  ["doguinho","Doguinho","Bisnaguinha, maionese, salsicha, purê de batata e batata palha",1],
+  ["mini-tasty","Mini Tasty","Brioche com gergelim, hambúrguer bovino, cheddar, molho tasty, alface, cebola e tomate",1],
+  ["catupiryzinho","Catupiryzinho","Brioche com parmesão, hambúrguer bovino, cheddar e Catupiry original",1],
+  ["chiken-lemon","Chiken Lemon","Bisnaguinha, molho de limão, tirinha de frango empanada e cheddar",1],
+  ["sensacao","Sensação (doce)","Pão brioche, chocolate ao leite, recheio de Sensação e morangos"],
+  ["prestigio","Prestígio (doce)","Pão brioche, creme de prestígio, chocolate ao leite e coco fresco"],
+].map(([i,n,d,nv]) => [i,n,d,"",nv]);
+const BIG = [
+  ["croma-classic","Croma Classic","Pão brioche, blend bovino 150g, cheddar e maionese da casa","R$ 30,90"],
+  ["big-salad","Big Salad","Brioche, blend bovino 150g, cheddar, salada, tomate e maionese da casa","R$ 32,90"],
+  ["cheddar-please","Cheddar, Please","Brioche, blend 150g, cebola caramelizada, cheddar e cheddar cremoso","R$ 36,90"],
+  ["power-bacon","Power Bacon","Brioche, blend 150g, bacon super crocante, cheddar e maionese da casa","R$ 38,90"],
+  ["fish","Fish","Pão brioche, molho tártaro, peixe empanado e frito e cheddar","R$ 38,90"],
+  ["cromarao","Cromarão","Brioche com gergelim, blend bovino, cheddar, camarões grelhados e sweet chili","R$ 40,90"],
+  ["carne-seca","Carne Seca","Brioche, blend bovino, carne seca desfiada, cheddar e queijo coalho grelhado","R$ 42,90"],
+  ["mega-burguer","Mega Burguer","Brioche, 2 blends de 150g, cheddar, bacon, cheddar cremoso, tomate e alface","R$ 48,90"],
+];
+const DRINKS = [
+  ["mojito","Mojito","Rum, limão ou abacaxi, hortelã fresca e açúcar","R$ 28,90"],
+  ["ice-cuba","Ice Cuba","Rum, maracujá, leite condensado, sorvete de creme e groselha","R$ 28,90"],
+  ["caipirinha","Caipirinha","Cachaça e fruta: limão, maracujá, morango, kiwi, frutas vermelhas ou abacaxi","R$ 28,90"],
+  ["saquerinha","Saquerinha","Saquê e fruta: limão, maracujá, morango, kiwi, frutas vermelhas ou abacaxi","R$ 28,90"],
+  ["tropical","Tropical sem álcool","Laranja, kiwi, morango, abacaxi, xaropes de morango e tropical blue","R$ 28,90"],
+  ["gin-tonica","Gin Tônica","Gin no sabor que preferir: morango, cranberry, maçã verde ou tropical","R$ 38,90"],
+  ["pina-colada","Piña Colada","Rum, abacaxi ou morango, leite condensado e leite de coco","R$ 38,90"],
+  ["caipibreja","Caipibreja","Vodka, limão, açúcar e long neck (Heineken, Budweiser ou Corona)","R$ 38,90"],
+  ["sex-on-the-beach","Sex on the Beach","Vodka, licor curaçau de pêssego, suco de laranja e groselha","R$ 38,90"],
+  ["espanhola","Espanhola","Vinho tinto, suco de abacaxi e leite condensado","R$ 38,90"],
+  ["caipiroska","Caipiroska","Vodka e fruta: limão, maracujá, morango, kiwi, frutas vermelhas ou abacaxi","R$ 38,90"],
+  ["vinho","Vinho do Frade","Garrafa de 980 ml, suave ou seco","R$ 39,90"],
+];
+const SALGADAS = "Atum|Atum ralado com cebola, mussarela ou requeijão;Bacon|Fatias de bacon com mussarela ou requeijão;Baiana|Calabresa, pimenta calabresa, cebola e ovos;Bauru|Presunto, tomate, mussarela e orégano;Brócolis|Brócolis com mussarela ou requeijão;Caipira|Frango, milho, mussarela ou requeijão;Calabresa|Calabresa fatiada com cebola, mussarela ou requeijão;Camarão Especial ★|Camarão refogado, requeijão cremoso, mussarela e orégano;Carne Seca ★|Carne seca desfiada, tomate, mussarela e orégano;Doritos|Doritos, frango, cheddar e requeijão;Frango|Frango desfiado com mussarela ou requeijão;Fritas|Calabresa, batata frita, cheddar e bacon;Hot Dog|Mussarela, salsicha ao molho, milho, ervilha e batata palha;Marguerita|Mussarela, manjericão fresco e tomate;Moda do Chefe|Palmito, ervilha, cebola, ovo, mussarela e bacon;Mussarela|Mussarela e orégano;Namorados|Palmito com requeijão e mussarela;Palmito|Palmito com mussarela ou requeijão;Pepperoni|Mussarela com pepperoni;Portuguesa|Mussarela, presunto, ovo, ervilha e cebola;Quatro Queijos|Mussarela, requeijão, parmesão e provolone;Rúcula|Rúcula com tomate seco e mussarela;Ruffles|Ruffles, mussarela e requeijão;Super Croma|Presunto, frango, calabresa, requeijão e mussarela;Toscroma|Requeijão, linguiça toscana, vinagrete, mussarela, parmesão e pimenta biquinho;Tropical|Calabresa, palmito, ervilha, cebola e mussarela;Vegetariana|Palmito, milho, ervilha, brócolis e mussarela";
+const DOCES = "Avelã|Creme de avelã, chocolate branco e leite em pó;Banoffee|Requeijão, biscoito, doce de leite, banana, chocolate branco e canela;Beijinho|Creme de ninho e coco ralado fresco;Brigadeiro|Chocolate ao leite e granulado em flocos;Chocolate|Chocolate ao leite decorado com chocolate branco;Chocolate com Frutas|Chocolate ao leite com uva verde, morango ou banana;Confete|Chocolate ao leite com confetes;Flambadas|Requeijão, chocolate branco, canela e abacaxi, banana ou maçã;Marshmallow|Chocolate branco, ao leite e marshmallow;Merengue|Chocolate branco, suspiro, morango e calda de morango;Ninho|Creme de ninho, chocolate ao leite e leite em pó;Oreo|Chocolate branco e Oreo triturado;Ovomaltine|Chocolate ao leite com Ovomaltine;Paçoca|Creme de paçoca, paçoca triturada e chocolate ao leite;Pistache|Creme de pistache e pistache torrado;Romeu e Julieta|Mussarela e goiabada cremosa;Sensação|Chocolate ao leite e creme de morango;Surpresa de Ninho|Creme de ninho com uva verde ou morango e chocolate ao leite";
+const lista = s => s.split(";").map(x => x.split("|"));
+
+const card = ([img,n,d,p,nv]) => `<article class="item"><div class="foto"><img src="img/${img}.webp" alt="${n}" loading="lazy"></div>
+  <div class="txt"><h3>${n}</h3><p>${d}</p>${p||nv?`<div class="pe"><span class="preco">${p}</span>${nv?'<span class="novo">Novo!</span>':""}</div>`:""}</div></article>`;
+const tabela = (rows) => `<ul class="tabela">${rows.map(([n,d,v]) => `<li><div><b>${n}</b>${d?`<small>${d}</small>`:""}</div>${v?`<span class="v">${v}</span>`:""}</li>`).join("")}</ul>`;
+
+const ABAS = {
+  "Rodízio": () => `<h3 class="sub-aba">Mini burguers à vontade</h3>
+    <p class="sub-nota">20 sabores girando na mesa durante o rodízio, junto com pizzas salgadas, pizzas doces, porções e bebidas não alcoólicas. Fora do rodízio, cada mini sai por <b>R$ 9,90</b>.</p>
+    <div class="cards">${MINIS.map(card).join("")}</div>
+    <h3 class="sub-aba">Turbine seu rodízio</h3>
+    ${tabela([["Milk shake à vontade","Chocolate, morango, paçoca, Oreo, Ovomaltine, ninho trufado, prestígio, pistache e açaí","+ R$ 29,90"],["Chopp Brahma à vontade","Beeeeem gelado!","+ R$ 39,90"]])}`,
+  "Burguers": () => `<p class="sub-nota">Burguers de 150g à la carte, para pedir no salão ou no iFood.</p>
+    <div class="cards">${BIG.map(card).join("")}</div>
+    <div class="combo">Adicione <b>1 batata + 1 refri lata 350 ml</b> por apenas <b>+ R$ 19,90</b>.</div>`,
+  "Pizzas": () => `<div class="banner-img"><img src="img/pizza-salgada.webp" alt="Pizza salgada da Croma" loading="lazy"><div>
+    <h3 class="sub-aba">Pizzas salgadas</h3>
+    <div class="precos-pizza"><span>Broto <b>R$ 39,90</b></span><span>Grande <b>R$ 54,90</b></span><span>★ Camarão e Carne Seca: broto <b>R$ 74,90</b> · grande <b>R$ 89,90</b></span></div></div></div>
+    ${tabela(lista(SALGADAS))}
+    <div class="banner-img" style="margin-top:40px"><img src="img/pizza-doce.webp" alt="Pizza doce de chocolate com morango" loading="lazy"><div>
+    <h3 class="sub-aba">Pizzas doces</h3>
+    <div class="precos-pizza"><span>Broto <b>R$ 39,90</b></span><span>Grande <b>R$ 54,90</b></span></div></div></div>
+    ${tabela(lista(DOCES))}`,
+  "Porções": () => `<div class="banner-img"><img src="img/porcoes.webp" alt="Porção de coxinha e fritas" loading="lazy">
+    ${tabela([["Bolinha de queijo","250g","R$ 21,90"],["Coxinha","250g","R$ 19,90"],["Fritas especial","250g","R$ 24,90"],["Fritas tradicional","200g","R$ 19,90"],["Tiras de frango","200g","R$ 26,90"]])}</div>`,
+  "Drinks": () => `<div class="cards">${DRINKS.map(card).join("")}</div>`,
+  "Bebidas": () => `<h3 class="sub-aba">Sem álcool</h3>${tabela([
+      ["Refrigerante lata 350 ml","Coca-Cola, Coca Zero, Fanta uva ou laranja, Guaraná, Guaraná Zero, Sprite, Schweppes","R$ 9,90"],
+      ["Soda italiana","Blueberry, maçã verde, morango ou melancia","R$ 9,90"],["Ice tea","Pêssego ou limão","R$ 9,90"],
+      ["Sprite especial","Maçã verde ou morango com tangerina","R$ 12,90"],["Suco natural","Morango, acerola, caju, uva, abacaxi, maracujá, goiaba, manga, laranja ou limão","R$ 15,90"],
+      ["Suco misto","Morango c/ maracujá, abacaxi c/ laranja, laranja c/ morango, laranja c/ acerola, limão c/ maracujá","R$ 18,90"],
+      ["Limonada suíça","","R$ 19,90"],["Milk shake","9 sabores","R$ 19,90"],["Água sem gás / com gás","","R$ 6,90 / 7,90"]])}
+    <h3 class="sub-aba">Cervejas e doses</h3>${tabela([
+      ["Heineken 600 ml","","R$ 18,90"],["Original 600 ml","","R$ 16,90"],["Heineken ou Corona long neck","","R$ 12,90"],["Chopp Brahma","","R$ 16,90"],
+      ["Balde Heineken 600 ml","3 unidades","R$ 49,90"],["Balde Original 600 ml","3 unidades","R$ 45,90"],["Balde Heineken / Corona long neck","4 unidades","R$ 45,90"],["Balde Stella / Budweiser long neck","4 unidades","R$ 39,90"],
+      ["Whisky especiais","","R$ 32,90"],["Jack Daniel's","","R$ 26,90"],["Red Label","","R$ 22,90"],["José Cuervo ouro ou prata","","R$ 24,90"],["Licor 43","","R$ 26,90"],["Amarula","","R$ 22,90"],["Red Bull 250 ml","","R$ 18,90"]])}
+    <h3 class="sub-aba">Sobremesas</h3>${tabela([
+      ["Taça de sorvete","3 bolas com calda e farofa de paçoca","R$ 19,90"],["Petit gâteau","Com sorvete de creme","R$ 22,90"],["Taça de açaí","3 bolas","R$ 29,90"],["Quindim","Com sorvete de creme","R$ 22,90"],["Pudim","Com sorvete de creme","R$ 22,90"]])}`,
+  "Almoço executivo": () => `<p class="sub-nota">Todos os dias, das 12h às 15h. Prato + acompanhamento (arroz, feijão, fritas e salada) + refil de bebidas + 2 pedaços de pizza doce + sorvete.</p>
+    ${tabela([["Filé de frango, linguiça toscana ou omelete","","R$ 34,90"],["Alcatra acebolada ou grelhada, bife a cavalo, filé à milanesa, strogonoff ou filé de peixe","","R$ 38,90"],["Parmegiana (carne ou frango) ou picanha","","R$ 46,90"]])}`,
+};
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+abas.innerHTML = Object.keys(ABAS).map((k,i) => `<button class="aba" role="tab" aria-selected="${i===0}">${k}</button>`).join("");
+function mostrar(k){
+  painel.innerHTML = ABAS[k]();
+  abas.querySelectorAll(".aba").forEach(b => b.setAttribute("aria-selected", b.textContent === k));
+}
+abas.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () => mostrar(b.textContent)));
+mostrar("Rodízio");
+
+const hora = document.getElementById("hora");
+// Horários das 12:00 até 00:00 (meia-noite), de 30 em 30 min.
+// Se o dia escolhido for hoje, some com os horários que já passaram.
+function montarHoras(data){
+  const antes = hora.value || "19:30", agora = new Date();
+  const ehHoje = data && data.toDateString() === agora.toDateString();
+  const minAgora = agora.getHours()*60 + agora.getMinutes();
+  hora.innerHTML = "";
+  for (let m = 12*60; m <= 24*60; m += 30) {
+    if (ehHoje && m <= minAgora) continue;
+    hora.add(new Option(`${String(Math.floor(m/60)%24).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`));
+  }
+  hora.value = antes; if (!hora.value) hora.selectedIndex = 0; // mantém a escolha ou pega o próximo horário livre
+}
+montarHoras(null);
+// Data no formato dd/mm/aaaa (campo de texto com máscara + calendário nativo escondido)
+const dia = document.getElementById("dia"), diaCal = document.getElementById("dia-cal"), diaErro = document.getElementById("dia-erro");
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const iso = d => new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const br = isoStr => isoStr.split("-").reverse().join("/");
+function lerData(txt){
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(txt); if (!m) return null;
+  const d = new Date(+m[3], m[2]-1, +m[1]);
+  return d.getDate() == m[1] && d.getMonth() == m[2]-1 ? d : null;
+}
+function validarDia(){
+  const d = lerData(dia.value);
+  const msg = !d ? (/^\d{2}\/\d{2}\/\d{4}$/.test(dia.value) ? "Essa data não existe." : "Digite a data no formato dd/mm/aaaa.") : d < hoje ? "Escolha hoje ou uma data futura." : "";
+  dia.setCustomValidity(msg); diaErro.textContent = dia.value.length === 10 || msg === "" ? msg : "";
+  if (d && !msg) diaCal.value = iso(d);
+  if (d && !msg) montarHoras(d);
+  return !msg;
+}
+dia.addEventListener("input", () => {
+  const n = dia.value.replace(/\D/g, "").slice(0, 8);
+  dia.value = n.length > 4 ? `${n.slice(0,2)}/${n.slice(2,4)}/${n.slice(4)}` : n.length > 2 ? `${n.slice(0,2)}/${n.slice(2)}` : n;
+  validarDia();
+});
+dia.addEventListener("blur", () => { if (dia.value) { diaErro.textContent = ""; validarDia() || (diaErro.textContent = dia.validationMessage); } });
+diaCal.min = iso(hoje); diaCal.value = iso(hoje); dia.value = br(iso(hoje)); validarDia();
+diaCal.addEventListener("change", () => { if (diaCal.value) { dia.value = br(diaCal.value); validarDia(); } });
+document.getElementById("abrir-cal").addEventListener("click", () => {
+  try { diaCal.showPicker(); } catch { dia.focus(); }
+});
+
+let qtd = 2; const out = document.getElementById("qtd");
+document.getElementById("menos").onclick = () => { qtd = Math.max(1, qtd-1); out.textContent = qtd; };
+document.getElementById("mais").onclick = () => { qtd = Math.min(60, qtd+1); out.textContent = qtd; };
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const oc = document.getElementById("ocasiao").value, obs = document.getElementById("obs").value.trim();
+  const un = document.getElementById("unidade"), wa = un.value, nomeUn = un.selectedOptions[0].text.split(" · ")[0];
+  const msg = `Olá! Quero reservar uma mesa na Croma ${nomeUn}.\nNome: ${document.getElementById("nome").value}\nDia: ${dia.value} às ${hora.value}\nPessoas: ${qtd}` +
+    (oc !== "Sem ocasião especial" ? `\nOcasião: ${oc}` : "") + (obs ? `\nObs.: ${obs}` : "");
+  if (!ABRIR_WA) { const d = document.getElementById("demo"); d.style.display = "block"; d.textContent = "Mensagem que chegaria no WhatsApp:\n\n" + msg; return; }
+  window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+// Cards das unidades: clicar troca o mapa
+const frame = document.getElementById("mapa-frame");
+const unidades = document.querySelectorAll(".unidade[data-mapa]");
+function mostrarUnidade(card){
+  unidades.forEach(u => { u.classList.toggle("ativa", u === card); u.setAttribute("aria-pressed", u === card); });
+  frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent(card.dataset.mapa) + "&z=16&output=embed";
+  frame.title = "Mapa da Croma Burguers " + card.dataset.nome;
+  if (matchMedia("(max-width:880px)").matches) frame.closest(".mapa").scrollIntoView({behavior:"smooth", block:"center"});
+}
+unidades.forEach(card => {
+  card.addEventListener("click", e => { if (!e.target.closest("a")) mostrarUnidade(card); });
+  card.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === card) { e.preventDefault(); mostrarUnidade(card); } });
+});
+</script>
+</body>
+</html>
