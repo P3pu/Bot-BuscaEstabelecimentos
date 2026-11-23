@@ -258,7 +258,7 @@ async function api(req, env, url) {
       id: r.id, n: r.nicho, b: r.bairro, e: r.empresa, s: r.situacao, l: r.link_atual,
       t: r.telefone, w: r.whatsapp, r: r.nota, a: r.avaliacoes, end: r.endereco,
       m: r.google_maps, msg: textoDe(env, r, url.origin), v: varianteDe(r), c: r.criado_em,
-      fmsg: acompanhamentoPara(env, r, linkPrevia(url.origin, r), varianteDe(r)), pv: linkPrevia(url.origin, r),
+      fmsg: acompanhamentoPara(env, r, linkPrevia(url.origin, r), varianteDe(r)), pv: linkPrevia(url.origin, r), pp: PREVIAS_PROPRIAS[r.id] ? 1 : 0,
       ce: r.contatado_em || (r.status !== "novo" ? r.atualizado_em : null), fu: r.acompanhado_em,
       status: r.status, obs: r.obs, upd: r.atualizado_em,
     })));
