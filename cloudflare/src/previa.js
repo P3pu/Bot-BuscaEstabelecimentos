@@ -79,6 +79,7 @@ export const PREVIAS_PROPRIAS = {
   "4857617974623389399": { pasta: "cadillac-bbq-mooca", cardapioPdf: true },    // Cadillac BBQ
   "14538618271644018723": { pasta: "jacaranda-pinheiros", cardapioPdf: true },  // Jacarandá Restaurante
   "3977733140173633507": { pasta: "bar-mooca", cardapioPdf: true },             // Bar Mooca
+  "2000969507710491519": { pasta: "morada-dos-paes" },                          // Morada dos Pães Butantã (feita do Instagram, sem PDF)
 };
 
 export function linkPrevia(base, lead) {
