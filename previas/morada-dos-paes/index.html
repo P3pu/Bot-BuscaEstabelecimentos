@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Morada dos Pães · Padaria no Butantã</title>
+<meta name="description" content="Padaria e confeitaria familiar no Butantã há 28 anos. Pão na chapa, café da manhã, lanches, caldos, doces e encomendas. Aberta todos os dias das 6h30 às 22h30, com estacionamento grátis.">
+<meta name="theme-color" content="#1D3FA6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+<style>
+:root{
+  --azul:#1D3FA6; --azul-esc:#142E7D; --azul-claro:#2A52C9; --amarelo:#FFCE1F; --amarelo-esc:#E8B400;
+  --creme:#FBF5EA; --casca:#C98A3D; --tinta:#1A1D2B; --cinza:#5C6070; --branco:#fff;
+  --display:"Fraunces",Georgia,serif; --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --listras:repeating-linear-gradient(90deg,var(--azul) 0 22px,var(--azul-claro) 22px 30px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* marca */
+.selo{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--branco);flex:none}
+.selo span{display:grid;place-items:center;width:30px;height:30px;background:var(--amarelo);color:var(--azul);
+  font:800 1.2rem/1 var(--display);clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:9px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--branco)}
+.logo b{font:800 1.15rem/1 var(--display);letter-spacing:-.01em}
+.logo small{display:block;font:600 .7rem/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amarelo);margin-top:3px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--azul);border-bottom:4px solid var(--amarelo)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.menu{display:flex;gap:24px;font-weight:700;font-size:.95rem}
+.menu a{text-decoration:none;color:var(--branco)}.menu a:hover{color:var(--amarelo)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;
+  font:800 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-amarelo{background:var(--amarelo);color:var(--azul-esc)}.btn-amarelo:hover{background:var(--amarelo-esc)}
+.btn-azul{background:var(--azul);color:var(--branco)}.btn-azul:hover{background:var(--azul-esc)}
+.btn-linha{background:transparent;color:var(--branco);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:10px 16px;font-size:.9rem}
+
+/* hero */
+.hero{background:var(--listras);color:var(--branco);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.status.fechado i{background:#F87171;box-shadow:0 0 0 4px rgba(248,113,113,.25)}
+h1{font:800 clamp(2.2rem,5.4vw,3.6rem)/1.04 var(--display);letter-spacing:-.02em;margin:20px 0 16px}
+h1 em{font-style:italic;font-weight:600;color:var(--amarelo)}
+.hero p.sub{font-size:1.12rem;max-width:42ch;margin:0 0 28px;opacity:.95}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.fatos{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-weight:700;font-size:.92rem}
+.fatos li{display:flex;align-items:center;gap:7px}
+.fatos svg{width:18px;height:18px;color:var(--amarelo)}
+.foto-hero{position:relative}
+.foto-hero img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.foto-hero .etq{position:absolute;left:-14px;bottom:-18px;background:var(--amarelo);color:var(--azul-esc);border-radius:14px;padding:12px 16px;
+  font:600 1.05rem/1.2 var(--display);font-style:italic;transform:rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:220px}
+.foto-hero .etq b{display:block;font:800 2rem/1 var(--display);font-style:normal}
+
+/* blocos */
+.bloco{padding:84px 0}
+.olho{font:800 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--casca);margin:0 0 10px}
+.tit{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 12px;color:var(--azul-esc)}
+.tit em{font-style:italic;font-weight:600;color:var(--casca)}
+.intro{max-width:56ch;color:var(--cinza);margin:0 0 34px}
+
+/* cardápio */
+.abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:none;border:2px solid var(--azul);background:transparent;color:var(--azul);border-radius:999px;padding:10px 18px;font:800 .95rem/1 var(--body);cursor:pointer}
+.aba[aria-selected="true"]{background:var(--azul);color:var(--branco)}
+.painel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.painel[hidden]{display:none}
+.painel img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.itens{list-style:none;margin:0;padding:0}
+.itens li{padding:16px 0;border-bottom:1.5px dashed #DCCFB8}
+.itens li:first-child{padding-top:0}
+.itens b{display:flex;align-items:center;gap:10px;font:700 1.12rem/1.3 var(--display);color:var(--tinta)}
+.itens span{display:block;color:var(--cinza);font-size:.95rem;margin-top:3px}
+.tag{font:800 .68rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--amarelo);color:var(--azul-esc);border-radius:6px;padding:5px 7px}
+.obs{font-size:.88rem;color:var(--cinza);margin:18px 0 0}
+
+/* vitrine */
+.vitrine{background:var(--azul-esc);color:var(--branco);padding:72px 0}
+.vitrine .tit{color:var(--branco)}.vitrine .tit em{color:var(--amarelo)}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
+.grade figure{margin:0;position:relative;border-radius:14px;overflow:hidden}
+.grade img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .4s}
+.grade figure:hover img{transform:scale(1.05)}
+.grade figcaption{position:absolute;left:10px;bottom:10px;background:var(--branco);color:var(--azul-esc);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.82rem}
+
+/* encomendas */
+.encomenda .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.form{background:var(--branco);border-radius:20px;padding:28px;box-shadow:0 14px 40px rgba(29,63,166,.12);border-top:6px solid var(--amarelo)}
+.form label{display:block;font-weight:800;font-size:.9rem;margin:0 0 6px;color:var(--azul-esc)}
+.form .campo{margin-bottom:16px}
+.form select,.form input,.form textarea{width:100%;font:inherit;border:2px solid #E2DACB;border-radius:12px;padding:11px 13px;background:var(--creme);color:var(--tinta)}
+.form select:focus,.form input:focus,.form textarea:focus{border-color:var(--azul);outline:none}
+.form .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;margin-top:6px}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;margin-bottom:20px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--azul);color:var(--amarelo);font:800 1.2rem/1 var(--display)}
+.passos b{display:block;font:700 1.08rem/1.3 var(--display)}
+.passos span{color:var(--cinza);font-size:.95rem}
+
+/* local */
+.local{background:#F3EADA}
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.horario{width:100%;border-collapse:collapse;margin:6px 0 24px}
+.horario td{padding:9px 0;border-bottom:1px solid #DCCFB8}
+.horario td:last-child{text-align:right;font-weight:800}
+.horario tr.hoje td{color:var(--azul);font-weight:800}
+.extras{display:grid;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.extras li{display:flex;gap:10px;align-items:center;font-weight:600}
+.extras svg{width:20px;height:20px;color:var(--azul);flex:none}
+.mapa{border-radius:20px;overflow:hidden;min-height:340px;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+footer{background:var(--azul);color:var(--branco);padding:28px 0 32px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+footer span{opacity:.85}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+@media (max-width:860px){
+  .menu{display:none}
+  .hero .wrap,.painel,.encomenda .wrap,.local .wrap{grid-template-columns:1fr}
+  .hero .wrap{padding-top:40px;padding-bottom:64px;gap:44px}
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bloco{padding:64px 0}
+  .barra{display:flex}
+  body{padding-bottom:84px}
+  .foto-hero .etq{left:8px}
+}
+@media (max-width:420px){ .topo .btn{display:none} .form .duas{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+</style>
+</head>
+<body id="topo">
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Morada dos Pães poderia ficar. Fotos e informações do Instagram da casa; o cardápio completo e os preços entram quando vocês enviarem.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#topo"><span class="selo" aria-hidden="true"><span>M</span></span><span><b>Morada dos Pães</b><small>Padaria · Butantã</small></span></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#cardapio">Cardápio</a><a href="#encomendas">Encomendas</a><a href="#local">Horário e endereço</a>
+  </nav>
+  <a class="btn btn-amarelo" href="tel:+551137214458">Ligar</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="status" id="status"><i></i><span>Aberto todos os dias, 6h30 às 22h30</span></span>
+    <h1>Pão quentinho no Butantã <em>há 28 anos</em></h1>
+    <p class="sub">Padaria e confeitaria de família na Eliseu de Almeida. Do pão na chapa das 6h30 ao caldinho da noite, com estacionamento grátis na porta.</p>
+    <div class="acoes">
+      <a class="btn btn-amarelo" href="#cardapio">Ver o cardápio</a>
+      <a class="btn btn-linha" href="#encomendas">Fazer encomenda</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6h30 às 22h30</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 17v2M17 17v2M3 12h18"/></svg>Estacionamento grátis</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 7h4"/></svg>Delivery</li>
+    </ul>
+  </div>
+  <div class="foto-hero">
+    <img src="img/pao-na-chapa.webp" alt="Pão francês na chapa, dourado e crocante" width="720" height="540">
+    <div class="etq"><b>28 anos</b>de tradição no bairro</div>
+  </div>
+</div></section>
+
+<section class="bloco" id="cardapio"><div class="wrap">
+  <p class="olho">Cardápio</p>
+  <h2 class="tit">Do café da manhã <em>ao caldinho da noite</em></h2>
+  <p class="intro">O que sai do forno e do balcão da Morada, separado por hora do dia.</p>
+
+  <div class="abas" role="tablist" aria-label="Categorias do cardápio">
+    <button class="aba" role="tab" aria-selected="true" aria-controls="p-cafe" id="t-cafe">Café da manhã</button>
+    <button class="aba" role="tab" aria-selected="false" aria-controls="p-lanches" id="t-lanches" tabindex="-1">Lanches</button>
+    <button class="aba" role="tab" aria-selected="false" aria-controls="p-caldos" id="t-caldos" tabindex="-1">Caldos</button>
+    <button class="aba" role="tab" aria-selected="false" aria-controls="p-doces" id="t-doces" tabindex="-1">Doces</button>
+    <button class="aba" role="tab" aria-selected="false" aria-controls="p-paes" id="t-paes" tabindex="-1">Pães e mercado</button>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-cafe" aria-labelledby="t-cafe">
+    <img src="img/pao-na-chapa.webp" alt="Pão na chapa com requeijão" width="720" height="540" loading="lazy">
+    <ul class="itens">
+      <li><b>Pão na chapa <span class="tag">Clássico</span></b><span>Pão francês na manteiga, crocante por fora.</span></li>
+      <li><b>Café com leite</b><span>Na xícara da casa.</span></li>
+      <li><b>Pastel de nata</b><span>Massa folhada e creme assado, direto da vitrine.</span></li>
+      <li><b>Café da manhã reforçado</b><span>Para os dias corridos: lanche quente no pão de gergelim.</span></li>
+      <li><b>Sucos</b><span>Feitos na hora, para acompanhar.</span></li>
+    </ul>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-lanches" aria-labelledby="t-lanches" hidden>
+    <img src="img/baguete.webp" alt="Baguete recheada com carne, queijo e rúcula" width="720" height="540" loading="lazy">
+    <ul class="itens">
+      <li><b>Baguete recheada da Morada <span class="tag">Da casa</span></b><span>Baguete gratinada, carne desfiada, queijo derretido e folhas.</span></li>
+      <li><b>Lanche no pão de gergelim</b><span>Recheio cremoso e queijo, servido quente.</span></li>
+      <li><b>Hambúrguer da Morada</b><span>No pão da casa, com queijo derretido e alface.</span></li>
+      <li><b>Salgados</b><span>Assados e fritos do dia, na vitrine.</span></li>
+    </ul>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-caldos" aria-labelledby="t-caldos" hidden>
+    <img src="img/sopa-legumes.webp" alt="Caldo de carne com legumes e cheiro-verde" width="720" height="540" loading="lazy">
+    <ul class="itens">
+      <li><b>Caldo de carne com legumes</b><span>Carne, cenoura, vagem e batata, finalizado com cheiro-verde.</span></li>
+      <li><b>Creme com torradinhas</b><span>Caldinho cremoso, perfeito para o friozinho.</span></li>
+      <li><b>Buffet de sopas</b><span>Várias opções para servir à vontade.</span></li>
+    </ul>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-doces" aria-labelledby="t-doces" hidden>
+    <img src="img/torta-morango.webp" alt="Torta de morango com merengue" width="720" height="540" loading="lazy">
+    <ul class="itens">
+      <li><b>Torta de morango com merengue <span class="tag">Queridinha</span></b><span>Morangos inteiros com calda, suspiro maçaricado e farofa crocante.</span></li>
+      <li><b>Doce no pote</b><span>Camadas de chocolate, cacau e morango por cima.</span></li>
+      <li><b>Bolos e tortas</b><span>Por fatia no balcão ou inteiros por encomenda.</span></li>
+      <li><b>Pastel de nata</b><span>Para fechar o café.</span></li>
+    </ul>
+  </div>
+
+  <div class="painel" role="tabpanel" id="p-paes" aria-labelledby="t-paes" hidden>
+    <img src="img/sanduiche.webp" alt="Pão de gergelim recheado" width="720" height="540" loading="lazy">
+    <ul class="itens">
+      <li><b>Pão de alecrim <span class="tag">Mais vendido</span></b><span>Fermentação natural, o campeão de vendas da casa.</span></li>
+      <li><b>Pão francês</b><span>Fornadas ao longo do dia.</span></li>
+      <li><b>Pão português</b><span>Massa macia, um dos preferidos dos clientes.</span></li>
+      <li><b>Frios e mini mercado</b><span>Frios e o básico da despensa, sem sair da padaria.</span></li>
+    </ul>
+  </div>
+
+  <p class="obs">Na versão final, cada item ganha preço e foto, e o cardápio fica fácil de atualizar.</p>
+</div></section>
+
+<section class="vitrine"><div class="wrap">
+  <p class="olho" style="color:var(--amarelo)">Vitrine</p>
+  <h2 class="tit">Dá vontade <em>só de olhar</em></h2>
+  <div class="grade">
+    <figure><img src="img/baguete.webp" alt="Baguete recheada" loading="lazy" width="720" height="540"><figcaption>Baguete recheada</figcaption></figure>
+    <figure><img src="img/cafe-nata.webp" alt="Pastel de nata" loading="lazy" width="720" height="540"><figcaption>Pastel de nata</figcaption></figure>
+    <figure><img src="img/doce-pote.webp" alt="Doce no pote com morango" loading="lazy" width="720" height="540"><figcaption>Doce no pote</figcaption></figure>
+    <figure><img src="img/sopa-creme.webp" alt="Creme com torradinhas" loading="lazy" width="720" height="540"><figcaption>Caldinho</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bloco encomenda" id="encomendas"><div class="wrap">
+  <div>
+    <p class="olho">Encomendas</p>
+    <h2 class="tit">Festa, reunião ou café <em>da firma?</em></h2>
+    <p class="intro">Bolos, tortas, salgados e cestas de café da manhã. Escolha aqui e o pedido chega pronto no WhatsApp da padaria.</p>
+    <ol class="passos">
+      <li><div><b>Escolha o que precisa</b><span>Bolo, torta, salgados ou cesta.</span></div></li>
+      <li><div><b>Diga quando e para quantos</b><span>A padaria confirma sabor, tamanho e valor.</span></div></li>
+      <li><div><b>Retire ou receba em casa</b><span>Com estacionamento grátis na retirada.</span></div></li>
+    </ol>
+  </div>
+  <form class="form" id="form-encomenda">
+    <div class="campo">
+      <label for="f-item">O que você quer encomendar?</label>
+      <select id="f-item" required>
+        <option>Bolo</option><option>Torta doce</option><option>Salgados para festa</option><option>Cesta de café da manhã</option><option>Pães para evento</option>
+      </select>
+    </div>
+    <div class="duas">
+      <div class="campo"><label for="f-data">Para quando?</label><input id="f-data" type="date" required></div>
+      <div class="campo"><label for="f-pessoas">Quantas pessoas?</label><input id="f-pessoas" type="number" min="1" placeholder="Ex.: 20"></div>
+    </div>
+    <div class="campo"><label for="f-obs">Detalhes</label><textarea id="f-obs" rows="3" placeholder="Sabor, recheio, retirada ou entrega…"></textarea></div>
+    <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" required></div>
+    <button class="btn btn-azul" type="submit">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Enviar pedido pelo WhatsApp
+    </button>
+  </form>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div>
+    <p class="olho">Horário e endereço</p>
+    <h2 class="tit">Morada dos Pães <em>Butantã</em></h2>
+    <p style="margin:0 0 18px">Av. Eliseu de Almeida, 1112 · Butantã, São Paulo</p>
+    <table class="horario" aria-label="Horário de funcionamento"><tbody id="horario"></tbody></table>
+    <ul class="extras">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 17v2M17 17v2M3 12h18"/></svg>Estacionamento gratuito</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h6l3-7h3M9 7h4"/></svg>Delivery</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(11) 3721-4458</li>
+    </ul>
+    <div class="acoes">
+      <a class="btn btn-azul" href="https://www.google.com/maps/dir//Av.+Eliseu+de+Almeida,+1112+-+Butant%C3%A3,+S%C3%A3o+Paulo+-+SP,+05531-060" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-amarelo" href="tel:+551137214458">Ligar para a padaria</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Morada dos Pães" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Av.%20Eliseu%20de%20Almeida%2C%201112%20-%20Butant%C3%A3%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#topo"><span class="selo" aria-hidden="true"><span>M</span></span><span><b>Morada dos Pães</b><small>28 anos no Butantã</small></span></a>
+  <span>Av. Eliseu de Almeida, 1112 · Butantã</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-amarelo" href="#cardapio">Cardápio</a>
+  <a class="btn btn-azul" href="#encomendas">Encomendar</a>
+</div>
+
+<script>
+// WhatsApp de encomendas: número de um guia comercial, confirmar com a casa antes de enviar a prévia.
+const WHATS = "5511979695940";
+const ABRE = 6*60+30, FECHA = 22*60+30; // todos os dias, conforme a bio do Instagram
+
+// abas do cardápio
+const abas = [...document.querySelectorAll('.aba')];
+function abrir(aba){
+  abas.forEach(a=>{const on=a===aba;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;
+    document.getElementById(a.getAttribute('aria-controls')).hidden=!on;});
+}
+abas.forEach((a,i)=>{
+  a.addEventListener('click',()=>abrir(a));
+  a.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return;
+    const n=abas[(i+d+abas.length)%abas.length]; abrir(n); n.focus();
+  });
+});
+
+// aberto agora + tabela de horário (fuso de São Paulo)
+const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const min = agora.getHours()*60+agora.getMinutes();
+const aberto = min>=ABRE && min<FECHA;
+const st = document.getElementById('status');
+st.classList.toggle('fechado',!aberto);
+st.querySelector('span').textContent = aberto ? 'Aberto agora · até 22h30' : 'Fechado agora · abre às 6h30';
+const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const ordem=[1,2,3,4,5,6,0];
+document.getElementById('horario').innerHTML = ordem.map(d=>
+  `<tr class="${d===agora.getDay()?'hoje':''}"><td>${dias[d]}${d===agora.getDay()?' (hoje)':''}</td><td>6h30 às 22h30</td></tr>`).join('');
+
+// encomenda -> WhatsApp
+const data = document.getElementById('f-data');
+data.min = new Date(agora.getTime()+864e5).toISOString().slice(0,10);
+document.getElementById('form-encomenda').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const dt = v('f-data') ? v('f-data').split('-').reverse().join('/') : '';
+  const msg = `Olá, Morada dos Pães! Sou ${v('f-nome')} e quero encomendar:\n• ${v('f-item')}\n• Para: ${dt}`
+    + (v('f-pessoas')?`\n• Pessoas: ${v('f-pessoas')}`:'') + (v('f-obs')?`\n• Detalhes: ${v('f-obs')}`:'');
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+});
+</script>
+</body>
+</html>
