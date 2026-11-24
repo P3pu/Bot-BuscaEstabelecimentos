@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0e0c14">
 <title>Prospecção SP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
 /* Layout: resumo (números + funil) → dois gráficos lado a lado → fila de trabalho com filtros.
    Detalhe do assunto: bairros escritos como as placas de rua azuis de São Paulo. */
@@ -17,9 +17,10 @@
   --wa:#1a8f4c; --wa-ink:#ffffff; --hl:#fde68a; --bg-grad:none;
   --btn:#ffffff; --btn-edge:#c3ccda; --edge-card:#cfd7e3; --wa-edge:#0f6b37; --gold:#e0a21a; --gold-edge:#8a6206; --xp:#6b4ce6; --xp-edge:#3f2a9e; --sunk:#e8edf4;
   --st-novo:#8a94a6; --st-cont:#2f6fd6; --st-resp:#c98a12; --st-int:#7a4fd1; --st-fech:#1a8f4c; --st-nao:#b5473a;
+  /* uma família só (Archivo variável): estreita nos títulos/placas, normal no texto, larga nos números */
   --display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Archivo",system-ui,sans-serif;
   --r:10px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -253,19 +254,76 @@ select.status{font-size:.82rem}
   .btn,select.status,.filters input[type=search],.filters select,.chip{min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){.chev,.results>summary h2::before{transition:none}}
+
+/* ===== identidade: placa de rua no topo, tipografia Archivo com larguras, placar ===== */
+body{font-stretch:100%;font-size:14.5px;letter-spacing:.003em}
+h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
+.num,.kpi b,.fstep b,.abcard .taxa,.fubox b,.hrow .v,.abcard dd,.tel,.vchip,.chip .n{font-variant-numeric:tabular-nums}
+/* rótulos em caixa baixa, sem tracking: a única caixa alta da página é a das placas */
+.eyebrow{text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:600;color:var(--muted)}
+
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px}
+.top-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:46ch;text-align:right}
+.top-side p{margin:0;color:var(--muted);font-size:.9rem}
+.sync{background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:4px 12px 4px 10px;font-size:.78rem}
+/* placa azul de SP: borda branca por dentro, nome em caixa alta estreita, linha pequena em cima e embaixo */
+.sign{position:relative;display:inline-flex;flex-direction:column;gap:2px;background:var(--placa);color:#fff;
+  padding:10px 22px 10px;border-radius:10px;border:3px solid #fff;box-shadow:0 0 0 3px var(--placa),0 9px 0 3px var(--edge-card);
+  margin:3px;font-family:var(--display)}
+.sign h1{font-family:var(--display);font-size:clamp(2rem,5.2vw,3.4rem);line-height:.95;font-weight:850;font-stretch:72%;text-transform:uppercase;letter-spacing:.01em;margin:0}
+.sign-kind,.sign-foot{font-size:.74rem;font-weight:700;font-stretch:90%;opacity:.9}
+.sign-foot{align-self:flex-end;border-top:1.5px solid rgba(255,255,255,.6);padding-top:3px;margin-top:4px;font-variant-numeric:tabular-nums}
+.placa{font-stretch:78%;font-size:.76rem;letter-spacing:.02em}
+
+/* números viram um placar só, dividido em células (em vez de quatro cartões iguais) */
+.kpis{gap:2px;background:var(--edge-card);border:2px solid var(--line);border-radius:16px;box-shadow:0 6px 0 var(--edge-card);overflow:hidden}
+.kpis .kpi{border:0;border-radius:0;box-shadow:none;background:var(--surface);padding:14px 18px 16px;gap:4px;transition:background .12s}
+.kpis .kpi:hover{background:color-mix(in srgb,var(--surface) 88%,var(--accent))}
+.kpis .kpi:active{transform:none;box-shadow:inset 0 4px 0 rgba(0,0,0,.3)}
+.kpis .kpi.sel{background:var(--accent-soft);box-shadow:inset 0 -4px 0 var(--accent)}
+.kpi b{font-family:var(--mono);font-size:2.2rem;line-height:1.05;font-weight:800;font-stretch:115%;letter-spacing:-.01em}
+.kpi .eyebrow{color:var(--ink);font-size:.86rem}
+
+/* na linha do lead, só o WhatsApp é forte: Maps e Detalhes viram botões de ícone discretos */
+.lead h3{font-size:1.04rem;font-weight:650}
+.lead>.actions .btn.ic{width:38px;height:36px;padding:0;justify-content:center;background:transparent;border-color:var(--line);box-shadow:none}
+.lead>.actions .btn.ic:hover{border-color:var(--accent);color:var(--accent);filter:none}
+.lead>.actions .btn.ic .bl{display:none}
+.lead>.actions .btn.wa,.lead>.actions .btn.fu{min-width:112px;justify-content:center}
+.score{color:var(--ink)}
+.game .lvl-badge b,.g-streak b{font-stretch:110%}
+.g-row>b{font-stretch:85%;font-size:1.15rem;font-weight:800}
+
+@media (max-width:860px){.top-side{align-items:flex-start;text-align:left;max-width:none}}
+@media (max-width:560px){
+  .sign{padding:8px 16px;width:calc(100% - 6px)}
+  .sign h1{font-size:2.3rem}
+  .top-side p{display:none}
+  .kpis .kpi{padding:12px 14px}
+  .kpi b{font-size:1.8rem}
+  /* a sequência sai de cima do título do nível e vai para uma linha própria */
+  .g-lvl{padding-right:0}
+  .g-streak{grid-row:auto;grid-column:auto;justify-self:start;align-self:auto}
+  .lead>.actions .btn.wa,.lead>.actions .btn.fu{min-width:0}
+  .lead>.actions .btn.ic{width:40px;height:40px}
+}
 @media (prefers-reduced-motion:no-preference){.fstep .bar>div,.hrow .track>div{transition:width .3s ease}}
 </style>
 </head>
 <body>
 
 <div class="wrap">
-  <header>
-    <div>
-      <div class="eyebrow" id="eyebrow">Leads sem site · São Paulo, SP · atualizado todo dia pelo bot</div>
+  <header class="top">
+    <!-- a marca é uma placa de rua de SP; a linha de baixo (onde iria o CEP) mostra o tamanho da lista -->
+    <div class="sign">
+      <span class="sign-kind">Leads sem site</span>
       <h1>Prospecção SP</h1>
-      <p>Empresas bem avaliadas no Google que não têm site ou usam só rede social. Comece pelas que têm WhatsApp e mais avaliações, e registre aqui cada contato.</p>
+      <span class="sign-foot" id="signFoot">São Paulo</span>
     </div>
-    <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
+    <div class="top-side">
+      <p>Empresas bem avaliadas no Google sem site próprio. Comece pelas que têm WhatsApp e registre cada contato.</p>
+      <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
+    </div>
   </header>
 
   <section class="game" aria-label="Progresso">
@@ -416,6 +474,8 @@ function renderSummary(){
   LEADS.forEach(l=>counts[stOf(l.id)]++);
   const cont=T-counts.novo, win=counts.interessado+counts.fechado;
   $("kTotal").textContent=fmt(T);
+  const nb=new Set(LEADS.map(l=>l.b)).size;
+  $("signFoot").textContent=`${fmt(T)} leads em ${fmt(nb)} bairro${nb===1?"":"s"}`;
   const s0=LEADS.filter(l=>l.s===0).length;
   $("kTotalSub").textContent=`${fmt(s0)} sem site · ${fmt(T-s0)} só rede social`;
   $("kWa").textContent=fmt(wa); $("kWaSub").textContent=`${Math.round(wa/T*100)}% têm celular`;
