@@ -32,9 +32,14 @@ e registra o status. **Toda mudança deve deixar esse ciclo — achar → contat
   `:root[data-theme="dark"]`).
 - **Tema escuro é o padrão** (pedido do usuário), em **preto com roxo** (fundo `#0e0c14` com brilho roxo no topo via `--bg-grad`, cartões `#1a1726`, destaque `#b3a6ff`) — o usuário achou feios o azul-marinho, o cinza `#333` e o degradê `#111→#222`: `<html data-theme="dark">` fixa os tokens escuros. Confira
   toda mudança visual no escuro primeiro; mantenha os valores claros atualizados caso o tema claro volte.
-- **Fontes**: `--display` (Archivo) para títulos, `--body` (Inter) para texto, `--mono` (IBM Plex Mono) para
-  números com `font-variant-numeric:tabular-nums`.
-- **Identidade**: o bairro aparece como placa de rua azul de SP (`.placa`). Preserve esse detalhe.
+- **Fontes**: uma família só, **Archivo variável** (eixo `wdth`). Títulos e placas estreitos (`font-stretch` 72–85%,
+  peso 800+), texto normal, números do placar largos (`font-stretch:115%`), sempre com `tabular-nums`.
+  `--mono` também aponta para Archivo; não volte com fonte monoespaçada.
+- **Identidade**: o cabeçalho é uma placa de rua azul de SP (`.sign`, com `#signFoot` mostrando "x leads em y bairros"
+  no lugar do CEP), e o bairro de cada lead também aparece como placa (`.placa`). É a única caixa alta da página:
+  rótulos (`.eyebrow`) ficam em caixa baixa, sem tracking.
+- **Números**: os quatro indicadores formam um placar único dividido em células (`.kpis`), não cartões separados.
+- **Linha do lead**: WhatsApp (ou Acompanhar) é o único botão forte; Maps e Detalhes são botões de ícone discretos.
 - **Estilo de jogo (pedido do usuário)**: cartões e botões "2D" — borda de 2px, cantos 12–16px e sombra sólida
   embaixo (`box-shadow:0 4px 0 var(--btn-edge)`) que some com `translateY(4px)` no `:active`. Cores de borda/sombra:
   `--btn-edge`, `--edge-card`, `--wa-edge`, `--gold`/`--gold-edge` (conquistas, acompanhamento), `--xp`/`--xp-edge`
