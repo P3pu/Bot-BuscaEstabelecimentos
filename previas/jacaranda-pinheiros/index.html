@@ -112,15 +112,14 @@ section.bloco{padding:88px 0}
 .combo h3 span{color:var(--folha)}
 .combo p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
 .combo ul{margin:10px 0 0;padding-left:18px;color:var(--tinta);font-size:.92rem;columns:2;column-gap:28px}
-.ilus-painel{float:right;width:150px;margin:0 0 10px 20px;mix-blend-mode:multiply}
 
 /* ambientes */
 .ambientes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.amb{border:1px solid var(--linha);background:var(--card);border-radius:4px;padding:30px 26px;display:flex;flex-direction:column;gap:12px}
-.amb .marca{height:86px;display:flex;align-items:center}
+.amb{border:1px solid var(--linha);background:var(--card);border-radius:4px;padding:30px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.amb .marca{height:86px;display:flex;align-items:center;justify-content:center}
 .amb .marca img{max-height:86px;width:auto}
 .amb h3{font-size:1.5rem;color:var(--folha-esc)}
-.amb p{margin:0;color:var(--muted);font-size:.95rem}
+.amb p{margin:0;color:var(--muted);font-size:.95rem;max-width:34ch;text-wrap:pretty}
 .amb.raiz{background:#1b1410;color:#efe6d6;border-color:#1b1410;position:relative;overflow:hidden}
 .amb.raiz h3{color:#f3e6c8}
 .amb.raiz p{color:#cdbfa8}
@@ -135,9 +134,9 @@ section.bloco{padding:88px 0}
 .reserva .olho{color:var(--salvia)}
 .reserva p{color:#cfdccf;margin:16px 0 0;max-width:520px}
 .reserva .ramo{right:-10px;top:-30px;width:120px;opacity:.25;transform:rotate(20deg) scaleX(-1)}
-.cartao{background:var(--papel);color:var(--tinta);border-radius:4px;padding:30px 28px;display:flex;flex-direction:column;gap:14px}
+.cartao{background:var(--papel);color:var(--tinta);border-radius:4px;padding:30px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .cartao h3{font-size:1.6rem;color:var(--folha-esc)}
-.cartao p{color:var(--muted);margin:0;font-size:.95rem}
+.cartao p{color:var(--muted);margin:0;font-size:.95rem;max-width:36ch;text-wrap:pretty}
 .cartao .btn{width:100%}
 .cartao .ou{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;margin:4px 0 -2px}
 
@@ -174,7 +173,6 @@ footer img{height:38px;width:auto}
   .faixa div+div{border-left:0;border-top:1px solid var(--linha)}
   .faixa div{padding:14px 12px}
   .combo ul{columns:1}
-  .ilus-painel{width:96px}
   .dest img{height:120px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -527,7 +525,7 @@ const VINHOS = [
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const item = ([n, d, p, tag, pais]) => `<li><div class="linha1"><b>${pais ? `<span class="pais">${pais}</span>` : ""}${esc(n)}${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</b>${p ? `<span class="pont"></span><span class="v">${p}</span>` : ""}</div>${d ? `<small>${esc(d)}</small>` : ""}</li>`;
 const grupos = gs => `<div class="grupos">${gs.map(g => `<div class="grupo"><h3>${esc(g.t)}</h3>${g.nota ? `<p class="gnota">${esc(g.nota)}</p>` : ""}<ul class="itens">${g.itens.map(item).join("")}</ul></div>`).join("")}</div>`;
-const topo = (txt, selo, img) => `<div class="painel-topo"><p>${txt}</p>${selo ? `<span class="selo">${selo}</span>` : ""}</div>${img ? `<img class="ilus-painel" src="img/${img}.webp" alt="" loading="lazy">` : ""}`;
+const topo = (txt, selo) => `<div class="painel-topo"><p>${txt}</p>${selo ? `<span class="selo">${selo}</span>` : ""}</div>`;
 
 const ABAS = {
   "Café da manhã": () => topo("Pão de fermentação natural da Padoca do Jaca, ovos caipiras e produtos de pequenos produtores.", "Ter. a dom. · 8h às 12h") +
@@ -537,12 +535,12 @@ const ABAS = {
       <li>Granola feita na casa</li><li>Mel</li><li>Fruta da estação</li></ul>
       <p><b>+ 1 tostada à escolha:</b> Ovos Portenhos, Rosbife, Cogumelo Shitake ou Bauru.</p></div>` + grupos(CAFE),
   "Almoço executivo": () => topo(`Entrada, principal e sobremesa por <b>${R(119)}</b>. Servido de segunda a sexta, exceto feriados.`, "Seg. a sex. · 12h às 16h") + grupos(EXECUTIVO),
-  "Entradas": () => topo("Para começar ou dividir na mesa.", "", "carpaccio") + grupos(ENTRADAS),
-  "Da grelha": () => topo("Cortes grelhados na brasa de carvão da nossa parrilla.", "100% Angus", "cordeiro") + grupos(GRELHA),
+  "Entradas": () => topo("Para começar ou dividir na mesa.", "") + grupos(ENTRADAS),
+  "Da grelha": () => topo("Cortes grelhados na brasa de carvão da nossa parrilla.", "100% Angus") + grupos(GRELHA),
   "Clássicos": () => topo("Os pratos que contam a história da casa.", "") + grupos(CLASSICOS),
   "Sobremesas": () => topo("Para fechar com doçura.", "") + grupos(SOBREMESAS),
-  "Bebidas": () => topo("Sucos, cervejas, cafés e mocktails sem álcool.", "", "drink") + grupos(BEBIDAS),
-  "Drinks": () => topo("Não encontrou o seu drink favorito? Consulte o garçom.", "", "martini") + grupos(DRINKS),
+  "Bebidas": () => topo("Sucos, cervejas, cafés e mocktails sem álcool.", "") + grupos(BEBIDAS),
+  "Drinks": () => topo("Não encontrou o seu drink favorito? Consulte o garçom.", "") + grupos(DRINKS),
   "Vinhos": () => topo("Rótulos da América do Sul e do mundo, servidos em garrafa.", "Carta de vinhos") + grupos(VINHOS),
 };
 
