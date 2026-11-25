@@ -1,0 +1,52 @@
+name: Prévia de site
+description: Dados de um lead para montar a prévia feita à mão (etapa 1). O site é montado depois, a partir desta issue.
+title: "Prévia: <nome> (<bairro>)"
+labels: ["prévia"]
+body:
+  - type: input
+    id: nome
+    attributes:
+      label: Nome do lugar
+    validations:
+      required: true
+  - type: input
+    id: endereco
+    attributes:
+      label: Endereço
+    validations:
+      required: true
+  - type: input
+    id: instagram
+    attributes:
+      label: Instagram
+      placeholder: https://www.instagram.com/...
+  - type: input
+    id: lead
+    attributes:
+      label: Id do lead
+      description: Número no fim de /exemplo/<id> (botão "Copiar link da prévia" no painel). Pode ficar vazio e entrar depois.
+  - type: dropdown
+    id: fonte
+    attributes:
+      label: Fonte do cardápio
+      options:
+        - "A: cardápio em PDF (mensagem E)"
+        - "B: só Instagram/Google"
+    validations:
+      required: true
+  - type: textarea
+    id: dados
+    attributes:
+      label: Dados levantados
+      description: Horário, telefone, WhatsApp, delivery, estacionamento, itens do cardápio, cores da marca, com a fonte de cada um.
+  - type: textarea
+    id: confirmar
+    attributes:
+      label: A confirmar antes de enviar
+      value: |
+        - [ ] WhatsApp
+        - [ ] Horário
+  - type: textarea
+    id: obs
+    attributes:
+      label: Observações
