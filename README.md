@@ -32,7 +32,8 @@ O `wrangler.toml` fica na raiz do repositório, então o deploy automático da C
 As tabelas do D1 são criadas pelo próprio Worker na primeira execução.
 
 Configure no painel do Worker (Settings → Variables and Secrets) os secrets
-`GOOGLE_API_KEY` e `PAINEL_SENHA` (senha do painel; qualquer usuário).
+`GOOGLE_API_KEY` e `PAINEL_SENHA` (senha da página de login do painel, `/login`; a sessão vale 30 dias,
+e trocar a senha encerra todas as sessões. Scripts como o `curl` abaixo continuam usando `-u x:SENHA`).
 
 Para levar os leads já coletados para o D1 (não duplica nem apaga status):
 
@@ -43,6 +44,8 @@ curl -u x:SUA_SENHA -H 'Content-Type: application/json' \
 
 Testar localmente: crie `cloudflare/.dev.vars` com `PAINEL_SENHA=...` e `GOOGLE_API_KEY=...`, depois `cd cloudflare && npm run dev`
 e dispare o cron em `http://localhost:8787/__scheduled`.
+
+Testes: `cd cloudflare && npm test` (Node 22.5+; usa o runner e o SQLite embutidos no Node, sem dependências).
 
 ### Mensagens e teste A/B
 
