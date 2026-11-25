@@ -296,21 +296,23 @@ async function login(req, env) {
   await garantirSchema(env);
   const ip = req.headers.get("CF-Connecting-IP") || "local";
   const corte = new Date(Date.now() - FALHAS_JANELA_MIN * 6e4).toISOString();
-  const f = await env.DB.prepare("SELECT n, desde FROM login_falhas WHERE ip = ?1").bind(ip).first();
-  if (f && f.n >= FALHAS_MAX && f.desde > corte) return redirecionar("/login?erro=bloqueado");
+  // Conta a tentativa ANTES de conferir a senha, num comando só (atômico no D1): pedidos em paralelo
+  // recebem contagens diferentes e só os 10 primeiros da janela chegam a conferir a senha.
+  // A contagem recomeça quando a janela de 15 minutos passa.
+  const t = await env.DB.prepare(
+    `INSERT INTO login_falhas (ip, n, desde) VALUES (?1, 1, ?2)
+     ON CONFLICT(ip) DO UPDATE SET
+       n = CASE WHEN login_falhas.desde < ?3 THEN 1 ELSE login_falhas.n + 1 END,
+       desde = CASE WHEN login_falhas.desde < ?3 THEN ?2 ELSE login_falhas.desde END
+     RETURNING n`
+  ).bind(ip, agora(), corte).first();
+  if (!t || t.n > FALHAS_MAX) return redirecionar("/login?erro=bloqueado");
   let senha = "";
   try { senha = String((await req.formData()).get("senha") || ""); } catch {}
   if (senha && igual(senha, env.PAINEL_SENHA)) {
     await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
     return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env), SESSAO_DIAS * 86400) });
   }
-  // Conta a falha; a contagem recomeça quando a janela de 15 minutos passa.
-  await env.DB.prepare(
-    `INSERT INTO login_falhas (ip, n, desde) VALUES (?1, 1, ?2)
-     ON CONFLICT(ip) DO UPDATE SET
-       n = CASE WHEN login_falhas.desde < ?3 THEN 1 ELSE login_falhas.n + 1 END,
-       desde = CASE WHEN login_falhas.desde < ?3 THEN ?2 ELSE login_falhas.desde END`
-  ).bind(ip, agora(), corte).run();
   return redirecionar("/login?erro=senha");
 }
 

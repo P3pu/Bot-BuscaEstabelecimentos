@@ -43,6 +43,8 @@ curl -u x:SUA_SENHA -H 'Content-Type: application/json' \
 ```
 
 Testar localmente: crie `cloudflare/.dev.vars` com `PAINEL_SENHA=...` e `GOOGLE_API_KEY=...`, depois `cd cloudflare && npm run dev`
+
+Testes: `cd cloudflare && npm test` (Node 22.5+; usa o runner e o SQLite embutidos no Node, sem dependências).
 e dispare o cron em `http://localhost:8787/__scheduled`.
 
 ### Mensagens e teste A/B
