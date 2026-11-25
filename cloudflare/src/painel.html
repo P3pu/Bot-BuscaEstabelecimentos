@@ -266,6 +266,9 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
 .top-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:46ch;text-align:right}
 .top-side p{margin:0;color:var(--muted);font-size:.9rem}
 .sync{background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:4px 12px 4px 10px;font-size:.78rem}
+.top-acoes{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.top-acoes form{margin:0}
+.btn.sair{font-size:.78rem;padding:5px 12px;border-radius:99px;box-shadow:0 3px 0 var(--btn-edge)}
 /* interruptor da busca automática (cron + API do Google) */
 .busca{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:6px 14px 6px 8px;font:inherit;font-family:var(--display);font-weight:700;font-size:.84rem;
   color:var(--ink);background:var(--btn);border:2px solid var(--btn-edge);border-radius:99px;box-shadow:0 4px 0 var(--btn-edge);cursor:pointer;transition:transform .07s,box-shadow .07s,filter .1s}
@@ -307,7 +310,7 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
 .game .lvl-badge b,.g-streak b{font-stretch:110%}
 .g-row>b{font-stretch:85%;font-size:1.15rem;font-weight:800}
 
-@media (max-width:860px){.top-side{align-items:flex-start;text-align:left;max-width:none}}
+@media (max-width:860px){.top-side{align-items:flex-start;text-align:left;max-width:none}.top-acoes{justify-content:flex-start}}
 @media (max-width:560px){
   .sign{padding:8px 16px;width:calc(100% - 6px)}
   .sign h1{font-size:2.3rem}
@@ -335,7 +338,10 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
     </div>
     <div class="top-side">
       <p>Empresas bem avaliadas no Google sem site próprio. Comece pelas que têm WhatsApp e registre cada contato.</p>
-      <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
+      <div class="top-acoes">
+        <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
+        <form method="post" action="sair"><button class="btn sair" type="submit">Sair</button></form>
+      </div>
       <button class="busca" id="busca" type="button" role="switch" aria-checked="true" hidden>
         <span class="trilho" aria-hidden="true"></span>
         <span class="txt"><b id="buscaTit">Busca diária ligada</b><small id="buscaSub">Novos leads todo dia às 6h</small></span>
@@ -461,6 +467,8 @@ function fuEstado(l){
   return "";
 }
 const $=id=>document.getElementById(id);
+// Sessão expirou (cookie vencido ou senha trocada): qualquer chamada 401 leva para a página de login.
+{const f0=window.fetch.bind(window);window.fetch=async(...a)=>{const r=await f0(...a);if(r.status===401)location.href="login?erro=sessao";return r}}
 const fmt=n=>n.toLocaleString("pt-BR");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // busca: ignora acentos/maiúsculas, procura em nome, endereço, nicho, bairro e telefone; todos os termos precisam bater

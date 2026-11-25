@@ -4,6 +4,7 @@
 //  - fetch(): serve o painel (protegido por senha) e a API que ele usa.
 
 import PAINEL from "./painel.html";
+import LOGIN from "./login.html";
 import { VARIANTES, variantePara, mensagemPara, acompanhamentoPara } from "./mensagens.js";
 import { renderPrevia, nichoPorSlug, linkPrevia, PREVIAS_PROPRIAS } from "./previa.js";
 
@@ -53,6 +54,8 @@ async function garantirSchema(env) {
     env.DB.prepare(`INSERT OR IGNORE INTO uso (mes, requisicoes) VALUES ('2026-11', 239)`),
     // Ajustes feitos pelo painel (ex.: busca_pausada = '1').
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)`),
+    // Senhas erradas por IP na página de login (bloqueio temporário contra força bruta).
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS login_falhas (ip TEXT PRIMARY KEY, n INTEGER NOT NULL, desde TEXT NOT NULL)`),
   ]);
   // Coluna da variante da mensagem (teste A/B); ignora erro se já existir.
   try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN variante TEXT").run(); } catch {}
@@ -228,16 +231,86 @@ export async function rodarProspeccao(env) {
 
 // ---------------------------------------------------------------- painel / API
 
-function autorizado(req, env) {
+// ---------------------------------------------------------------- login / sessão
+
+// Comparação em tempo constante (não revela quantos caracteres batem).
+function igual(x, y) {
+  const a = new TextEncoder().encode(x), b = new TextEncoder().encode(y);
+  if (a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
+  return d === 0;
+}
+
+const SESSAO_DIAS = 30;
+const FALHAS_MAX = 10, FALHAS_JANELA_MIN = 15;
+
+// Sessão = "<expira em ms>.<HMAC>". A chave vem da senha: trocar PAINEL_SENHA derruba todas as sessões.
+async function assinar(env, dados) {
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("sessao:" + env.PAINEL_SENHA),
+    { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(dados)));
+  return btoa(String.fromCharCode(...sig)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function criarSessao(env) {
+  const exp = String(Date.now() + SESSAO_DIAS * 864e5);
+  return `${exp}.${await assinar(env, exp)}`;
+}
+function cookieSessao(req) {
+  const m = /(?:^|;\s*)sessao=([^;]+)/.exec(req.headers.get("Cookie") || "");
+  return m ? m[1] : "";
+}
+async function sessaoValida(req, env) {
+  const [exp, sig] = cookieSessao(req).split(".");
+  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now()) return false;
+  return igual(sig, await assinar(env, exp));
+}
+const COOKIE = (valor, idade) =>
+  `sessao=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${idade}`;
+
+// Sessão do navegador (cookie) ou, para scripts e curl, Basic Auth com a mesma senha.
+async function autorizado(req, env) {
   if (!env.PAINEL_SENHA) return false;
+  if (await sessaoValida(req, env)) return true;
   const h = req.headers.get("Authorization") || "";
   if (!h.startsWith("Basic ")) return false;
   let senha = "";
   try { senha = atob(h.slice(6)).split(":").slice(1).join(":"); } catch { return false; }
-  const a = new TextEncoder().encode(senha), b = new TextEncoder().encode(env.PAINEL_SENHA);
-  if (a.length !== b.length) return false;
-  let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
-  return d === 0;
+  return igual(senha, env.PAINEL_SENHA);
+}
+
+const redirecionar = (para, extra = {}) => new Response(null, { status: 303, headers: { Location: para, ...extra } });
+const CSP_LOGIN = "default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; " +
+  "font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+
+async function login(req, env) {
+  if (req.method === "GET") {
+    if (await autorizado(req, env)) return redirecionar("/");
+    return new Response(LOGIN, { headers: {
+      "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": CSP_LOGIN,
+      "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store",
+    } });
+  }
+  if (req.method !== "POST") return new Response("Método não permitido", { status: 405 });
+  if (!env.PAINEL_SENHA) return new Response("PAINEL_SENHA não configurada", { status: 500 });
+  await garantirSchema(env);
+  const ip = req.headers.get("CF-Connecting-IP") || "local";
+  const corte = new Date(Date.now() - FALHAS_JANELA_MIN * 6e4).toISOString();
+  const f = await env.DB.prepare("SELECT n, desde FROM login_falhas WHERE ip = ?1").bind(ip).first();
+  if (f && f.n >= FALHAS_MAX && f.desde > corte) return redirecionar("/login?erro=bloqueado");
+  let senha = "";
+  try { senha = String((await req.formData()).get("senha") || ""); } catch {}
+  if (senha && igual(senha, env.PAINEL_SENHA)) {
+    await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
+    return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env), SESSAO_DIAS * 86400) });
+  }
+  // Conta a falha; a contagem recomeça quando a janela de 15 minutos passa.
+  await env.DB.prepare(
+    `INSERT INTO login_falhas (ip, n, desde) VALUES (?1, 1, ?2)
+     ON CONFLICT(ip) DO UPDATE SET
+       n = CASE WHEN login_falhas.desde < ?3 THEN 1 ELSE login_falhas.n + 1 END,
+       desde = CASE WHEN login_falhas.desde < ?3 THEN ?2 ELSE login_falhas.desde END`
+  ).bind(ip, agora(), corte).run();
+  return redirecionar("/login?erro=senha");
 }
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
@@ -408,10 +481,16 @@ export default {
     if ((req.method === "GET" || req.method === "HEAD") && u.pathname.startsWith("/previa/")) {
       return previaEstatica(req, env, u);
     }
-    if (!autorizado(req, env)) {
-      return new Response("Acesso restrito", {
-        status: 401, headers: { "WWW-Authenticate": 'Basic realm="Prospeccao", charset="UTF-8"' },
-      });
+    if (u.pathname === "/login") return login(req, env);
+    if (u.pathname === "/sair" && req.method === "POST") {
+      return redirecionar("/login", { "Set-Cookie": COOKIE("", 0) });
+    }
+    if (!(await autorizado(req, env))) {
+      // Página do painel vai para o login; chamadas da API recebem 401 (o painel redireciona sozinho).
+      if (req.method === "GET" && (u.pathname === "/" || u.pathname === "/leads.csv")) {
+        return redirecionar(cookieSessao(req) ? "/login?erro=sessao" : "/login");
+      }
+      return json({ erro: "Sessão expirada. Entre de novo." }, 401);
     }
     await garantirSchema(env);
     const url = new URL(req.url);
