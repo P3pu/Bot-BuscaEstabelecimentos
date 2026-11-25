@@ -839,13 +839,15 @@ function mostrarBusca(pausada){
   $("buscaSub").textContent=pausada?"Sem chamadas à API do Google":"Novos leads todo dia às 6h";
   b.title=pausada?"Clique para voltar a buscar leads novos todo dia":"Clique para parar de buscar leads novos (não gasta a API do Google)";
 }
+// O cron roda às 09:00 UTC (6h em São Paulo): antes desse horário, a próxima busca é hoje.
+const proximaBusca=()=>new Date().getUTCHours()<9?"hoje":"amanhã";
 $("busca").onclick=async()=>{
   const b=$("busca"),pausar=b.getAttribute("aria-checked")==="true";
   b.disabled=true;mostrarBusca(pausar);
   try{
     const r=await fetch("api/busca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pausada:pausar})});
     if(!r.ok)throw new Error(r.status);
-    toast(pausar?"Busca pausada. Os leads que você já tem continuam aqui.":"Busca ligada. Novos leads chegam amanhã às 6h.");
+    toast(pausar?"Busca pausada. Os leads que você já tem continuam aqui.":`Busca ligada. Novos leads chegam ${proximaBusca()} às 6h.`);
   }catch(e){mostrarBusca(!pausar);toast("Não mudou. Verifique a conexão e tente de novo.")}
   b.disabled=false;
 };

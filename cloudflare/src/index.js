@@ -199,6 +199,8 @@ export async function rodarProspeccao(env) {
   let novos = 0;
   for (const b of fila) {
     if (orcamento.restante <= 0) break;
+    // Pausada no painel durante a execução: para antes da próxima busca.
+    if (await buscaPausada(env)) { log.push("Busca pausada no painel durante a execução; parei aqui."); break; }
     try {
       const r = await executarBusca(env, b, orcamento);
       const antes = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
