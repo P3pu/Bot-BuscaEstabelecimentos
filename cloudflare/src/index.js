@@ -51,6 +51,8 @@ async function garantirSchema(env) {
     env.DB.prepare(`CREATE TABLE IF NOT EXISTS buscas (consulta TEXT PRIMARY KEY, nicho TEXT NOT NULL,
       bairro TEXT NOT NULL, ultima_execucao TEXT, resultados INTEGER)`),
     env.DB.prepare(`INSERT OR IGNORE INTO uso (mes, requisicoes) VALUES ('2026-11', 239)`),
+    // Ajustes feitos pelo painel (ex.: busca_pausada = '1').
+    env.DB.prepare(`CREATE TABLE IF NOT EXISTS config (chave TEXT PRIMARY KEY, valor TEXT NOT NULL)`),
   ]);
   // Coluna da variante da mensagem (teste A/B); ignora erro se já existir.
   try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN variante TEXT").run(); } catch {}
@@ -58,6 +60,12 @@ async function garantirSchema(env) {
   try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN contatado_em TEXT").run(); } catch {}
   try { await env.DB.prepare("ALTER TABLE leads ADD COLUMN acompanhado_em TEXT").run(); } catch {}
   schemaPronto = true;
+}
+
+// Busca automática pausada pelo painel: o cron não chama a API do Google.
+async function buscaPausada(env) {
+  const r = await env.DB.prepare("SELECT valor FROM config WHERE chave = 'busca_pausada'").first();
+  return r?.valor === "1";
 }
 
 class LimiteAtingido extends Error {}
@@ -178,6 +186,7 @@ export async function rodarProspeccao(env) {
   const log = [];
   if (!env.GOOGLE_API_KEY) return ["GOOGLE_API_KEY não configurada; nada feito."];
   await garantirSchema(env);
+  if (await buscaPausada(env)) return ["Busca pausada no painel; nenhuma requisição feita."];
   await garantirFila(env);
   const dias = Number(env.DIAS_PARA_REPETIR);
   const corte = new Date(Date.now() - dias * 864e5).toISOString();
@@ -305,7 +314,17 @@ async function api(req, env, url) {
       mes: mesAtual(), requisicoes: uso?.requisicoes ?? 0,
       limite: Number(env.LIMITE_REQUISICOES_MES),
       buscas_total: f?.total ?? 0, buscas_feitas: f?.feitas ?? 0,
+      pausada: await buscaPausada(env),
     });
+  }
+  if (url.pathname === "/api/busca" && req.method === "POST") {
+    let body;
+    try { body = await req.json(); } catch { return json({ erro: "JSON inválido" }, 400); }
+    if (typeof body?.pausada !== "boolean") return json({ erro: "Dados inválidos" }, 400);
+    await env.DB.prepare(
+      `INSERT INTO config (chave, valor) VALUES ('busca_pausada', ?1)
+       ON CONFLICT(chave) DO UPDATE SET valor = excluded.valor`).bind(body.pausada ? "1" : "0").run();
+    return json({ ok: true, pausada: body.pausada });
   }
   if (url.pathname === "/api/importar" && req.method === "POST") {
     // Recebe a lista de leads no formato do painel (JSON) e grava sem tocar status existentes.

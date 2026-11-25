@@ -33,3 +33,9 @@ CREATE TABLE IF NOT EXISTS buscas (
   ultima_execucao  TEXT,
   resultados       INTEGER
 );
+
+-- Ajustes feitos pelo painel. busca_pausada = '1' faz o cron não chamar a API do Google.
+CREATE TABLE IF NOT EXISTS config (
+  chave  TEXT PRIMARY KEY,
+  valor  TEXT NOT NULL
+);
