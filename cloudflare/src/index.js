@@ -284,7 +284,8 @@ const CSP_LOGIN = "default-src 'none'; style-src 'unsafe-inline' https://fonts.g
 
 async function login(req, env) {
   if (req.method === "GET") {
-    if (await autorizado(req, env)) return redirecionar("/");
+    // Só o cookie conta aqui: Basic Auth guardado pelo navegador não pode pular a tela depois do "Sair".
+    if (await sessaoValida(req, env)) return redirecionar("/");
     return new Response(LOGIN, { headers: {
       "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": CSP_LOGIN,
       "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store",
