@@ -266,6 +266,19 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
 .top-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:46ch;text-align:right}
 .top-side p{margin:0;color:var(--muted);font-size:.9rem}
 .sync{background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:4px 12px 4px 10px;font-size:.78rem}
+/* interruptor da busca automática (cron + API do Google) */
+.busca{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:6px 14px 6px 8px;font:inherit;font-family:var(--display);font-weight:700;font-size:.84rem;
+  color:var(--ink);background:var(--btn);border:2px solid var(--btn-edge);border-radius:99px;box-shadow:0 4px 0 var(--btn-edge);cursor:pointer;transition:transform .07s,box-shadow .07s,filter .1s}
+.busca:hover{filter:brightness(1.15)}
+.busca:active{transform:translateY(4px);box-shadow:0 0 0 var(--btn-edge)}
+.busca:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.busca[disabled]{opacity:.6;cursor:progress}
+.busca .trilho{position:relative;width:38px;height:22px;border-radius:99px;background:var(--wa);border:2px solid var(--wa-edge);flex:none}
+.busca .trilho::after{content:"";position:absolute;top:2px;left:18px;width:14px;height:14px;border-radius:50%;background:#fff}
+.busca[aria-checked="false"] .trilho{background:var(--gold);border-color:var(--gold-edge)}
+.busca[aria-checked="false"] .trilho::after{left:2px}
+.busca small{display:block;font-family:var(--body);font-weight:500;font-size:.72rem;color:var(--muted)}
+.busca span.txt{text-align:left;line-height:1.2}
 /* placa azul de SP: borda branca por dentro, nome em caixa alta estreita, linha pequena em cima e embaixo */
 .sign{position:relative;display:inline-flex;flex-direction:column;gap:2px;background:var(--placa);color:#fff;
   padding:10px 22px 10px;border-radius:10px;border:3px solid #fff;box-shadow:0 0 0 3px var(--placa),0 9px 0 3px var(--edge-card);
@@ -307,7 +320,7 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
   .lead>.actions .btn.wa,.lead>.actions .btn.fu{min-width:0}
   .lead>.actions .btn.ic{width:40px;height:40px}
 }
-@media (prefers-reduced-motion:no-preference){.fstep .bar>div,.hrow .track>div{transition:width .3s ease}}
+@media (prefers-reduced-motion:no-preference){.fstep .bar>div,.hrow .track>div{transition:width .3s ease}.busca .trilho::after{transition:left .15s}}
 </style>
 </head>
 <body>
@@ -323,6 +336,10 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
     <div class="top-side">
       <p>Empresas bem avaliadas no Google sem site próprio. Comece pelas que têm WhatsApp e registre cada contato.</p>
       <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
+      <button class="busca" id="busca" type="button" role="switch" aria-checked="true" hidden>
+        <span class="trilho" aria-hidden="true"></span>
+        <span class="txt"><b id="buscaTit">Busca diária ligada</b><small id="buscaSub">Novos leads todo dia às 6h</small></span>
+      </button>
     </div>
   </header>
 
@@ -815,12 +832,32 @@ async function carregar(primeira){
     if(primeira)$("list").innerHTML=`<div class="empty">Não foi possível carregar os leads. Recarregue a página.</div>`;
   }
 }
+// Interruptor da busca automática: pausado, o cron não chama a API do Google.
+function mostrarBusca(pausada){
+  const b=$("busca");b.hidden=false;b.setAttribute("aria-checked",String(!pausada));
+  $("buscaTit").textContent=pausada?"Busca diária pausada":"Busca diária ligada";
+  $("buscaSub").textContent=pausada?"Sem chamadas à API do Google":"Novos leads todo dia às 6h";
+  b.title=pausada?"Clique para voltar a buscar leads novos todo dia":"Clique para parar de buscar leads novos (não gasta a API do Google)";
+}
+// O cron roda às 09:00 UTC (6h em São Paulo): antes desse horário, a próxima busca é hoje.
+const proximaBusca=()=>new Date().getUTCHours()<9?"hoje":"amanhã";
+$("busca").onclick=async()=>{
+  const b=$("busca"),pausar=b.getAttribute("aria-checked")==="true";
+  b.disabled=true;mostrarBusca(pausar);
+  try{
+    const r=await fetch("api/busca",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pausada:pausar})});
+    if(!r.ok)throw new Error(r.status);
+    toast(pausar?"Busca pausada. Os leads que você já tem continuam aqui.":`Busca ligada. Novos leads chegam ${proximaBusca()} às 6h.`);
+  }catch(e){mostrarBusca(!pausar);toast("Não mudou. Verifique a conexão e tente de novo.")}
+  b.disabled=false;
+};
 async function carregarUso(){
   try{
     const u=await (await fetch("api/uso",{cache:"no-store"})).json();
     const hoje=new Date().toISOString().slice(0,10);
     const novos=LEADS.filter(l=>(l.c||"").slice(0,10)===hoje).length;
-    $("usoNota").textContent=`Buscas concluídas: ${u.buscas_feitas} de ${u.buscas_total}. API do Google este mês: ${fmt(u.requisicoes)} de ${fmt(u.limite)} requisições (o bot para sozinho no limite).`+(novos?` ${novos} leads novos hoje.`:"");
+    $("usoNota").textContent=`Buscas concluídas: ${u.buscas_feitas} de ${u.buscas_total}. API do Google este mês: ${fmt(u.requisicoes)} de ${fmt(u.limite)} requisições (o bot para sozinho no limite).`+(novos?` ${novos} leads novos hoje.`:"")+(u.pausada?" Busca automática pausada.":"");
+    mostrarBusca(!!u.pausada);
   }catch(e){$("usoNota").textContent="Uso da API indisponível no momento."}
 }
 (async()=>{
