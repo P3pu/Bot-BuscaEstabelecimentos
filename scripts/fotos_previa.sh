@@ -16,8 +16,15 @@ case "$cmd" in
     dir=$1; lista=$2; mkdir -p "$dir"
     while read -r nome url; do
       [ -z "${nome:-}" ] && continue
-      curl -sfL -o "$dir/$nome.jpg" "$url" || { echo "falhou: $nome" >&2; continue; }
-      file -b --mime-type "$dir/$nome.jpg" | grep -q '^image/' || { echo "não é imagem: $nome (link expirado?)" >&2; rm -f "$dir/$nome.jpg"; }
+      # baixa num temporário e só substitui a foto se deu certo: falha não estraga o que já existe
+      tmp=$(mktemp "$dir/.baixando.XXXXXX"); trap 'rm -f "$tmp"' EXIT
+      if ! curl -sfL -o "$tmp" "$url"; then
+        echo "falhou: $nome" >&2; rm -f "$tmp"; continue
+      fi
+      if ! file -b --mime-type "$tmp" | grep -q '^image/'; then
+        echo "não é imagem: $nome (link expirado?)" >&2; rm -f "$tmp"; continue
+      fi
+      mv -f "$tmp" "$dir/$nome.jpg"
     done < "$lista"
     ls "$dir" ;;
   folha)
