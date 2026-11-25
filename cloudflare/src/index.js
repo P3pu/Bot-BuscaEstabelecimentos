@@ -69,6 +69,7 @@ async function buscaPausada(env) {
 }
 
 class LimiteAtingido extends Error {}
+class BuscaPausada extends Error {}
 class CotaGoogle extends Error {}
 
 // ---------------------------------------------------------------- uso / limite
@@ -102,6 +103,8 @@ function numeroWhatsapp(telInt) {
 }
 
 async function buscarPagina(env, texto, token) {
+  // Pausa feita no painel durante a execução: nenhuma chamada nova ao Google.
+  if (await buscaPausada(env)) throw new BuscaPausada();
   await reservarRequisicao(env);
   const corpo = { textQuery: texto, languageCode: "pt-BR", regionCode: "BR" };
   if (token) corpo.pageToken = token;
@@ -199,10 +202,9 @@ export async function rodarProspeccao(env) {
   let novos = 0;
   for (const b of fila) {
     if (orcamento.restante <= 0) break;
-    // Pausada no painel durante a execução: para antes da próxima busca.
-    if (await buscaPausada(env)) { log.push("Busca pausada no painel durante a execução; parei aqui."); break; }
     try {
       const r = await executarBusca(env, b, orcamento);
+      if (await buscaPausada(env)) throw new BuscaPausada(); // não salva o que chegou depois da pausa
       const antes = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
       await salvarLeads(env, r.leads);
       const depois = await env.DB.prepare("SELECT COUNT(*) c FROM leads").first();
@@ -214,6 +216,7 @@ export async function rodarProspeccao(env) {
       }
       log.push(`${b.nicho} em ${b.bairro}: ${r.leads.length} leads${r.completa ? "" : " (parcial)"}`);
     } catch (e) {
+      if (e instanceof BuscaPausada) { log.push("Busca pausada no painel durante a execução; parei aqui."); break; }
       log.push(`${b.nicho} em ${b.bairro}: ${e.message}`);
       if (e instanceof LimiteAtingido || e instanceof CotaGoogle) break;
     }
