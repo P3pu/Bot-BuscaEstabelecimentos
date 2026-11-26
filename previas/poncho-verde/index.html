@@ -51,7 +51,7 @@ h1{font:900 clamp(3rem,8vw,6.2rem)/.9 var(--display);text-transform:uppercase;ma
 .hero .sub{font-size:1.1rem;color:#e2dbd2;max-width:42ch;margin:0 0 28px}
 .hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .hero figure{margin:0;position:relative}
-.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.hero figure img{width:100%;border-radius:4px}
 .carimbo{position:absolute;left:-26px;bottom:28px;background:var(--verde);color:#fff;border-radius:50%;width:132px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-7deg);box-shadow:0 0 0 4px var(--brasa),0 0 0 6px var(--folha)}
 .carimbo b{font:900 3.2rem/.85 var(--display)}
 .carimbo span{font:700 .72rem/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
@@ -80,17 +80,18 @@ h2{font:900 clamp(2.2rem,5vw,3.6rem)/.95 var(--display);text-transform:uppercase
 /* dia e noite */
 .periodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .periodo{border:1px solid var(--linha);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
-.periodo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.periodo img{width:100%;height:auto}
 .periodo div{padding:22px 24px 26px}
 .periodo h3{font:800 1.9rem/1 var(--display);text-transform:uppercase;margin:0 0 8px}
 .periodo p{margin:0;color:var(--muted)}
 
 /* pratos da casa */
 .casa{background:var(--areia)}
-.pratos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.pratos{columns:2;column-gap:18px}
+.pratos .prato{break-inside:avoid;margin-bottom:18px}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .prato{background:#fff;border-radius:8px;overflow:hidden}
-.prato img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.prato img{width:100%;height:auto}
 .prato div{padding:16px 18px 20px}
 .prato h3{font:800 1.35rem/1.05 var(--display);text-transform:uppercase;margin:0 0 6px}
 .prato p{margin:0;color:var(--muted);font-size:.92rem}
@@ -101,14 +102,14 @@ h2{font:900 clamp(2.2rem,5vw,3.6rem)/.95 var(--display);text-transform:uppercase
 .historia{background:var(--verde);color:#fff}
 .historia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .historia p{color:#d9eadf;max-width:52ch}
-.historia img{border-radius:6px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.historia img{border-radius:6px;width:100%;max-width:440px;justify-self:center}
 .linha-tempo{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
 .linha-tempo div b{display:block;font:900 2.6rem/1 var(--display)}
 .linha-tempo div span{font-size:.88rem;color:#cfe3d5}
 
 /* galeria */
 .galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.galeria img{width:100%;height:auto;border-radius:4px}
 
 /* reserva */
 .reserva{background:var(--brasa);color:#fff}
@@ -151,17 +152,16 @@ footer b{color:#fff}
   .menu,.topo .btn{display:none}
   .hero .wrap,.historia .wrap,.reserva .wrap{grid-template-columns:minmax(0,1fr)}
   .hero .wrap{padding-top:36px;gap:32px}
-  .hero figure{order:-1;max-width:420px}
-  .hero figure img{aspect-ratio:4/3}
+  .hero figure{order:-1;max-width:340px}
   .carimbo{left:auto;right:-6px;bottom:-18px;width:108px;height:108px}
   .carimbo b{font-size:2.6rem}
   .periodos,.unidades{grid-template-columns:minmax(0,1fr)}
-  .pratos{gap:12px}.extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pratos{column-gap:12px}.pratos .prato{margin-bottom:12px}.extras{grid-template-columns:minmax(0,1fr);gap:12px}
   .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
   section.bloco{padding:60px 0}
   .barra{display:flex}
 }
-@media (max-width:480px){.pratos,.extras,.linha2{grid-template-columns:minmax(0,1fr)}.troca button{padding:10px 12px;font-size:.88rem}}
+@media (max-width:480px){.pratos{columns:1}.linha2{grid-template-columns:minmax(0,1fr)}.troca button{padding:10px 12px;font-size:.88rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -187,7 +187,7 @@ footer b{color:#fff}
     </div>
   </div>
   <figure>
-    <img src="img/picanha-no-espeto.webp" width="720" height="540" alt="Churrasqueiro de avental verde fatiando a carne no espeto, ao ponto">
+    <img src="img/picanha-no-espeto.webp" width="720" height="960" alt="Churrasqueiro de avental verde fatiando a picanha ao ponto, direto do espeto">
     <div class="carimbo" aria-hidden="true"><b>1987</b><span>desde</span></div>
   </figure>
 </div></section>
@@ -212,7 +212,7 @@ footer b{color:#fff}
       <div><h3>No almoço</h3><p>Buffet por quilo com saladas fresquinhas, pratos quentes e opções japonesas, e os cortes servidos na mesa no ponto que você pedir.</p></div>
     </article>
     <article class="periodo">
-      <img src="img/pizza-doce.webp" width="640" height="480" loading="lazy" alt="Pizza doce coberta de confeitos coloridos">
+      <img src="img/pizzas-rodizio.webp" width="720" height="390" loading="lazy" alt="Duas pizzas do rodízio na mesa, uma de tomate e outra de queijo">
       <div><h3>À noite</h3><p>No Shopping Butantã, rodízio de pizza a partir das 18h, com mais de 40 sabores salgados e doces saindo a noite toda. No Max, o jantar abre de terça a sábado.</p></div>
     </article>
   </div>
@@ -222,14 +222,15 @@ footer b{color:#fff}
   <h2>Os clássicos da casa</h2>
   <p class="intro">Alguns pratos que os clientes antigos já conhecem e que valem o pedido.</p>
   <div class="pratos">
-    <article class="prato"><img src="img/espeto-fraldinha.webp" width="720" height="540" loading="lazy" alt="Fraldinha sendo fatiada no espeto"><div><h3>Fraldinha e baby beef</h3><p>Os cortes preferidos da equipe, servidos direto à mesa.</p></div></article>
-    <article class="prato"><img src="img/parmegiana.webp" width="720" height="540" loading="lazy" alt="Parmegiana de carne com arroz e fritas"><div><h3>Parmegiana de carne</h3><p>Um clássico do cardápio, com finalização caprichada, arroz e fritas.</p></div></article>
+    <article class="prato"><img src="img/parmegiana.webp" width="720" height="960" loading="lazy" alt="Parmegiana de carne com arroz e fritas, com drink e refrigerante ao fundo"><div><h3>Parmegiana de carne</h3><p>Um clássico do cardápio, com finalização caprichada, arroz e fritas.</p></div></article>
+    <article class="prato"><img src="img/tilapia-panko.webp" width="720" height="420" loading="lazy" alt="Filé de tilápia empanado na panko, com limão, no prato"><div><h3>Tilápia na panko</h3><p>Fora do cardápio: peça e a cozinha faz na hora, crocante por fora e macia por dentro.</p></div></article>
+    <article class="prato"><img src="img/pizza-doce.webp" width="720" height="540" loading="lazy" alt="Pizza doce coberta de confeitos coloridos"><div><h3>Pizza doce no rodízio</h3><p>Entre os mais de 40 sabores da noite, os doces fecham a conta.</p><span class="so">Shopping Butantã</span></div></article>
+    <article class="prato"><img src="img/espeto-fraldinha.webp" width="720" height="960" loading="lazy" alt="Churrasqueiro fatiando a fraldinha no espeto"><div><h3>Fraldinha e baby beef</h3><p>Os cortes preferidos da equipe, servidos direto à mesa.</p></div></article>
   </div>
   <div class="extras">
     <article class="prato sem-foto"><div><h3>Panceta com goiabada e paçoca</h3><p>O contraste do salgado com o doce que virou uma das escolhas mais pedidas.</p></div></article>
     <article class="prato sem-foto"><div><h3>Sushi de gaúcho</h3><p>A especialidade que junta o buffet japonês com os cortes selecionados da casa.</p></div></article>
     <article class="prato sem-foto"><div><h3>Frango frito crocante</h3><p>Um dos extras que surpreendem quem vem pelo churrasco.</p><span class="so">Shopping Butantã</span></div></article>
-    <article class="prato sem-foto"><div><h3>Tilápia na panko</h3><p>Fora do cardápio: peça e a cozinha faz na hora, crocante por fora e macia por dentro.</p></div></article>
   </div>
 </div></section>
 
@@ -244,19 +245,15 @@ footer b{color:#fff}
       <div><b>40+</b><span>sabores no rodízio de pizza</span></div>
     </div>
   </div>
-  <img src="img/fatiando.webp" width="720" height="540" loading="lazy" alt="Carne ao ponto sendo fatiada direto do espeto">
+  <img src="img/fachada-max.webp" width="720" height="960" loading="lazy" alt="Fachada verde do Poncho Verde Churrascaria na unidade Max, com jardim na frente">
 </div></section>
 
 <section class="bloco" style="padding-bottom:0"><div class="wrap">
   <div class="galeria">
-    <img src="img/carnes-fatiadas.webp" width="640" height="480" loading="lazy" alt="Carnes fatiadas na grelha">
-    <img src="img/espeto-fraldinha.webp" width="720" height="540" loading="lazy" alt="Churrasqueiro fatiando a carne no espeto">
-    <img src="img/linguica.webp" width="720" height="540" loading="lazy" alt="Linguiças no espeto">
-    <img src="img/carne-no-espeto.webp" width="720" height="540" loading="lazy" alt="Peça de carne assada no espeto">
-    <img src="img/assado-no-espeto.webp" width="720" height="540" loading="lazy" alt="Peça dourada assando no espeto">
-    <img src="img/picanha-no-espeto.webp" width="720" height="540" loading="lazy" alt="Corte ao ponto sendo fatiado no espeto">
-    <img src="img/buffet-prato.webp" width="640" height="480" loading="lazy" alt="Prato do buffet com saladas e carnes">
-    <img src="img/servindo-churrasco.webp" width="720" height="540" loading="lazy" alt="Carne servida no prato, na bancada da brasa">
+    <img src="img/servindo-churrasco.webp" width="720" height="960" loading="lazy" alt="Churrasqueiro servindo carne no prato do cliente, na bancada da brasa">
+    <img src="img/linguica.webp" width="720" height="960" loading="lazy" alt="Linguiças no espeto">
+    <img src="img/fatiando.webp" width="720" height="960" loading="lazy" alt="Carne ao ponto sendo fatiada direto do espeto">
+    <img src="img/assado-no-espeto.webp" width="720" height="960" loading="lazy" alt="Peça dourada assando no espeto">
   </div>
 </div></section>
 
