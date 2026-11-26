@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grupo Essencial – Desentupidora 24h em SP</title>
+<meta name="description" content="Desentupimento 24h, construção e limpeza de fossa e dedetização em São Paulo e Grande SP. Visita grátis para orçamento, serviço com garantia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#081a35; --marinho:#0e2a52; --azul:#1d4e8f; --laranja:#f26b1d; --laranja-esc:#c9520f;
+  --gelo:#edf1f6; --papel:#fff; --ink:#0d1b2e; --muted:#536175; --linha:#d6dde7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--gelo);color:var(--ink);font:400 1rem/1.6 "Archivo",system-ui,sans-serif;font-stretch:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-stretch:72%;font-weight:850;line-height:1.02;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(2rem,4.4vw,3.1rem)}
+.lead{color:var(--muted);max-width:60ch;margin:.75rem 0 0}
+section{padding:72px 0}
+
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:var(--noite);color:#fff}
+.topo .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marca svg{width:30px;height:30px;flex:none}
+.marca b{font-stretch:118%;font-weight:850;font-size:1.05rem;letter-spacing:.02em;line-height:1}
+.marca small{display:block;font-size:.72rem;font-weight:500;opacity:.7;letter-spacing:.04em;margin-top:3px}
+.topo .tel{font-weight:700;text-decoration:none;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;
+  font:inherit;font-weight:750;text-decoration:none;cursor:pointer;background:var(--laranja);color:#fff;transition:background .15s}
+.btn:hover{background:var(--laranja-esc)}
+.btn svg{width:18px;height:18px}
+.topo .btn{padding:9px 14px;font-size:.92rem}
+
+/* hero */
+.hero{background:var(--noite);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;
+  border:70px solid rgba(29,78,143,.35);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:1}
+.plantao{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:#ffd2b5}
+.plantao i{width:10px;height:10px;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 0 rgba(242,107,29,.7);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(242,107,29,0)}100%{box-shadow:0 0 0 0 rgba(242,107,29,0)}}
+.hero h1{font-size:clamp(2.9rem,7.4vw,5.6rem);font-stretch:66%;margin:14px 0 18px}
+.hero h1 span{display:block;color:var(--laranja)}
+.hero p{color:#c9d4e4;max-width:46ch;margin:0}
+.fatos{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;max-width:460px}
+.fatos li{display:flex;gap:10px;align-items:baseline;font-size:.95rem;color:#e3e9f2}
+.fatos li::before{content:"";width:8px;height:8px;flex:none;background:var(--laranja);transform:rotate(45deg) translateY(-2px)}
+
+/* montador do pedido */
+.pedido{background:var(--papel);color:var(--ink);border-radius:18px;padding:24px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.pedido h2{font-size:1.7rem;font-stretch:80%}
+.pedido fieldset{border:0;padding:0;margin:18px 0 0}
+.pedido legend{font-weight:700;font-size:.9rem;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:block;border:1.5px solid var(--linha);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600;
+  background:#fff;transition:border-color .15s,background .15s,color .15s;user-select:none}
+.chips input:hover+span{border-color:var(--azul)}
+.chips input:checked+span{background:var(--marinho);border-color:var(--marinho);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--laranja);outline-offset:2px}
+.grupo-chip{font-size:.76rem;color:var(--muted);font-weight:600;margin:10px 0 6px}
+.grupo-chip:first-of-type{margin-top:0}
+.pedido input[type=text]{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--linha);border-radius:10px}
+.pedido input[type=text]:focus{border-color:var(--azul);outline:none}
+.balao{margin:18px 0 14px;background:#e7f7dc;border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:.9rem;line-height:1.45;
+  color:#1f2d17;min-height:3.2em;white-space:pre-line}
+.balao small{display:block;font-size:.72rem;color:#5c6f52;margin-bottom:4px;font-weight:600}
+.pedido .btn{width:100%;padding:14px}
+
+/* serviços */
+.servicos{background:var(--papel)}
+.serv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.serv{border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.serv img{width:100%;aspect-ratio:auto}
+.serv .txt{padding:20px 22px 24px}
+.serv h3{font-size:1.7rem;font-stretch:76%}
+.serv p{color:var(--muted);margin:.4rem 0 .9rem;font-size:.95rem}
+.serv ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.serv li{display:flex;gap:10px;font-size:.95rem}
+.serv li::before{content:"";width:6px;height:6px;margin-top:.6em;flex:none;background:var(--laranja);border-radius:1px}
+.serv.pragas{background:var(--marinho);color:#fff;border-color:var(--marinho)}
+.serv.pragas p{color:#c9d4e4}
+.serv.pragas .icones{display:flex;gap:14px;padding:26px 22px 0}
+.serv.pragas .icones svg{width:46px;height:46px;color:#ffb98f}
+
+/* etapas */
+.etapas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;list-style:none;padding:0;counter-reset:e}
+.etapas li{counter-increment:e;border-top:3px solid var(--marinho);padding-top:16px}
+.etapas li::before{content:counter(e);font-stretch:62%;font-weight:900;font-size:3.2rem;line-height:1;color:var(--laranja);display:block;margin-bottom:6px}
+.etapas b{display:block;font-size:1.1rem}
+.etapas span{color:var(--muted);font-size:.95rem}
+
+/* obra */
+.obra{background:var(--noite);color:#fff}
+.obra .lead{color:#c9d4e4}
+.obra-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:32px;align-items:start}
+.obra figure{margin:0}
+.obra figure img{border-radius:12px}
+.obra figcaption{font-size:.88rem;color:#aebbd0;margin-top:8px}
+.obra blockquote{margin:0;background:var(--marinho);border-radius:12px;padding:22px;font-size:1rem;line-height:1.55;color:#e3e9f2}
+.obra blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:.82rem;color:#aebbd0}
+
+/* depoimentos */
+.dep-grid{columns:2 320px;column-gap:20px;margin-top:32px}
+.dep{break-inside:avoid;margin:0 0 20px;background:#fff;border-radius:14px 14px 14px 3px;padding:18px 20px;border:1px solid var(--linha)}
+.dep p{margin:0;font-size:1.02rem}
+.dep footer{margin-top:10px;font-size:.84rem;color:var(--muted)}
+.clientes{margin-top:12px;padding:20px 22px;border-radius:14px;background:#dfe6f0;font-size:.98rem}
+.clientes b{font-weight:750}
+
+/* condições */
+.condicoes{background:var(--papel)}
+.cond-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:28px}
+.cond-grid h3{font-size:1.5rem;font-stretch:80%;margin-bottom:10px}
+.cond-grid ul{margin:0;padding-left:1.1em;color:var(--ink)}
+.cond-grid li{margin:4px 0}
+
+/* contato */
+.contato .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.contato dl{margin:24px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:10px 20px}
+.contato dt{font-weight:700}
+.contato dd{margin:0;color:var(--muted)}
+.contato .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn.sec{background:transparent;color:var(--marinho);border:2px solid var(--marinho)}
+.btn.sec:hover{background:var(--marinho);color:#fff}
+.regiao{background:var(--marinho);color:#fff;border-radius:16px;padding:26px}
+.regiao h3{font-size:1.6rem;font-stretch:78%;margin-bottom:12px}
+.regiao ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.regiao li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:8px}
+.regiao li span{color:#aebbd0;font-size:.9rem;text-align:right}
+
+footer.rodape{background:var(--noite);color:#aebbd0;font-size:.85rem;padding:26px 0 90px}
+footer.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px;background:var(--noite);box-shadow:0 -8px 20px rgba(0,0,0,.2)}
+.barra a{flex:1}
+
+@media (max-width:900px){
+  .hero .wrap,.contato .wrap{grid-template-columns:1fr}
+  .serv-grid{grid-template-columns:1fr 1fr}
+  .serv.pragas{grid-column:1/-1}
+  .obra-grid{grid-template-columns:1fr 1fr}
+  .obra blockquote{grid-column:1/-1}
+}
+@media (max-width:640px){
+  section{padding:56px 0}
+  .topo .tel,.topo .btn{display:none}
+  .serv-grid,.etapas,.cond-grid{grid-template-columns:1fr}
+  .fatos{grid-template-columns:1fr}
+  .barra{display:flex}
+  .pedido{padding:20px 16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plantao i{animation:none}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar uma nova versão do site do Grupo Essencial. Serviços, contatos e depoimentos conforme o site e o Instagram @essencialsp; fotos de atendimentos da empresa.</div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0e2a52"/><path d="M16 5.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L16 21.4l-6.5 4.1 1.9-7.4-5.9-4.9 7.6-.5z" fill="#f26b1d"/></svg>
+      <span><b>GRUPO ESSENCIAL</b><small>Desentupidora e controle de pragas</small></span>
+    </a>
+    <a class="tel" href="tel:+5511993391610">(11) 99339-1610</a>
+    <a class="btn" href="#pedido">Pedir orçamento</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="plantao"><i></i> Desentupimento 24h, todos os dias e feriados</div>
+      <h1>Entupiu? <span>Chegamos em até 40 minutos.</span></h1>
+      <p>Desentupimento, construção e limpeza de fossa e dedetização para casas, condomínios e empresas em São Paulo e Grande SP.</p>
+      <ul class="fatos">
+        <li>20 anos de experiência</li>
+        <li>Visita grátis para orçamento</li>
+        <li>Certificado de garantia</li>
+        <li>Cartão em até 3x</li>
+      </ul>
+    </div>
+
+    <form class="pedido" id="pedido" aria-labelledby="t-pedido">
+      <h2 id="t-pedido">O que está acontecendo?</h2>
+      <fieldset>
+        <legend>Marque o problema</legend>
+        <div class="grupo-chip">Entupimento</div>
+        <div class="chips" data-grupo>
+          <label><input type="checkbox" value="pia entupida"><span>Pia</span></label>
+          <label><input type="checkbox" value="vaso sanitário entupido"><span>Vaso</span></label>
+          <label><input type="checkbox" value="ralo entupido"><span>Ralo</span></label>
+          <label><input type="checkbox" value="esgoto entupido"><span>Cano ou esgoto</span></label>
+          <label><input type="checkbox" value="caixa de gordura"><span>Caixa de gordura</span></label>
+          <label><input type="checkbox" value="coluna de prédio entupida"><span>Coluna de prédio</span></label>
+        </div>
+        <div class="grupo-chip">Fossa e água</div>
+        <div class="chips">
+          <label><input type="checkbox" value="limpeza de fossa"><span>Limpar fossa</span></label>
+          <label><input type="checkbox" value="construção de fossa"><span>Construir fossa</span></label>
+          <label><input type="checkbox" value="vazamento"><span>Vazamento</span></label>
+          <label><input type="checkbox" value="limpeza de caixa d'água"><span>Caixa d'água</span></label>
+        </div>
+        <div class="grupo-chip">Pragas</div>
+        <div class="chips">
+          <label><input type="checkbox" value="baratas"><span>Baratas</span></label>
+          <label><input type="checkbox" value="ratos"><span>Ratos</span></label>
+          <label><input type="checkbox" value="escorpiões"><span>Escorpiões</span></label>
+          <label><input type="checkbox" value="cupins"><span>Cupins</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Onde é o serviço?</legend>
+        <div class="chips">
+          <label><input type="radio" name="imovel" value="casa" checked><span>Casa</span></label>
+          <label><input type="radio" name="imovel" value="apartamento"><span>Apartamento</span></label>
+          <label><input type="radio" name="imovel" value="condomínio"><span>Condomínio</span></label>
+          <label><input type="radio" name="imovel" value="empresa"><span>Empresa</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><label for="bairro">Bairro ou cidade</label></legend>
+        <input type="text" id="bairro" placeholder="Ex.: Campo Limpo, Embu das Artes" autocomplete="address-level2">
+      </fieldset>
+      <div class="balao" aria-live="polite"><small>Sua mensagem no WhatsApp</small><span id="previa-msg"></span></div>
+      <button class="btn" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+        Enviar no WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <h2>Serviços</h2>
+    <p class="lead">Frota com equipamento próprio e equipe uniformizada. A visita para o orçamento é grátis e o orçamento sai na hora.</p>
+    <div class="serv-grid">
+      <article class="serv">
+        <img src="img/banheiro.webp" width="720" height="443" loading="lazy" alt="Técnico de uniforme do Grupo Essencial desentupindo o ralo de um banheiro">
+        <div class="txt">
+          <h3>Desentupimento</h3>
+          <p>Atendimento 24h, inclusive fins de semana e feriados.</p>
+          <ul>
+            <li>Pia, vaso sanitário, tanque e ralo</li>
+            <li>Cano, esgoto e coluna de prédio</li>
+            <li>Hidrojateamento</li>
+            <li>Caça-vazamentos</li>
+          </ul>
+        </div>
+      </article>
+      <article class="serv">
+        <img src="img/construcao-fossa.webp" width="620" height="512" loading="lazy" alt="Funcionário assentando a tampa de concreto de uma fossa séptica">
+        <div class="txt">
+          <h3>Fossa e esgotamento</h3>
+          <p>Da escavação à limpeza periódica, com descarte correto dos resíduos.</p>
+          <ul>
+            <li>Construção de fossa séptica</li>
+            <li>Limpa fossa</li>
+            <li>Limpeza de caixa de gordura e esgotamento</li>
+            <li>Descarte de resíduos sólidos</li>
+          </ul>
+        </div>
+      </article>
+      <article class="serv pragas">
+        <div class="icones" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><ellipse cx="24" cy="27" rx="8" ry="12"/><circle cx="24" cy="12" r="4"/><path d="M16 22l-8-4M16 29H6M16 35l-8 5M32 22l8-4M32 29h10M32 35l8 5M22 9l-4-5M26 9l4-5"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 32c0-8 7-14 16-14s14 5 14 11-5 7-9 7H12c-2 0-4-2-4-4z"/><circle cx="34" cy="16" r="4"/><circle cx="31" cy="26" r="1.2" fill="currentColor"/><path d="M38 34c4 0 4 6 0 6M14 36l-2 5M24 36l1 5"/></svg>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M24 40V18c0-6 6-10 10-7s1 9-4 9"/><path d="M30 20l4-2"/><ellipse cx="24" cy="36" rx="6" ry="5"/><path d="M18 34l-7-3M18 38l-7 3M30 34l7-3M30 38l7 3"/></svg>
+        </div>
+        <div class="txt">
+          <h3>Controle de pragas</h3>
+          <p>Produtos aprovados pela vigilância sanitária, seguros para a família e os animais.</p>
+          <ul>
+            <li>Dedetização de baratas, formigas e escorpiões</li>
+            <li>Desratização</li>
+            <li>Descupinização</li>
+            <li>Limpeza de caixa d'água</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h2 style="margin-top:72px">Do chamado ao serviço feito</h2>
+    <ol class="etapas">
+      <li><b>Você manda a mensagem</b><span>Pelo WhatsApp ou telefone, a qualquer hora, contando o problema e o endereço.</span></li>
+      <li><b>Visita e orçamento na hora</b><span>A equipe vai até o local sem custo, avalia e passa o valor ali mesmo.</span></li>
+      <li><b>Serviço com garantia</b><span>Com o orçamento aprovado, o serviço é feito e você recebe o certificado de garantia.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="obra">
+  <div class="wrap">
+    <h2>Na obra</h2>
+    <p class="lead">Fotos de atendimentos da equipe, publicadas no Instagram @essencialsp.</p>
+    <div class="obra-grid">
+      <figure>
+        <img src="img/escavadeira.webp" width="640" height="720" loading="lazy" alt="Mini escavadeira abrindo o terreno para uma obra de esgoto">
+        <figcaption>Escavação com máquina própria</figcaption>
+      </figure>
+      <figure>
+        <img src="img/caixa-esgoto.webp" width="640" height="840" loading="lazy" alt="Técnico de luvas abrindo uma caixa de inspeção de esgoto no quintal">
+        <figcaption>Caixa de esgoto aberta para desobstrução</figcaption>
+      </figure>
+      <blockquote>
+        Uma caixa de esgoto entupida pode parecer um problema simples, mas, quando não é resolvida corretamente, pode causar mau cheiro, retorno de esgoto e muitos transtornos. Neste atendimento, utilizamos equipamentos profissionais para remover a obstrução, preservando a tubulação.
+        <cite>Legenda de um atendimento no Instagram</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos">
+  <div class="wrap">
+    <h2>Quem já chamou</h2>
+    <p class="lead">Mensagens de clientes guardadas nos destaques do Instagram.</p>
+    <div class="dep-grid">
+      <blockquote class="dep"><p>Conheci a Essencial, por acaso, numa pesquisa de internet por uma necessidade específica de um cliente nosso. Desde o primeiro contato, fui muito bem atendido pelo time. Na elaboração do orçamento até a entrega do serviço. Fiquei e estou bastante satisfeito com a Essencial.</p><footer>Luiz Miguel, gerente de atendimento da Simax Eventos</footer></blockquote>
+      <blockquote class="dep"><p>Essencial empresa com dedetização de qualidade e preço justo. Contratamos os serviços e ficamos extremamente satisfeitos com a qualidade dos produtos usados e da qualidade na execução. Comprove você também!</p><footer>Cliente de dedetização, pelo WhatsApp</footer></blockquote>
+      <blockquote class="dep"><p>O serviço prestado pela Essencial foi excelente, prestadores educados, focados na execução dos serviços. Não temos o que reclamar. Foi um trabalho exemplar!</p><footer>Cliente, pelo WhatsApp</footer></blockquote>
+      <blockquote class="dep"><p>Equipe sensacional, só tenho a agradecer pelos serviços prestados. Todos super dedicados e atenciosos, sem contar que tem um comprometimento 100% no trabalho.</p><footer>Cliente, pelo WhatsApp</footer></blockquote>
+    </div>
+    <p class="clientes">Atendemos residências, condomínios, empresas e órgãos públicos. Entre as empresas atendidas estão <b>Fresenius</b>, <b>Ball</b> e <b>Anglo Metais</b>.</p>
+  </div>
+</section>
+
+<section class="condicoes">
+  <div class="wrap">
+    <h2>Garantia e pagamento</h2>
+    <div class="cond-grid">
+      <div>
+        <h3>O que vem junto</h3>
+        <ul>
+          <li>Visita grátis para avaliar o serviço</li>
+          <li>Orçamento sem compromisso, na hora</li>
+          <li>Certificado de garantia dos serviços</li>
+          <li>Produtos aprovados pela vigilância sanitária</li>
+          <li>Equipe uniformizada e frota com equipamento próprio</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Formas de pagamento</h3>
+        <ul>
+          <li>Cartão de crédito em até 3x</li>
+          <li>Dinheiro ou depósito</li>
+          <li>Faturado para empresas cadastradas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div>
+      <h2>Fale com a Essencial</h2>
+      <dl>
+        <dt>WhatsApp e telefone</dt><dd>(11) 99339-1610</dd>
+        <dt>Desentupimento</dt><dd>24h, todos os dias, inclusive feriados</dd>
+        <dt>Escritório</dt><dd>Segunda a sexta, das 8h às 18h</dd>
+        <dt>Base</dt><dd>Rua Shyzue Tamura, Parque São Leonardo, Embu das Artes – SP, 06845-165</dd>
+      </dl>
+      <div class="acoes">
+        <a class="btn" href="#pedido">Pedir orçamento no WhatsApp</a>
+        <a class="btn sec" href="tel:+5511993391610">Ligar agora</a>
+      </div>
+    </div>
+    <div class="regiao">
+      <h3>Onde atendemos</h3>
+      <ul>
+        <li>Capital</li>
+        <li>Grande São Paulo <span>base em Embu das Artes</span></li>
+        <li>Interior</li>
+        <li>Litoral</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span>Grupo Essencial · Instagram <a href="https://www.instagram.com/essencialsp/">@essencialsp</a></span>
+    <span>Prévia de site feita por Pedro</span>
+  </div>
+</footer>
+
+<div class="barra">
+  <a class="btn sec" style="background:#fff;border-color:#fff" href="tel:+5511993391610">Ligar</a>
+  <a class="btn" href="#pedido">Orçamento no WhatsApp</a>
+</div>
+
+<script>
+const WHATS = "5511993391610";
+const form = document.getElementById("pedido");
+const previa = document.getElementById("previa-msg");
+
+function lista(itens) {
+  if (itens.length <= 1) return itens.join("");
+  return itens.slice(0, -1).join(", ") + " e " + itens[itens.length - 1];
+}
+
+function mensagem() {
+  const problemas = [...form.querySelectorAll('input[type=checkbox]:checked')].map((i) => i.value);
+  const imovel = form.querySelector('input[name=imovel]:checked')?.value || "casa";
+  const bairro = document.getElementById("bairro").value.trim();
+  let m = "Olá! Vim pelo site e gostaria de um orçamento";
+  m += problemas.length ? ` para ${lista(problemas)}.` : ".";
+  m += `\nLocal: ${imovel}${bairro ? ", " + bairro : ""}.`;
+  return m;
+}
+
+function atualizar() { previa.textContent = mensagem(); }
+form.addEventListener("input", atualizar);
+form.addEventListener("change", atualizar);
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}`, "_blank", "noopener");
+});
+atualizar();
+</script>
+</body>
+</html>

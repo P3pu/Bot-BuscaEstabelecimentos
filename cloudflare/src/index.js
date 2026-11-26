@@ -320,8 +320,13 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
 
-// Leads com prévia montada do cardápio em PDF recebem a mensagem E; os outros entram no sorteio.
-const varianteInicial = (id) => (PREVIAS_PROPRIAS[id]?.cardapioPdf ? "E" : variantePara(id));
+// Leads com prévia montada do cardápio em PDF recebem a mensagem E, os que já têm site a F; os outros entram no sorteio.
+const varianteInicial = (id) => {
+  const p = PREVIAS_PROPRIAS[id];
+  if (p?.cardapioPdf) return "E";
+  if (p?.jaTemSite) return "F";
+  return variantePara(id);
+};
 const varianteDe = (r) => r.variante || varianteInicial(r.id);
 const textoDe = (env, r, base) => mensagemPara(env, r, varianteDe(r), linkPrevia(base, r));
 
