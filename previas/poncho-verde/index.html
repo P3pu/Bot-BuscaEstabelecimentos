@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Poncho Verde Churrascaria</title>
+<meta name="description" content="Churrasco gaúcho e buffet completo desde 1987, no Shopping Butantã e no Max Butantã. Preços, horários e reservas pelo WhatsApp.">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --verde:#14532d; --verde2:#1d6b3b; --folha:#2f8a4d; --brasa:#1d1712; --brasa2:#2a2119;
+  --fogo:#e0662a; --papel:#ffffff; --areia:#f1efe9; --ink:#1d1712; --muted:#5f5a52; --linha:#e2ded5;
+  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif; --body:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--fogo);outline-offset:3px}
+
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.topo{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--verde);display:grid;place-items:center;font:900 1.15rem/1 var(--display);letter-spacing:-.02em;flex:none}
+.marca b{font:900 1.45rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.marca small{display:block;font:500 .72rem var(--body);opacity:.8;margin-top:2px}
+.menu{display:flex;gap:24px;font-size:.92rem}
+.menu a{text-decoration:none;opacity:.85}.menu a:hover{opacity:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;padding:14px 22px;font:700 .95rem/1 var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-fogo{background:var(--fogo);color:#fff}.btn-fogo:hover{background:#c9551d}
+.btn-claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}.btn-claro:hover{border-color:#fff}
+.btn-verde{background:var(--verde);color:#fff}.btn-verde:hover{background:var(--verde2)}
+.btn-linha{background:#fff;color:var(--verde);border-color:var(--verde)}
+.topo .btn{padding:10px 16px;font-size:.86rem}
+
+/* hero: a brasa e o espeto */
+.hero{position:relative;background:var(--brasa);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.ano{display:inline-flex;align-items:center;gap:10px;color:#cfe9d6;font-weight:600;font-size:.95rem;margin:0 0 14px}
+.ano::before{content:"";width:28px;height:2px;background:var(--fogo)}
+h1{font:900 clamp(3rem,8vw,6.2rem)/.9 var(--display);text-transform:uppercase;margin:0 0 20px;letter-spacing:-.01em}
+.hero .sub{font-size:1.1rem;color:#e2dbd2;max-width:42ch;margin:0 0 28px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.carimbo{position:absolute;left:-26px;bottom:28px;background:var(--verde);color:#fff;border-radius:50%;width:132px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-7deg);box-shadow:0 0 0 4px var(--brasa),0 0 0 6px var(--folha)}
+.carimbo b{font:900 3.2rem/.85 var(--display)}
+.carimbo span{font:700 .72rem/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+
+section.bloco{padding:84px 0}
+h2{font:900 clamp(2.2rem,5vw,3.6rem)/.95 var(--display);text-transform:uppercase;margin:0 0 14px;letter-spacing:-.005em}
+.intro{color:var(--muted);max-width:58ch;margin:0 0 36px}
+
+/* seletor de unidade */
+.troca{display:inline-flex;background:var(--areia);border-radius:8px;padding:4px;gap:4px;margin:0 0 28px;max-width:100%}
+.troca button{appearance:none;border:0;background:transparent;font:700 .95rem var(--body);color:var(--muted);padding:10px 16px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.troca button[aria-pressed="true"]{background:var(--verde);color:#fff}
+
+/* tabela de preços: o quadro da casa */
+.quadro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.preco{background:var(--brasa);color:#fff;border-radius:8px;padding:24px 24px 22px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.preco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--fogo)}
+.preco h3{margin:0;font:600 .98rem var(--body);color:#d7cfc4}
+.preco strong{font:900 clamp(2.6rem,5vw,3.4rem)/1 var(--display);letter-spacing:-.01em}
+.preco strong small{font:700 1rem var(--body);margin-left:4px;color:#d7cfc4}
+.preco p{margin:4px 0 0;font-size:.9rem;color:#bfb6aa}
+.preco.verde{background:var(--verde)}
+.preco.verde::after{background:#7fd39b}
+.nota{font-size:.85rem;color:var(--muted);margin:18px 0 0}
+
+/* dia e noite */
+.periodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.periodo{border:1px solid var(--linha);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.periodo img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.periodo div{padding:22px 24px 26px}
+.periodo h3{font:800 1.9rem/1 var(--display);text-transform:uppercase;margin:0 0 8px}
+.periodo p{margin:0;color:var(--muted)}
+
+/* pratos da casa */
+.casa{background:var(--areia)}
+.pratos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.extras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
+.prato{background:#fff;border-radius:8px;overflow:hidden}
+.prato img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.prato div{padding:16px 18px 20px}
+.prato h3{font:800 1.35rem/1.05 var(--display);text-transform:uppercase;margin:0 0 6px}
+.prato p{margin:0;color:var(--muted);font-size:.92rem}
+.prato.sem-foto{border-top:4px solid var(--verde)}
+.prato .so{display:inline-block;font:700 .74rem var(--body);color:var(--verde);background:#e2f1e6;border-radius:4px;padding:2px 8px;margin-top:10px}
+
+/* história */
+.historia{background:var(--verde);color:#fff}
+.historia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.historia p{color:#d9eadf;max-width:52ch}
+.historia img{border-radius:6px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.linha-tempo{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.linha-tempo div b{display:block;font:900 2.6rem/1 var(--display)}
+.linha-tempo div span{font-size:.88rem;color:#cfe3d5}
+
+/* galeria */
+.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+
+/* reserva */
+.reserva{background:var(--brasa);color:#fff}
+.reserva .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.reserva .intro{color:#d7cfc4}
+.reserva ul{margin:0;padding-left:20px;color:#d7cfc4}
+.reserva li{margin:6px 0}
+form{background:#fff;color:var(--ink);border-radius:8px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.linha2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600;color:var(--muted);min-width:0}
+input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid #d4cfc5;border-radius:6px;padding:11px 12px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(20,83,45,.18)}
+form .btn{width:100%;padding:16px}
+
+/* unidades */
+.unidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.unidade{border:1.5px solid var(--linha);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.unidade.ativa{border-color:var(--verde)}
+.unidade h3{font:900 1.9rem/1 var(--display);text-transform:uppercase;margin:0}
+.unidade address{font-style:normal;color:var(--muted)}
+.status{margin:0;font-weight:700;font-size:.9rem;color:var(--muted)}
+.status::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#b9b2a8;margin-right:8px;vertical-align:0}
+.status.on{color:var(--verde)}.status.on::before{background:#22a04b}
+.horas{margin:0;display:grid;gap:4px;font-size:.92rem}
+.horas div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--linha);padding-bottom:4px}
+.horas dt{color:var(--muted)}.horas dd{margin:0;font-weight:600;text-align:right}
+.unidade .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.unidade .btn{padding:11px 16px;font-size:.88rem}
+.mapa{border-radius:8px;overflow:hidden;border:1px solid var(--linha);height:340px;background:var(--areia)}
+.mapa iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--verde);color:#d9eadf;padding:34px 0 110px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:#fff}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+
+@media (max-width:900px){
+  .menu,.topo .btn{display:none}
+  .hero .wrap,.historia .wrap,.reserva .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{padding-top:36px;gap:32px}
+  .hero figure{order:-1;max-width:420px}
+  .hero figure img{aspect-ratio:4/3}
+  .carimbo{left:auto;right:-6px;bottom:-18px;width:108px;height:108px}
+  .carimbo b{font-size:2.6rem}
+  .periodos,.unidades{grid-template-columns:minmax(0,1fr)}
+  .pratos{gap:12px}.extras{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section.bloco{padding:60px 0}
+  .barra{display:flex}
+}
+@media (max-width:480px){.pratos,.extras,.linha2{grid-template-columns:minmax(0,1fr)}.troca button{padding:10px 12px;font-size:.88rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Poncho Verde poderia ficar. Preços e horários conforme os destaques do Instagram @ponchoverde_; fotos da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#"><span class="selo" aria-hidden="true">PV</span><span><b>Poncho Verde</b><small>Churrascaria · desde 1987</small></span></a>
+  <nav class="menu" aria-label="Seções"><a href="#precos">Preços</a><a href="#casa">Da casa</a><a href="#reserva">Reservas</a><a href="#unidades">Unidades</a></nav>
+  <a class="btn btn-fogo" href="#reserva">Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="ano">36 anos de tradição</p>
+    <h1>Churrasco gaúcho e buffet completo</h1>
+    <p class="sub">Cortes selecionados servidos no ponto que você escolher, buffet de saladas, pratos quentes e até culinária japonesa. Duas casas no Butantã: no Shopping Butantã e no Max Atacadista.</p>
+    <div class="acoes">
+      <a class="btn btn-fogo" href="#reserva">Reservar pelo WhatsApp</a>
+      <a class="btn btn-claro" href="#precos">Ver os preços</a>
+    </div>
+  </div>
+  <figure>
+    <img src="img/picanha-no-espeto.webp" width="720" height="540" alt="Churrasqueiro de avental verde fatiando a carne no espeto, ao ponto">
+    <div class="carimbo" aria-hidden="true"><b>1987</b><span>desde</span></div>
+  </figure>
+</div></section>
+
+<section class="bloco" id="precos"><div class="wrap">
+  <h2>Preços</h2>
+  <p class="intro">Cada casa tem a sua tabela. Escolha a unidade para ver os preços e o horário dela.</p>
+  <div class="troca" role="group" aria-label="Escolha a unidade">
+    <button type="button" data-u="butanta">Shopping Butantã</button>
+    <button type="button" data-u="max">Max Butantã</button>
+  </div>
+  <div class="quadro" id="quadro"></div>
+  <p class="nota" id="nota-precos"></p>
+</div></section>
+
+<section class="bloco" style="padding-top:0"><div class="wrap">
+  <h2>Do almoço ao jantar</h2>
+  <p class="intro">O churrasco sai da brasa direto para a mesa, e o buffet acompanha o dia todo.</p>
+  <div class="periodos">
+    <article class="periodo">
+      <img src="img/buffet-prato.webp" width="640" height="480" loading="lazy" alt="Prato montado no buffet, com saladas, fritas e carnes">
+      <div><h3>No almoço</h3><p>Buffet por quilo com saladas fresquinhas, pratos quentes e opções japonesas, e os cortes servidos na mesa no ponto que você pedir.</p></div>
+    </article>
+    <article class="periodo">
+      <img src="img/pizza-doce.webp" width="640" height="480" loading="lazy" alt="Pizza doce coberta de confeitos coloridos">
+      <div><h3>À noite</h3><p>No Shopping Butantã, rodízio de pizza a partir das 18h, com mais de 40 sabores salgados e doces saindo a noite toda. No Max, o jantar abre de terça a sábado.</p></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="bloco casa" id="casa"><div class="wrap">
+  <h2>Os clássicos da casa</h2>
+  <p class="intro">Alguns pratos que os clientes antigos já conhecem e que valem o pedido.</p>
+  <div class="pratos">
+    <article class="prato"><img src="img/espeto-fraldinha.webp" width="720" height="540" loading="lazy" alt="Fraldinha sendo fatiada no espeto"><div><h3>Fraldinha e baby beef</h3><p>Os cortes preferidos da equipe, servidos direto à mesa.</p></div></article>
+    <article class="prato"><img src="img/parmegiana.webp" width="720" height="540" loading="lazy" alt="Parmegiana de carne com arroz e fritas"><div><h3>Parmegiana de carne</h3><p>Um clássico do cardápio, com finalização caprichada, arroz e fritas.</p></div></article>
+  </div>
+  <div class="extras">
+    <article class="prato sem-foto"><div><h3>Panceta com goiabada e paçoca</h3><p>O contraste do salgado com o doce que virou uma das escolhas mais pedidas.</p></div></article>
+    <article class="prato sem-foto"><div><h3>Sushi de gaúcho</h3><p>A especialidade que junta o buffet japonês com os cortes selecionados da casa.</p></div></article>
+    <article class="prato sem-foto"><div><h3>Frango frito crocante</h3><p>Um dos extras que surpreendem quem vem pelo churrasco.</p><span class="so">Shopping Butantã</span></div></article>
+    <article class="prato sem-foto"><div><h3>Tilápia na panko</h3><p>Fora do cardápio: peça e a cozinha faz na hora, crocante por fora e macia por dentro.</p></div></article>
+  </div>
+</div></section>
+
+<section class="bloco historia"><div class="wrap">
+  <div>
+    <h2>Uma família desde 1987</h2>
+    <p>O Poncho Verde foi fundado pelo Seu Milton, que até hoje acompanha a rotina da casa ao lado dos sócios e da equipe. Muita coisa mudou de lá para cá, mas o jeito de receber continua o mesmo, e tem cliente que vem há 20, 30 anos.</p>
+    <p>Para confraternizações e aniversários, a unidade Max tem um deck no meio do verde e um salão exclusivo. As duas casas recebem grupos e empresas: fale com a equipe pelo WhatsApp.</p>
+    <div class="linha-tempo">
+      <div><b>1987</b><span>abertura da primeira casa</span></div>
+      <div><b>2</b><span>unidades no Butantã</span></div>
+      <div><b>40+</b><span>sabores no rodízio de pizza</span></div>
+    </div>
+  </div>
+  <img src="img/fatiando.webp" width="720" height="540" loading="lazy" alt="Carne ao ponto sendo fatiada direto do espeto">
+</div></section>
+
+<section class="bloco" style="padding-bottom:0"><div class="wrap">
+  <div class="galeria">
+    <img src="img/carnes-fatiadas.webp" width="640" height="480" loading="lazy" alt="Carnes fatiadas na grelha">
+    <img src="img/espeto-fraldinha.webp" width="720" height="540" loading="lazy" alt="Churrasqueiro fatiando a carne no espeto">
+    <img src="img/linguica.webp" width="720" height="540" loading="lazy" alt="Linguiças no espeto">
+    <img src="img/carne-no-espeto.webp" width="720" height="540" loading="lazy" alt="Peça de carne assada no espeto">
+    <img src="img/assado-no-espeto.webp" width="720" height="540" loading="lazy" alt="Peça dourada assando no espeto">
+    <img src="img/picanha-no-espeto.webp" width="720" height="540" loading="lazy" alt="Corte ao ponto sendo fatiado no espeto">
+    <img src="img/buffet-prato.webp" width="640" height="480" loading="lazy" alt="Prato do buffet com saladas e carnes">
+    <img src="img/servindo-churrasco.webp" width="720" height="540" loading="lazy" alt="Carne servida no prato, na bancada da brasa">
+  </div>
+</div></section>
+
+<section class="bloco reserva" id="reserva" style="margin-top:84px"><div class="wrap">
+  <div>
+    <h2>Reserve sua mesa</h2>
+    <p class="intro">Preencha ao lado e a mensagem sai pronta para o WhatsApp da unidade.</p>
+    <ul>
+      <li>Aniversários, famílias e grupos</li>
+      <li>Confraternização de empresa, com condições especiais</li>
+      <li>Delivery também pelo WhatsApp de cada unidade</li>
+    </ul>
+  </div>
+  <form id="form">
+    <label>Unidade<select id="r-unidade"></select></label>
+    <label>Seu nome<input id="r-nome" required autocomplete="name"></label>
+    <div class="linha2">
+      <label>Dia<input id="r-dia" type="date" required></label>
+      <label>Horário<input id="r-hora" type="time" required value="12:30" step="900"></label>
+    </div>
+    <div class="linha2">
+      <label>Pessoas<input id="r-qtd" type="number" min="1" max="200" value="2" required></label>
+      <label>Ocasião<select id="r-ocasiao"><option>Almoço ou jantar</option><option>Aniversário</option><option>Confraternização</option><option>Reunião de empresa</option></select></label>
+    </div>
+    <button class="btn btn-verde" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Enviar reserva pelo WhatsApp</button>
+  </form>
+</div></section>
+
+<section class="bloco" id="unidades"><div class="wrap">
+  <h2>Nossas unidades</h2>
+  <p class="intro">As duas ficam no Butantã, com estacionamento.</p>
+  <div class="unidades" id="cards"></div>
+  <div class="mapa"><iframe id="mapa" title="Mapa do Poncho Verde" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Poncho Verde</b> Churrascaria · <a href="https://www.instagram.com/ponchoverde_/" target="_blank" rel="noopener">@ponchoverde_</a></span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-fogo" href="#reserva">Reservar</a>
+  <a class="btn btn-verde" data-whats href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+// Dados dos destaques "Valores", "Horários" e "Endereços" do Instagram (nov/2026)
+const UNIDADES = {
+  butanta: {
+    nome: "Shopping Butantã", curto: "Butantã",
+    endereco: "Av. Prof. Francisco Morato, 2718, piso L1, lojas 46/47 – Shopping Butantã, São Paulo – SP",
+    mapa: "Poncho Verde, Av. Prof. Francisco Morato, 2718, São Paulo",
+    whats: "5511992826998", whatsTxt: "(11) 99282-6998",
+    precos: [
+      { t: "Buffet por quilo", v: "124,90", u: "/kg", p: "segunda a sexta" },
+      { t: "Buffet por quilo", v: "127,90", u: "/kg", p: "fins de semana e feriados" },
+      { t: "Rodízio de pizza", v: "62,90", u: "", p: "todos os dias, a partir das 18h", verde: true },
+    ],
+    nota: "Estacionamento do Shopping Butantã. Também no iFood.",
+    // [dias 0=dom..6=sáb, faixas]
+    horario: [[[0,1,2,3,4,5,6],[["11:00","22:00"]]]],
+    horarioTxt: [["Segunda a domingo","11h–22h"]],
+  },
+  max: {
+    nome: "Max Butantã", curto: "Max",
+    endereco: "Dentro do estacionamento do Max Atacadista – R. Carlos Lisdegno Carlucci, 519, Jardim Peri Peri, São Paulo – SP",
+    mapa: "Rua Carlos Lisdegno Carlucci, 519, São Paulo",
+    whats: "5511994955975", whatsTxt: "(11) 99495-5975",
+    precos: [
+      { t: "Buffet por quilo", v: "109,90", u: "/kg", p: "segunda a sexta" },
+      { t: "À vontade", v: "69,90", u: "", p: "segunda a sexta", verde: true },
+      { t: "À vontade", v: "81,90", u: "", p: "fins de semana e feriados", verde: true },
+    ],
+    nota: "Deck ao ar livre e salão exclusivo para aniversários e reuniões.",
+    horario: [[[1],[["11:00","15:00"]]], [[2,3,4],[["11:00","15:00"],["18:00","22:00"]]], [[5,6],[["11:00","22:00"]]], [[0],[["11:00","16:00"]]]],
+    horarioTxt: [["Segunda","11h–15h"],["Terça a quinta","11h–15h e 18h–22h"],["Sexta e sábado","11h–22h"],["Domingo","11h–16h"]],
+  },
+};
+
+let unidade = "butanta";
+const icoWhats = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>';
+
+function aberto(u, agora = new Date()) {
+  // horário de São Paulo, sem depender do fuso de quem abre a página
+  const sp = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  const min = sp.getHours() * 60 + sp.getMinutes(), m = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  return u.horario.some(([dias, faixas]) => dias.includes(sp.getDay()) && faixas.some(([a, b]) => min >= m(a) && min < m(b)));
+}
+
+function escolher(k) {
+  unidade = k; const u = UNIDADES[k];
+  try { localStorage.setItem("poncho-unidade", k); } catch {}
+  document.querySelectorAll(".troca button").forEach(b => b.setAttribute("aria-pressed", b.dataset.u === k));
+  document.getElementById("quadro").innerHTML = u.precos.map(p => `<div class="preco${p.verde ? " verde" : ""}"><h3>${p.t}</h3><strong>R$ ${p.v}<small>${p.u}</small></strong><p>${p.p}</p></div>`).join("");
+  document.getElementById("nota-precos").textContent = u.nota;
+  document.getElementById("cards").innerHTML = Object.entries(UNIDADES).map(([c, x]) => `
+    <article class="unidade${c === k ? " ativa" : ""}">
+      <h3>${x.nome}</h3>
+      <address>${x.endereco}</address>
+      <p class="status ${aberto(x) ? "on" : ""}">${aberto(x) ? "Aberto agora" : "Fechado agora"}</p>
+      <dl class="horas">${x.horarioTxt.map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join("")}</dl>
+      <div class="acoes">
+        <a class="btn btn-verde" href="https://wa.me/${x.whats}" target="_blank" rel="noopener">${icoWhats}${x.whatsTxt}</a>
+        ${c === k ? "" : `<button type="button" class="btn btn-linha" data-ver="${c}">Ver preços daqui</button>`}
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("[data-ver]").forEach(b => b.addEventListener("click", () => { escolher(b.dataset.ver); document.getElementById("precos").scrollIntoView(); }));
+  const mapa = document.getElementById("mapa");
+  mapa.src = "https://maps.google.com/maps?q=" + encodeURIComponent(u.mapa) + "&z=16&output=embed";
+  mapa.title = "Mapa do Poncho Verde " + u.nome;
+  document.querySelectorAll("[data-whats]").forEach(a => a.href = "https://wa.me/" + u.whats);
+  document.getElementById("r-unidade").value = k;
+}
+
+const sel = document.getElementById("r-unidade");
+sel.innerHTML = Object.entries(UNIDADES).map(([k, u]) => `<option value="${k}">${u.nome}</option>`).join("");
+sel.addEventListener("change", () => escolher(sel.value));
+document.querySelectorAll(".troca button").forEach(b => b.addEventListener("click", () => escolher(b.dataset.u)));
+
+const dia = document.getElementById("r-dia");
+const hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+dia.min = hoje; dia.value = hoje;
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const u = UNIDADES[sel.value], [a, m, d] = dia.value.split("-");
+  const oc = document.getElementById("r-ocasiao").value;
+  const msg = `Olá! Quero reservar uma mesa no Poncho Verde ${u.nome}.\nNome: ${document.getElementById("r-nome").value}\nDia: ${d}/${m}/${a} às ${document.getElementById("r-hora").value}\nPessoas: ${document.getElementById("r-qtd").value}` + (oc !== "Almoço ou jantar" ? `\nOcasião: ${oc}` : "");
+  window.open("https://wa.me/" + u.whats + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+let inicial = new URLSearchParams(location.search).get("unidade");
+if (!UNIDADES[inicial]) { try { inicial = localStorage.getItem("poncho-unidade"); } catch {} }
+escolher(UNIDADES[inicial] ? inicial : "butanta");
+</script>
+</body>
+</html>
