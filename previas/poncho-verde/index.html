@@ -272,7 +272,7 @@ footer b{color:#fff}
     <label>Seu nome<input id="r-nome" required autocomplete="name"></label>
     <div class="linha2">
       <label>Dia<input id="r-dia" type="date" required></label>
-      <label>Horário<input id="r-hora" type="time" required value="12:30" step="900"></label>
+      <label>Horário<select id="r-hora" required></select></label>
     </div>
     <div class="linha2">
       <label>Pessoas<input id="r-qtd" type="number" min="1" max="200" value="2" required></label>
@@ -367,6 +367,7 @@ function escolher(k) {
   mapa.title = "Mapa do Poncho Verde " + u.nome;
   document.querySelectorAll("[data-whats]").forEach(a => a.href = "https://wa.me/" + u.whats);
   document.getElementById("r-unidade").value = k;
+  if (typeof montarHoras === "function" && document.getElementById("r-dia").value) montarHoras();
 }
 
 const sel = document.getElementById("r-unidade");
@@ -377,18 +378,48 @@ document.querySelectorAll(".troca button").forEach(b => b.addEventListener("clic
 const dia = document.getElementById("r-dia");
 const hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 dia.min = hoje; dia.value = hoje;
+const hora = document.getElementById("r-hora");
+
+// Horários de reserva: de 30 em 30 min dentro do funcionamento da unidade escolhida,
+// até meia hora antes de fechar. Se o dia for hoje, some com os horários que já passaram.
+function montarHoras() {
+  if (!dia.value) return;
+  const u = UNIDADES[sel.value], antes = hora.value;
+  const [a, m, d] = dia.value.split("-").map(Number);
+  const semana = new Date(a, m - 1, d).getDay();
+  const sp = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  const ehHoje = sp.getFullYear() === a && sp.getMonth() === m - 1 && sp.getDate() === d;
+  const agora = sp.getHours() * 60 + sp.getMinutes();
+  const min = t => +t.slice(0, 2) * 60 + +t.slice(3), hhmm = x => `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
+  const horas = [];
+  u.horario.filter(([dias]) => dias.includes(semana)).forEach(([, faixas]) => faixas.forEach(([ab, fe]) => {
+    for (let x = min(ab); x <= min(fe) - 30; x += 30) if (!ehHoje || x > agora) horas.push(hhmm(x));
+  }));
+  hora.innerHTML = horas.length
+    ? horas.map(h => `<option>${h}</option>`).join("")
+    : `<option value="">${ehHoje ? "Sem horários hoje" : "Fechado neste dia"}</option>`;
+  hora.disabled = !horas.length;
+  if (horas.includes(antes)) hora.value = antes;
+}
+dia.addEventListener("change", montarHoras);
 
 document.getElementById("form").addEventListener("submit", e => {
   e.preventDefault();
+  if (!hora.value) { hora.focus(); return; }
   const u = UNIDADES[sel.value], [a, m, d] = dia.value.split("-");
   const oc = document.getElementById("r-ocasiao").value;
-  const msg = `Olá! Quero reservar uma mesa no Poncho Verde ${u.nome}.\nNome: ${document.getElementById("r-nome").value}\nDia: ${d}/${m}/${a} às ${document.getElementById("r-hora").value}\nPessoas: ${document.getElementById("r-qtd").value}` + (oc !== "Almoço ou jantar" ? `\nOcasião: ${oc}` : "");
+  const msg = `Olá! Quero reservar uma mesa no Poncho Verde ${u.nome}.\nNome: ${document.getElementById("r-nome").value}\nDia: ${d}/${m}/${a} às ${hora.value}\nPessoas: ${document.getElementById("r-qtd").value}` + (oc !== "Almoço ou jantar" ? `\nOcasião: ${oc}` : "");
   window.open("https://wa.me/" + u.whats + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
 });
 
 let inicial = new URLSearchParams(location.search).get("unidade");
 if (!UNIDADES[inicial]) { try { inicial = localStorage.getItem("poncho-unidade"); } catch {} }
 escolher(UNIDADES[inicial] ? inicial : "butanta");
+// Se hoje não sobra horário, o formulário já abre no dia seguinte
+if (hora.disabled && dia.value === hoje) {
+  const amanha = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4 + 864e5).toISOString().slice(0, 10);
+  dia.value = amanha; montarHoras();
+}
 </script>
 </body>
 </html>
