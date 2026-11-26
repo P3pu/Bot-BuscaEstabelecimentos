@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS leads (
   nicho         TEXT NOT NULL,
   bairro        TEXT NOT NULL,
   empresa       TEXT NOT NULL,
-  situacao      INTEGER NOT NULL,          -- 0 = sem site, 1 = só rede social/link
+  situacao      INTEGER NOT NULL,          -- 0 = sem site, 1 = só rede social/link, 2 = já tem site (lead manual)
   link_atual    TEXT NOT NULL DEFAULT '',
   telefone      TEXT NOT NULL DEFAULT '',
   whatsapp      TEXT NOT NULL DEFAULT '',  -- número no formato 55DDXXXXXXXXX, ou vazio

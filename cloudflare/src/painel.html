@@ -130,7 +130,7 @@ mark{background:var(--hl);color:inherit;border-radius:2px;padding:0 1px}
 [aria-expanded="true"] .chev{transform:rotate(180deg)}
 .dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .pill{font-size:.72rem;font-weight:600;border-radius:99px;padding:1px 8px;border:1px solid currentColor}
-.pill.s0{color:var(--s0)} .pill.s1{color:var(--muted)}
+.pill.s0{color:var(--s0)} .pill.s1,.pill.s2{color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
 .btn{font:inherit;font-size:.82rem;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .btn:hover{border-color:var(--accent)}
@@ -390,7 +390,7 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
       <div class="fmore" id="fmore">
       <select id="fNicho" aria-label="Nicho"><option value="">Todos os nichos</option></select>
       <select id="fBairro" aria-label="Bairro"><option value="">Todos os bairros</option></select>
-      <select id="fSit" aria-label="Situação"><option value="">Sem site e só rede</option><option value="0">Só sem site</option><option value="1">Só rede social</option></select>
+      <select id="fSit" aria-label="Situação"><option value="">Sem site e só rede</option><option value="0">Só sem site</option><option value="1">Só rede social</option><option value="2">Já tem site</option></select>
       <select id="fStatus" aria-label="Status"><option value="">Qualquer status</option></select>
       <select id="fSort" aria-label="Ordenar"><option value="p">Prioridade de contato</option><option value="a">Mais avaliações</option><option value="r">Melhor nota</option><option value="u">Atualizados por último</option></select>
       <label class="chk"><input type="checkbox" id="fWa"> Só com WhatsApp</label>
@@ -502,7 +502,8 @@ function renderSummary(){
   const nb=new Set(LEADS.map(l=>l.b)).size;
   $("signFoot").textContent=`${fmt(T)} leads em ${fmt(nb)} bairro${nb===1?"":"s"}`;
   const s0=LEADS.filter(l=>l.s===0).length;
-  $("kTotalSub").textContent=`${fmt(s0)} sem site · ${fmt(T-s0)} só rede social`;
+  const s2=LEADS.filter(l=>l.s===2).length;
+  $("kTotalSub").textContent=`${fmt(s0)} sem site · ${fmt(T-s0-s2)} só rede social`+(s2?` · ${fmt(s2)} já com site`:"");
   $("kWa").textContent=fmt(wa); $("kWaSub").textContent=`${Math.round(wa/T*100)}% têm celular`;
   $("kCont").textContent=fmt(cont); $("kContSub").textContent=`${Math.round(cont/T*100)}% da lista · ${fmt(counts.novo)} na fila`;
   $("kWin").textContent=fmt(win); $("kWinSub").textContent=`${fmt(counts.fechado)} fechados · ${fmt(counts.respondeu)} aguardando`;
@@ -555,7 +556,7 @@ function leadHTML(l){
       </div>
       <div class="meta">
         <span class="placa">${esc(l.b)}</span><span>${esc(l.n)}</span>
-        <span class="pill s${l.s}">${l.s===0?"sem site":"só rede social"}</span>
+        <span class="pill s${l.s}">${l.s===0?"sem site":l.s===2?"já tem site":"só rede social"}</span>
         ${l.w?"":`<span>sem WhatsApp</span>`}
         ${fe==="pendente"?`<span class="fupill">sem resposta há ${diasDesde(x.ce)} dias</span>`:""}
         ${fe==="enviado"?`<span class="fudone">acompanhamento enviado em ${new Date(x.fu).toLocaleDateString("pt-BR")}</span>`:""}
@@ -594,7 +595,7 @@ function chipsAtivos(){
   const c=[];
   if(F.q.trim())c.push(["q",`“${F.q.trim()}”`]);
   if(F.n)c.push(["n",F.n]);if(F.b)c.push(["b",F.b]);if(F.st&&(GRUPOS[F.st]||SL[F.st]))c.push(["st",(GRUPOS[F.st]||SL[F.st]).l]);
-  if(F.s!=="")c.push(["s",F.s==="0"?"sem site":"só rede social"]);if(F.wa)c.push(["wa","com WhatsApp"]);
+  if(F.s!=="")c.push(["s",F.s==="0"?"sem site":F.s==="2"?"já tem site":"só rede social"]);if(F.wa)c.push(["wa","com WhatsApp"]);
   if(F.fu)c.push(["fu","acompanhamento pendente"]);if(F.pp)c.push(["pp","com prévia feita"]);
   return c;
 }
