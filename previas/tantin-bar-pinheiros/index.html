@@ -146,6 +146,31 @@ footer{background:var(--preto);color:#cfc6c3;padding:36px 0 110px;font-size:.9re
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 footer .marca{width:110px}
 
+/* Playlist da casa: player flutuante. Navegadores não deixam som tocar sozinho ao abrir a página,
+   então ele aparece na entrada e começa no primeiro toque. */
+.som{position:fixed;right:20px;bottom:20px;z-index:31;width:min(340px,calc(100vw - 32px));font-family:inherit}
+.som-btn{display:flex;align-items:center;gap:12px;width:100%;border:3px solid var(--preto);background:var(--mostarda);color:var(--preto);
+  box-shadow:5px 5px 0 var(--preto);padding:8px 14px 8px 8px;cursor:pointer;font:inherit;text-align:left;transition:transform .15s}
+.som-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--preto)}
+.som-btn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--preto)}
+.disco{width:44px;height:44px;border-radius:50%;flex:none;position:relative;
+  background:radial-gradient(circle,var(--vermelho) 0 9px,var(--preto) 10px 13px,#2a2222 14px 15px,var(--preto) 16px 18px,#2a2222 19px 20px,var(--preto) 21px)}
+.disco::after{content:"";position:absolute;inset:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--creme)}
+.som.tocando .disco{animation:girar 2.4s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+.som-btn b{display:block;font:400 1.15rem/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.som-btn small{display:block;font-size:.82rem;margin-top:3px}
+.som-player{display:none;margin-top:10px;border:3px solid var(--preto);box-shadow:5px 5px 0 var(--preto);background:var(--preto)}
+.som.aberto .som-player{display:block}
+.som-player iframe{display:block;width:100%;height:152px;border:0}
+.som-fechar{position:absolute;top:-12px;left:-10px;width:28px;height:28px;border-radius:50%;border:2px solid var(--preto);background:var(--creme);
+  color:var(--preto);font-weight:700;cursor:pointer;display:none;line-height:1}
+.som.aberto .som-fechar{display:block}
+.som.recolhido .som-btn small{display:none}
+.som.recolhido{width:auto}
+.som.recolhido .som-btn{width:auto}
+@media (max-width:880px){.som{bottom:84px;right:12px}.som:not(.aberto){width:auto}.som:not(.aberto) .som-btn{width:auto}.som-btn small{display:none}}
+
 .barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
 .barra .btn{flex:1;padding:14px 10px}
 
@@ -292,6 +317,15 @@ footer .marca{width:110px}
   <span>Prévia de site feita por Pedro</span>
 </div></footer>
 
+<div class="som" id="som">
+  <button class="som-fechar" type="button" aria-label="Fechar player">×</button>
+  <button class="som-btn" type="button" aria-expanded="false" aria-controls="som-player">
+    <span class="disco" aria-hidden="true"></span>
+    <span><b>Som do Tantin</b><small>Toque para ouvir a playlist da casa</small></span>
+  </button>
+  <div class="som-player" id="som-player"></div>
+</div>
+
 <div class="barra">
   <a class="btn btn-verde" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar</a>
   <a class="btn btn-mostarda" href="#cardapio">Cardápio</a>
@@ -423,6 +457,49 @@ mostrar(atual);
 const hoje = new Date().getDay();
 const li = document.querySelector(`#dias li[data-dia="${hoje}"]`);
 if (li) { li.classList.add("hoje"); li.querySelector(".dia").insertAdjacentHTML("beforeend", "<small>Hoje</small>"); }
+
+// Playlist da casa no Spotify. O player só carrega no primeiro toque (o navegador
+// não deixa tocar som sem um clique) e, com a API do embed, já começa a tocar.
+(() => {
+  const PLAYLIST = "spotify:playlist:72z17YemwepPl2S5T13FI1";
+  const som = document.getElementById("som");
+  const btn = som.querySelector(".som-btn");
+  const caixa = document.getElementById("som-player");
+  let controle = null, carregando = false;
+
+  function abrir(aberto) {
+    som.classList.toggle("aberto", aberto);
+    som.classList.toggle("recolhido", !aberto && controle !== null);
+    btn.setAttribute("aria-expanded", aberto);
+  }
+
+  function carregar() {
+    carregando = true;
+    window.onSpotifyIframeApiReady = (API) => {
+      const alvo = document.createElement("div");
+      caixa.appendChild(alvo);
+      API.createController(alvo, { uri: PLAYLIST, width: "100%", height: 152, theme: "dark" }, (c) => {
+        controle = c;
+        c.addListener("ready", () => c.play());
+        c.addListener("playback_update", (e) => som.classList.toggle("tocando", !e.data.isPaused));
+      });
+    };
+    const s = document.createElement("script");
+    s.src = "https://open.spotify.com/embed/iframe-api/v1";
+    s.async = true;
+    s.onerror = () => { // sem a API: player comum, a pessoa aperta o play dentro dele
+      caixa.innerHTML = '<iframe src="https://open.spotify.com/embed/playlist/72z17YemwepPl2S5T13FI1?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Playlist do Tantin no Spotify"></iframe>';
+      controle = {};
+    };
+    document.head.appendChild(s);
+  }
+
+  btn.addEventListener("click", () => {
+    if (!carregando) carregar();
+    abrir(!som.classList.contains("aberto"));
+  });
+  som.querySelector(".som-fechar").addEventListener("click", () => abrir(false));
+})();
 </script>
 </body>
 </html>
