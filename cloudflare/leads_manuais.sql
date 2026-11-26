@@ -1,5 +1,5 @@
 -- Leads cadastrados à mão (não vieram da busca no Google Maps).
--- Rodar: npx wrangler d1 execute prospeccao --remote --file cloudflare/leads_manuais.sql
+-- Rodar (de dentro de cloudflare/): npx wrangler d1 execute prospeccao --remote --config ../wrangler.toml --file leads_manuais.sql
 -- INSERT OR IGNORE: rodar de novo não apaga status nem observações.
 INSERT OR IGNORE INTO leads (id, nicho, bairro, empresa, situacao, link_atual, telefone, whatsapp,
                              nota, avaliacoes, endereco, google_maps, mensagem, criado_em, obs)
