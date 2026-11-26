@@ -146,6 +146,46 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wra
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px;background:var(--noite);box-shadow:0 -8px 20px rgba(0,0,0,.2)}
 .barra a{flex:1}
 
+/* ===== Sinalização de obra: bordas grossas, sombra dura deslocada, títulos pesados em caixa alta,
+   botões que afundam no clique e fita listrada laranja/azul. Cores continuam as da Essencial. ===== */
+:root{--sombra:var(--noite)}
+.hero,.topo,.obra,.barra,.serv.pragas,.regiao,footer.rodape{--sombra:#000}
+h1,h2,h3{text-transform:uppercase;font-stretch:62%;font-weight:900;letter-spacing:.005em;line-height:.98}
+.topo{border-bottom:4px solid var(--laranja)}
+.btn{border:3px solid var(--sombra);border-radius:4px;box-shadow:4px 4px 0 var(--sombra);text-transform:uppercase;
+  font-stretch:82%;font-weight:850;letter-spacing:.02em;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sombra)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sombra)}
+.btn.sec{border-width:3px}
+.plantao{background:var(--laranja);color:#000;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:6px 12px;
+  text-transform:uppercase;font-stretch:80%;font-weight:850;letter-spacing:.03em}
+.plantao i{background:#000;box-shadow:0 0 0 0 rgba(0,0,0,.6);animation-name:pulso-preto}
+@keyframes pulso-preto{70%{box-shadow:0 0 0 8px rgba(0,0,0,0)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+.hero h1{font-stretch:62%}
+.hero::after{border-radius:0;transform:rotate(18deg);border:none;width:640px;height:90px;top:40px;right:-160px;opacity:.16;
+  background:repeating-linear-gradient(-45deg,var(--laranja) 0 26px,transparent 26px 52px)}
+.fita{height:22px;border-block:3px solid var(--noite);
+  background:repeating-linear-gradient(-45deg,var(--laranja) 0 20px,var(--noite) 20px 40px)}
+.pedido{border-radius:4px;border:3px solid #000;box-shadow:10px 10px 0 var(--laranja)}
+.chips span{border:2px solid var(--noite);border-radius:4px}
+.chips input:hover+span{border-color:var(--noite);background:#e6ecf4}
+.chips input:checked+span{background:var(--noite);color:#fff;box-shadow:3px 3px 0 var(--laranja)}
+.pedido input[type=text]{border:2px solid var(--noite);border-radius:4px}
+.pedido input[type=text]:focus{box-shadow:3px 3px 0 var(--laranja)}
+.balao{border:2px solid #8cc76a;border-radius:4px 4px 4px 0}
+.serv{border:3px solid var(--noite);border-radius:4px;box-shadow:7px 7px 0 var(--noite)}
+.serv img{border-bottom:3px solid var(--noite)}
+.serv.pragas{box-shadow:7px 7px 0 var(--laranja)}
+.etapas li{border-top-width:6px}
+.etapas li::before{font-size:3.8rem}
+.obra figure img{border-radius:0;border:3px solid #000;box-shadow:6px 6px 0 var(--laranja)}
+.obra blockquote{border-radius:4px;border:3px solid #000;box-shadow:6px 6px 0 #000}
+.dep{border:3px solid var(--noite);border-radius:4px;box-shadow:5px 5px 0 var(--noite)}
+.clientes{border-radius:4px;border:3px dashed var(--noite);background:transparent}
+.regiao{border-radius:4px;border:3px solid #000;box-shadow:7px 7px 0 var(--laranja)}
+.barra{border-top:4px solid var(--laranja)}
+.barra .btn.sec{color:var(--noite)}
+
 @media (max-width:900px){
   .hero .wrap,.contato .wrap{grid-template-columns:1fr}
   .serv-grid{grid-template-columns:1fr 1fr}
@@ -242,6 +282,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wra
     </form>
   </div>
 </section>
+<div class="fita" aria-hidden="true"></div>
 
 <section class="servicos" id="servicos">
   <div class="wrap">
@@ -322,6 +363,7 @@ footer.rodape .wrap{display:flex;justify-content:space-between;gap:16px;flex-wra
     </div>
   </div>
 </section>
+<div class="fita" aria-hidden="true"></div>
 
 <section class="depoimentos">
   <div class="wrap">
