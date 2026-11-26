@@ -169,7 +169,18 @@ footer .marca{width:110px}
 .som.recolhido .som-btn small{display:none}
 .som.recolhido{width:auto}
 .som.recolhido .som-btn{width:auto}
-@media (max-width:880px){.som{bottom:84px;right:12px}.som:not(.aberto){width:auto}.som:not(.aberto) .som-btn{width:auto}.som-btn small{display:none}}
+@media (max-width:880px){
+  /* no celular o player fica no cabeçalho, ao lado do logo, e abre logo abaixo dele */
+  .som{position:static;width:auto}
+  .som-btn{width:auto;padding:4px 10px 4px 4px;gap:8px;box-shadow:3px 3px 0 var(--preto)}
+  .som-btn:hover{transform:none;box-shadow:3px 3px 0 var(--preto)}
+  .disco{width:34px;height:34px;background:radial-gradient(circle,var(--vermelho) 0 7px,var(--preto) 8px 10px,#2a2222 11px 12px,var(--preto) 13px)}
+  .som-btn b{font-size:1rem}
+  .som-btn small{display:none}
+  .som-player{position:absolute;left:12px;right:12px;top:calc(100% + 8px);margin:0}
+  .som-fechar{top:auto;left:auto;right:16px;bottom:auto;position:absolute;margin-top:-14px}
+  .som.aberto .som-fechar{top:calc(100% + 2px)}
+}
 
 .barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
 .barra .btn{flex:1;padding:14px 10px}
@@ -203,6 +214,14 @@ footer .marca{width:110px}
     <a href="#cardapio">Cardápio</a><a href="#almoco">Almoço</a><a href="#reservas">Reservas</a><a href="#local">Como chegar</a>
   </nav>
   <a class="btn btn-verde" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar mesa</a>
+  <div class="som" id="som">
+    <button class="som-fechar" type="button" aria-label="Fechar player">×</button>
+    <button class="som-btn" type="button" aria-expanded="false" aria-controls="som-player">
+      <span class="disco" aria-hidden="true"></span>
+      <span><b>Som do Tantin</b><small>Toque para ouvir a playlist da casa</small></span>
+    </button>
+    <div class="som-player" id="som-player"></div>
+  </div>
 </div></header>
 
 <main id="topo">
@@ -317,14 +336,6 @@ footer .marca{width:110px}
   <span>Prévia de site feita por Pedro</span>
 </div></footer>
 
-<div class="som" id="som">
-  <button class="som-fechar" type="button" aria-label="Fechar player">×</button>
-  <button class="som-btn" type="button" aria-expanded="false" aria-controls="som-player">
-    <span class="disco" aria-hidden="true"></span>
-    <span><b>Som do Tantin</b><small>Toque para ouvir a playlist da casa</small></span>
-  </button>
-  <div class="som-player" id="som-player"></div>
-</div>
 
 <div class="barra">
   <a class="btn btn-verde" href="https://reservation.getin.app/J1bpNBkO" target="_blank" rel="noopener">Reservar</a>
