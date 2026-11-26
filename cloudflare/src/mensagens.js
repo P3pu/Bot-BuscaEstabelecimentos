@@ -10,6 +10,8 @@
 //
 // A variante E não entra no sorteio: vai só para leads com prévia feita à mão
 // montada a partir do cardápio em PDF deles (cardapioPdf em PREVIAS_PROPRIAS).
+// A variante F também fica fora do sorteio: vai para quem já tem site
+// (jaTemSite em PREVIAS_PROPRIAS) e recebe a prévia de uma versão nova.
 
 export const VARIANTES = {
   A: "Elogio + benefício do nicho + pergunta",
@@ -17,6 +19,7 @@ export const VARIANTES = {
   C: "Reputação + o que falta + saída educada",
   D: "Já manda o link da prévia com o nome da empresa",
   E: "Cardápio em PDF virou site (só leads com prévia feita à mão)",
+  F: "Já tem site: prévia de uma versão nova (só leads com jaTemSite)",
 };
 // Letras sorteadas entre os leads comuns. Adicione aqui só variantes de teste A/B.
 const SORTEIO = ["A", "B", "C", "D"];
@@ -57,6 +60,11 @@ const NICHOS = {
     plural: "lanchonetes",
     dor: "cardápio online e pedido direto pelo WhatsApp, sem pagar taxa de aplicativo",
     curta: "um cardápio online com pedido pelo WhatsApp, sem taxa de app",
+  },
+  "desentupidora": {
+    plural: "empresas de serviço",
+    dor: "pedido de orçamento que já chega pronto no WhatsApp, com o problema e o endereço",
+    curta: "uma página com pedido de orçamento pelo WhatsApp",
   },
   "padaria": {
     plural: "padarias",
@@ -115,6 +123,13 @@ export function mensagemPara(env, lead, variante, link) {
       `O que acharam? Se não for o momento, é só me avisar.`;
   }
 
+  if (variante === "F") {
+    return `Olá, ${nome}! Meu nome é ${eu} e faço sites para ${n.plural} em São Paulo. ` +
+      `Vi que vocês já têm site e montei uma prévia de uma versão nova, mais direta no celular, ` +
+      `com ${n.dor}: ${link} ` +
+      `O que acharam? Se não for o momento, é só me avisar.`;
+  }
+
   if (variante === "D") {
     const achado = semSite
       ? "quem procura vocês no Google não encontra um site"
@@ -160,6 +175,10 @@ export function acompanhamentoPara(env, lead, link, variante) {
   if (variante === "E") {
     return `Oi, ${nomeLimpo(lead.empresa)}! Só passando para saber se viram a prévia do site. ` +
       `O cardápio que hoje está em PDF já aparece inteiro na página, fácil de ler no celular: ${link} ` +
+      `Se não for o momento, sem problema, é só me avisar 🙂`;
+  }
+  if (variante === "F") {
+    return `Oi, ${nomeLimpo(lead.empresa)}! Só passando para saber se viram a prévia da nova versão do site: ${link} ` +
       `Se não for o momento, sem problema, é só me avisar 🙂`;
   }
   return `Oi, ${nomeLimpo(lead.empresa)}! Só passando para saber se viram minha mensagem sobre o site. ` +

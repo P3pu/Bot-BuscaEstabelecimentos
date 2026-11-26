@@ -72,6 +72,7 @@ export function nichoPorSlug(slug) {
 //   pasta:       nome da pasta em previas/
 //   cardapioPdf: true se a prévia foi montada a partir do cardápio em PDF do lead;
 //                ele passa a receber a mensagem E (ver mensagens.js)
+//   jaTemSite:   true se o lead já tem site e a prévia é uma versão nova; recebe a mensagem F
 export const PREVIAS_PROPRIAS = {
   "13744464837021591671": { pasta: "croma-burguers-itaquera", cardapioPdf: true }, // Croma Burguers Itaquera
   "4673954353754659111": { pasta: "santo-mar-tatuape", cardapioPdf: true },     // Santo Mar Tatuapé
@@ -82,6 +83,7 @@ export const PREVIAS_PROPRIAS = {
   "2000969507710491519": { pasta: "morada-dos-paes" },                          // Morada dos Pães Butantã (feita do Instagram, sem PDF)
   "17526257169363603809": { pasta: "poncho-verde" },                            // Poncho Verde (Shopping Butantã e Max), feita do Instagram
   "18269423644066878546": { pasta: "la-crosta-forneria", cardapioPdf: true },   // La Crosta Forneria (Pompeia e Água Fria)
+  "essencial-sp": { pasta: "grupo-essencial", jaTemSite: true },                // Grupo Essencial (Embu das Artes), lead manual, sem cid do Google
 };
 
 export function linkPrevia(base, lead) {

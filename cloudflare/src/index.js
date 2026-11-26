@@ -320,17 +320,25 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
 });
 
-// Leads com prévia montada do cardápio em PDF recebem a mensagem E; os outros entram no sorteio.
-const varianteInicial = (id) => (PREVIAS_PROPRIAS[id]?.cardapioPdf ? "E" : variantePara(id));
+// Leads com prévia montada do cardápio em PDF recebem a mensagem E, os que já têm site a F; os outros entram no sorteio.
+const varianteInicial = (id) => {
+  const p = PREVIAS_PROPRIAS[id];
+  if (p?.cardapioPdf) return "E";
+  if (p?.jaTemSite) return "F";
+  return variantePara(id);
+};
 const varianteDe = (r) => r.variante || varianteInicial(r.id);
 const textoDe = (env, r, base) => mensagemPara(env, r, varianteDe(r), linkPrevia(base, r));
+
+// Rótulo de cada valor de leads.situacao. O 2 só aparece em leads cadastrados à mão (leads_manuais.sql).
+const SITUACAO = { 0: "sem site", 1: "só rede social/link", 2: "já tem site" };
 
 function csv(env, rows, base) {
   const cols = ["nicho", "bairro", "empresa", "situacao", "link_atual", "telefone", "nota",
     "avaliacoes", "endereco", "google_maps", "variante", "previa", "mensagem", "whatsapp", "status", "obs"];
   const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const linhas = rows.map((r) => cols.map((c) => {
-    if (c === "situacao") return esc(r.situacao === 0 ? "sem site" : "só rede social/link");
+    if (c === "situacao") return esc(SITUACAO[r.situacao] || SITUACAO[1]);
     if (c === "variante") return esc(varianteDe(r));
     if (c === "previa") return esc(linkPrevia(base, r));
     if (c === "mensagem") return esc(textoDe(env, r, base));
@@ -414,7 +422,7 @@ async function api(req, env, url) {
     if (!Array.isArray(lista)) return json({ erro: "Esperado um array de leads" }, 400);
     const leads = lista.filter((l) => l && typeof l.id === "string" && typeof l.e === "string").map((l) => ({
       id: l.id, nicho: String(l.n || ""), bairro: String(l.b || ""), empresa: l.e,
-      situacao: l.s === 0 ? 0 : 1, link_atual: String(l.l || ""), telefone: String(l.t || ""),
+      situacao: l.s === 0 || l.s === 2 ? l.s : 1, link_atual: String(l.l || ""), telefone: String(l.t || ""),
       whatsapp: String(l.w || ""), nota: typeof l.r === "number" ? l.r : null,
       avaliacoes: Number(l.a) || 0, endereco: String(l.end || ""), google_maps: String(l.m || ""),
       mensagem: String(l.msg || ""),
