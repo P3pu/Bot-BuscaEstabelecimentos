@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Crosta Forneria</title>
+<meta name="description" content="Pizza napolitana e massas artesanais do chef Diego Sacilotto, em Perdizes e Água Fria. Cardápio, reservas e WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --prato:#ffffff; --linho:#f6f2ec; --ink:#2a1a12; --muted:#6f5d52; --linha:#e7ddd2;
+  --borda:#c62a1f; --borda-esc:#a3221a; --ocre:#d9892b; --madeira:#5b3520;
+  --display:"Bodoni Moda",Didot,Georgia,serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--prato);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--borda);outline-offset:3px}
+
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.marca{font:italic 700 1.55rem/1 var(--display);text-decoration:none;color:var(--borda);letter-spacing:-.01em;white-space:nowrap}
+.marca small{font:500 .78rem var(--body);color:var(--muted);font-style:normal;letter-spacing:0;margin-left:6px}
+.troca{display:inline-flex;border:1.5px solid var(--borda);border-radius:999px;padding:3px;gap:2px;background:#fff}
+.troca button{appearance:none;border:0;background:transparent;font:600 .88rem var(--body);color:var(--borda);padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.troca button[aria-pressed="true"]{background:var(--borda);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font:600 .95rem/1 var(--body);text-decoration:none;cursor:pointer;border:1.5px solid var(--borda)}
+.btn-cheio{background:var(--borda);color:#fff}
+.btn-cheio:hover{background:var(--borda-esc);border-color:var(--borda-esc)}
+.btn-vazio{background:#fff;color:var(--borda)}
+.btn-vazio:hover{background:#fdf1ef}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero: o prato com a borda vermelha é a marca da casa */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+h1{font:700 clamp(2.5rem,6vw,4.4rem)/1.02 var(--display);letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+.hero .sub{font-size:1.1rem;color:var(--muted);max-width:44ch;margin:0 0 28px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.prato{position:relative;justify-self:center;width:min(460px,86vw);aspect-ratio:1;border-radius:50%;background:#fff;padding:7%;
+  box-shadow:0 0 0 2px var(--borda) inset,0 0 0 9px #fff inset,0 0 0 10px var(--linha) inset,0 30px 60px -28px rgba(42,26,18,.45)}
+.prato img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.selo-veja{position:absolute;right:-4%;bottom:6%;width:132px;aspect-ratio:1;border-radius:50%;background:var(--ink);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;transform:rotate(-8deg)}
+.selo-veja b{font:italic 700 1.05rem/1.05 var(--display)}
+.selo-veja span{font-size:.7rem;line-height:1.3;margin-top:4px;color:#f1e3d6}
+
+/* faixa do prêmio */
+.premio{background:var(--linho);border-block:1px solid var(--linha);padding:26px 0}
+.premio .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:center;align-items:baseline;text-align:center}
+.premio p{margin:0;font:italic 500 1.25rem/1.35 var(--display)}
+.premio p small{display:block;font:500 .82rem var(--body);font-style:normal;color:var(--muted);margin-top:2px}
+
+section.bloco{padding:80px 0}
+h2{font:700 clamp(1.9rem,4vw,2.8rem)/1.08 var(--display);margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.intro{color:var(--muted);max-width:58ch;margin:0 0 34px}
+
+/* cardápio: folha de menu de trattoria */
+.abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 30px;padding-bottom:2px;border-bottom:1px solid var(--linha)}
+.aba{appearance:none;border:0;background:transparent;font:600 .98rem var(--body);color:var(--muted);padding:10px 14px;cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.aba[aria-selected="true"]{color:var(--borda);border-bottom-color:var(--borda)}
+.menu-lista{list-style:none;margin:0;padding:0;columns:2;column-gap:56px}
+.menu-lista li{break-inside:avoid;padding:14px 0;border-bottom:1px dotted #cdbfb2}
+.menu-lista .lin{display:flex;align-items:baseline;gap:12px}
+.menu-lista h3{font:600 1.18rem/1.25 var(--display);margin:0;flex:1}
+.menu-lista .v{font:600 .98rem var(--body);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-lista .v span{display:inline-block;min-width:62px;text-align:right}
+.menu-lista p{margin:3px 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.cab-pizza{display:flex;justify-content:flex-end;gap:12px;font-size:.8rem;color:var(--muted);margin:-14px 0 4px}
+.cab-pizza span{min-width:62px;text-align:right}
+.nota{font-size:.85rem;color:var(--muted);margin:22px 0 0}
+.so-aqui{display:inline-block;font:600 .72rem var(--body);color:var(--ocre);border:1px solid var(--ocre);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+
+/* fotos */
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fotos figure{margin:0}
+.fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.fotos figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* chef */
+.chef{background:var(--madeira);color:#f6ece2}
+.chef .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.chef img{width:100%;border-radius:6px;aspect-ratio:4/3;object-fit:cover}
+.chef h2{color:#fff}
+.chef p{color:#e4d3c3;max-width:52ch}
+
+/* unidades */
+.unidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.unidade{border:1.5px solid var(--linha);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.unidade.ativa{border-color:var(--borda)}
+.unidade h3{font:700 1.5rem var(--display);margin:0}
+.unidade address{font-style:normal;color:var(--muted)}
+.unidade .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.unidade .btn{padding:11px 18px;font-size:.88rem}
+.status{margin:0;font-weight:600;font-size:.9rem;color:var(--muted)}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9aca1;margin-right:8px;vertical-align:1px}
+.status.on{color:#2f6b34}.status.on::before{background:#2f9b3b}
+.horas{margin:0;display:grid;gap:4px;font-size:.92rem}
+.horas div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--linha);padding-bottom:4px}
+.horas dt{color:var(--muted)}.horas dd{margin:0;font-weight:600;text-align:right}
+.mapa{border-radius:10px;overflow:hidden;border:1px solid var(--linha);height:340px;background:var(--linho)}
+.mapa iframe{width:100%;height:100%;border:0}
+
+footer{border-top:1px solid var(--linha);padding:36px 0 110px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 8px 24px -10px rgba(42,26,18,.5)}
+
+@media (max-width:880px){
+  .topo .btn{display:none}
+  .marca small{display:none}
+  .hero{padding:32px 0 56px}
+  .hero .wrap,.chef .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .prato{order:-1;width:min(330px,82vw)}
+  .selo-veja{width:104px;right:-6%}
+  .selo-veja b{font-size:.9rem}
+  .menu-lista{columns:1}
+  .fotos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .unidades{grid-template-columns:minmax(0,1fr)}
+  section.bloco{padding:60px 0}
+  .barra{display:flex}
+}
+@media (max-width:420px){.troca button{padding:7px 10px;font-size:.82rem}.marca{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da La Crosta Forneria poderia ficar. Cardápio e preços conforme os PDFs da casa; fotos do Instagram @lacrostaforneria.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#">La Crosta<small>Forneria</small></a>
+  <div class="troca" role="group" aria-label="Escolha a unidade">
+    <button type="button" data-u="perdizes">Perdizes</button>
+    <button type="button" data-u="aguafria">Água Fria</button>
+  </div>
+  <a class="btn btn-cheio" data-reserva href="#" target="_blank" rel="noopener">Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Pizza napolitana e massa feita na casa</h1>
+    <p class="sub">Massa de longa fermentação, forno de pizza e um cardápio de massas artesanais assinado pelo chef Diego Sacilotto. Duas casas em São Paulo, com cozinha aberta: Perdizes e Água Fria.</p>
+    <div class="acoes">
+      <a class="btn btn-cheio" data-reserva href="#" target="_blank" rel="noopener"><span>Reservar em <span data-nome>…</span></span></a>
+      <a class="btn btn-vazio" href="#cardapio">Ver o cardápio</a>
+    </div>
+  </div>
+  <div class="prato">
+    <img src="img/pizza-queijo.webp" width="640" height="480" alt="Pizza napolitana de borda alta e tostada, com o queijo puxando">
+    <div class="selo-veja"><b>Melhor pizza de SP</b><span>Veja Comer &amp; Beber 2023, 2024 e 2025</span></div>
+  </div>
+</div></section>
+
+<div class="premio"><div class="wrap">
+  <p>Melhor pizza de São Paulo, três anos seguidos<small>Guia Veja Comer &amp; Beber 2023, 2024 e 2025</small></p>
+  <p>Chef Diego Sacilotto<small>campeão do MasterChef Profissionais 2022</small></p>
+</div></div>
+
+<section class="bloco" id="cardapio"><div class="wrap">
+  <h2>Cardápio de <span data-nome>…</span></h2>
+  <p class="intro">As pizzas vêm em dois tamanhos: individual, com 4 fatias, e grande, com 8. Os pratos mudam um pouco entre as casas; troque a unidade no topo para ver o cardápio da outra.</p>
+  <div class="abas" role="tablist" id="abas"></div>
+  <div id="painel" role="tabpanel"></div>
+  <p class="nota">Preços do cardápio da casa. Podem mudar sem aviso.</p>
+</div></section>
+
+<section class="bloco" style="padding-top:0"><div class="wrap">
+  <h2>Da cozinha para a mesa</h2>
+  <p class="intro">Alguns pratos que saem do forno e das panelas da La Crosta.</p>
+  <div class="fotos">
+    <figure><img src="img/mesa-pratos.webp" width="720" height="540" loading="lazy" alt="Mesa com massas, polvo, bruschettas, vinho e drink"><figcaption>Mesa completa</figcaption></figure>
+    <figure><img src="img/risoto-camarao.webp" width="720" height="540" loading="lazy" alt="Risoto de limão-siciliano com camarões"><figcaption>Risotto di Gamberi</figcaption></figure>
+    <figure><img src="img/peixe-risoto.webp" width="720" height="540" loading="lazy" alt="Peixe grelhado com gremolata de pistache sobre risoto de limão"><figcaption>Peixe do dia com risotto de limão</figcaption></figure>
+    <figure><img src="img/burrata.webp" width="640" height="480" loading="lazy" alt="Burrata com passata e pesto no prato de borda vermelha da casa"><figcaption>Burrata Tricolore</figcaption></figure>
+    <figure><img src="img/penne.webp" width="720" height="540" loading="lazy" alt="Casarecce com ragù de linguiça e burrata"><figcaption>Casarecce Toscano</figcaption></figure>
+    <figure><img src="img/pizzaiolo.webp" width="640" height="480" loading="lazy" alt="Pizzaiolo sorrindo na bancada da cozinha aberta"><figcaption>Cozinha aberta</figcaption></figure>
+    <figure><img src="img/salao-perdizes.webp" width="640" height="480" loading="lazy" alt="Mesas de madeira no salão de Perdizes, com parede de tijolos e plantas"><figcaption>Salão de Perdizes</figcaption></figure>
+    <figure><img src="img/sobremesa.webp" width="720" height="540" loading="lazy" alt="Fatia de sobremesa cremosa com calda"><figcaption>Dolci</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="bloco chef"><div class="wrap">
+  <img src="img/massa-farinha.webp" width="720" height="540" loading="lazy" alt="Massa de pizza descansando na bancada enfarinhada">
+  <div>
+    <h2>Pizza, pasta e vino</h2>
+    <p>A La Crosta nasceu da cozinha do chef Diego Sacilotto, campeão do MasterChef Profissionais 2022. A pizza é napolitana, de massa de longa fermentação, e as massas são feitas na casa, do tortelli de costela com trufa ao carbonara com gemas da fazenda. As cozinhas das duas casas são abertas: dá para ver a equipe trabalhando.</p>
+    <p>O resultado levou o prêmio de melhor pizza de São Paulo no guia Veja Comer &amp; Beber em 2023, 2024 e 2025.</p>
+  </div>
+</div></section>
+
+<section class="bloco" id="unidades"><div class="wrap">
+  <h2>Nossas casas</h2>
+  <p class="intro">Reserve pelo Get In ou fale com a equipe da unidade pelo WhatsApp. As duas casas fecham às segundas.</p>
+  <div class="unidades" id="cards-unidades"></div>
+  <div class="mapa"><iframe id="mapa" title="Mapa da La Crosta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>La Crosta</b> Forneria · <a href="https://www.instagram.com/lacrostaforneria/" target="_blank" rel="noopener">@lacrostaforneria</a></span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-cheio" data-reserva href="#" target="_blank" rel="noopener">Reservar</a>
+  <a class="btn btn-vazio" data-whats href="#" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+// Dados das duas unidades (Linktree @lacrostaforneria e PDFs dos cardápios, nov/2026)
+const UNIDADES = {
+  perdizes: {
+    nome: "Perdizes", endereco: "R. Caraíbas, 389 – Pompeia, São Paulo – SP, 05020-000",
+    whats: "5511921030101", whatsTxt: "(11) 92103-0101", reserva: "https://getinapp.com.br/sao-paulo/la-crosta-forneria",
+    // destaque "Funcionamento": [dias 0=dom..6=sáb, faixas]
+    horario: [[[2,3,4,5],[["12:00","15:30"],["18:00","23:00"]]], [[6,0],[["12:00","23:00"]]]],
+    horarioTxt: [["Terça a sexta","12h–15h30 e 18h–23h"],["Sábado e domingo","12h–23h"],["Segunda","fechado"]],
+  },
+  aguafria: {
+    nome: "Água Fria", endereco: "R. Ismael Neri, 306 – Água Fria, São Paulo – SP, 02335-000",
+    whats: "5511920440771", whatsTxt: "(11) 92044-0771", reserva: "https://reservation.getin.app/868LKb6A",
+    horario: [[[2,3,4],[["18:00","23:00"]]], [[5],[["12:00","15:30"],["18:00","23:00"]]], [[6,0],[["12:00","16:00"],["18:00","23:00"]]]],
+    horarioTxt: [["Terça a quinta","18h–23h"],["Sexta","12h–15h30 e 18h–23h"],["Sábado e domingo","12h–16h e 18h–23h"],["Segunda","fechado"]],
+  },
+};
+
+// Pizzas: [nome, descrição Perdizes, [ind, gde] Perdizes, descrição Água Fria (se mudar), [ind, gde] Água Fria]
+// Em Água Fria cada pizza custa R$ 1 a mais; Cuesta Azul e Aglio i Oliva só aparecem no cardápio de Perdizes.
+const PIZZAS = [
+  ["Margherita","Mozzarela, pomodoro e basílico",[68,117]],
+  ["Calabresa","Linguiça artesanal e cebola roxa",[68,117]],
+  ["Alice","Molho de tomate, alho fresco, parmesão, basílico e aliche marinado",[68,117]],
+  ["Amatriciana","Pancetta artesanal, pecorino, mozzarela, cebola roxa e orégano",[73,125]],
+  ["Rúcula i Prosciutto","Mozzarela, pomodoro confit, parmesão, rúcula e presunto San Daniele",[80,136],"Mozzarela, pomodoro confit, parmesão, rúcula e presunto Parma"],
+  ["Melanzane","Berinjela defumada, Boursin, macadâmia, cebola roxa, mozzarela e mel de jataí",[73,125],"Berinjela defumada, creme de ricota, macadâmia, cebola roxa, mozzarela e mel de jataí"],
+  ["Finocchio","Linguiça artesanal, picles suave de erva-doce e mozzarela",[75,129]],
+  ["Quattro Formaggi","Mozzarela, gorgonzola dolce, creme de burrata e parmesão",[73,125],"Mozzarela, gorgonzola, creme de burrata e parmesão"],
+  ["Zucchini","Abobrinha, mozzarela, queijo Tulha e gremolata",[69,122],"Abobrinha, mozzarela, parmesão e gremolata"],
+  ["Tartufo","Cogumelos, alho-poró, mozzarela e trufa negra",[78,133]],
+  ["Brie","Queijo brie, compota de damasco, rúcula e presunto San Daniele",[80,136],"Queijo brie, compota de damasco, rúcula e presunto Parma"],
+  ["Carciofi","Alcachofra, mozzarela, creme de burrata e raspas de limão-siciliano",[73,125]],
+  ["Mineira","Linguiça artesanal e Catupiry",[73,125]],
+  ["Atum","Atum, cebola roxa e salsinha",[68,117]],
+  ["Parmigiana","Berinjela defumada, mozzarela de búfala, linguiça artesanal e parmesão",[75,129]],
+  ["Provoleta","Mozzarela, provolone, bacon, pesto, cebola tostada e creme de burrata",[75,129]],
+  ["Cuesta Azul","Queijo Cuesta Azul Pardinho com alho negro e amêndoas",[75,129],null,null],
+  ["Portuguesa","Mozzarela, ovo, chutney de cebola roxa, pancetta e pistache",[75,129]],
+  ["Matera","Atum, alcaparras, cebola roxa, pomodoro confit, basílico e pó de azeitonas",[75,129]],
+  ["Amalfitana","Mozzarela, linguiça artesanal, alcachofras e salsinha",[73,125]],
+  ["Pepperoni","Mozzarela, pepperoni artesanal e basílico",[69,122]],
+  ["Romana","Mozzarela, aliche, pomodoro confit e basílico",[69,122]],
+  ["Diavola","Linguiça artesanal picante, mozzarela, cebola roxa e azeitonas pretas",[75,129]],
+  ["Pesto","Mozzarela, molho pesto e presunto San Daniele",[71,123],"Mozzarela, molho pesto e presunto Parma"],
+  ["Siciliana","Mozzarela, bacon e champignon",[73,125]],
+  ["Frango com Catupiry","Frango desfiado, Catupiry e salsinha",[73,125]],
+  ["Castelões","Mozzarela, calabresa artesanal, alho-poró, basílico e salsinha",[69,122]],
+  ["Aglio i Oliva","Mozzarela, pomodoro confit, pó de azeitonas e alho fresco",[71,123],null,null],
+  ["Gratinada Pizza & Pizzas","Catupiry, provolone e parmesão",[73,125]],
+  ["Meime Chick","Mozzarela, linguiça artesanal, orégano, parmesão e salsa fresca",[71,123]],
+];
+
+// Demais seções: [nome, descrição, preço]
+const CARDAPIO = {
+  perdizes: {
+    "Menu executivo": "executivo",
+    "Antipasti": [
+      ["Burrata Tricolore","Servida com pesto, passata defumada, pó de azeitonas e pane bianco",92],
+      ["Carpaccio di Manzo","Com verdes da horta, grana padano, trufa negra e crostini al limone",94],
+      ["Arancini di Funghi Porcini","Recheado com queijo caciocavallo defumado e crema di bruschetta al pomodoro",72],
+      ["Berinjela alla Parmigiana","Berinjela defumada, ragù de linguiça e fonduta de grana padano com pão da casa",72],
+      ["Calzonete in Crosta","Recheado com provolone defumado, mozzarella e orégano, gratinado com parmesão",72],
+      ["Schiacciata Calábria","Massa de longa fermentação, assada no forno de pizza com linguiça artesanal e mozzarella",72],
+      ["Bruschetta di Gorgonzola Dolce","Com compota de damasco e mel de guaraipo",79],
+      ["Insalata di Pere e Caprino","Verdes da fazenda com pera assada, queijo de cabra marinado e noz-pecã caramelizada",89],
+    ],
+    "Massas": [
+      ["Spaghetti Carbonara","Gemas da nossa fazenda, guanciale, pimenta-preta e pecorino",86],
+      ["Gnocchi all'Amatriciana","Molho clássico italiano com bacon, stracciatella e pesto de manjericão",86],
+      ["Gnocchi di Mare","Dourado na manteiga com lulas, camarões, polvo e mexilhões, sobre bisque de lagostim",159],
+      ["Casarecce Toscano","Com ragù de linguiça, stracciatella e oliva taggiasca",89],
+      ["Tortelli di Manzo al Tartufo","Recheado com costela Angus, molho de porcini e trufas negras",118],
+      ["Ravioli di Mozzarella","Molho pomodoro e manjericão",82],
+      ["Caramelle Caprino","Recheado de queijo Boursin e peras, com fonduta de alho-poró e pangrattato de focaccia",89],
+      ["Rigatoni Vegano Buonissimo","Crema di bruschetta, pesto de friarielli, oliva taggiasca, pangrattato de amêndoas e azeite de laranja",89],
+      ["Ravioli di Mascarpone","Sobre ragù de bacalhau, oliva taggiasca, pesto de friarielli e pomodorino",121],
+      ["Tortello dell'Orto","Recheado com ricota de búfala, alho-poró e aspargos, em manteiga de pistache e pomodorini",101],
+    ],
+    "Risotti, peixes e carnes": [
+      ["Risotto di Gamberi","Risotto de limão-siciliano com camarões salteados e crudo de zucchini",199],
+      ["Risotto di Zucca","Abóbora cabotiá, frito de sálvia, salsa cruda de avelã e pecorino",89],
+      ["Peixe do Dia","Com risotto de limão, vegetais tostados e gremolata de pistache",109],
+      ["Filetto ai Porcini","Mignon grelhado com molho de porcini e risotto de alho-poró",139],
+      ["Polpo alla Marinara","Polvo em molho de tomates, cebolas e bisque, com oliva taggiasca e gnocchi frito",149],
+      ["Veramente Brasiliano","Parmegiana de mignon gratinada com mozzarella e grana padano, com gnocchi ao pomodoro",129],
+    ],
+    "Dolci": [
+      ["Meringata al Pistacchio","Texturas de pistache com gelato de iogurte, compota de framboesa e confit de limão-siciliano",42],
+      ["Torta di Cacio","Torta cremosa de doce de leite de cabra com compota de figo e vinho do Porto branco",42],
+      ["Ciocolatto Borelli","Tortinha cremosa de chocolate com sorbet de frutas do bosque e frutas frescas",39],
+      ["Tiramisù","Clássica receita de café e mascarpone",34],
+      ["Gelato","",9],
+    ],
+  },
+  aguafria: {
+    "Entradas": [
+      ["Antipasto Misto","Presunto Parma, pancetta, pepperoni, gorgonzola, parmesão, berinjela defumada, sardella e pane bianco",96],
+      ["Burrata Tricolore","Burrata artesanal, pó de azeitona, passata defumada, pesto e pane bianco",92],
+      ["Carpaccio di Manzo","Carpaccio de carne com verdes da horta, trufa negra e crostini al limone",76],
+      ["Schiacciata Calábria","Pão da casa coberto com mozzarela, linguiça curada e orégano",73],
+      ["Berinjela alla Parmigiana","Berinjela defumada, ragù de linguiça, fonduta de parmesão e pão da casa",73],
+      ["Calzonete in Crosta","Recheado com mozzarela, provolone e orégano, gratinado com parmesão",72],
+      ["Salada de Peras","Verdes da horta, peras assadas, pecorino e noz-pecã caramelizada",69],
+      ["Alcachofras Tostadas","Tostadas no forno a lenha, com sardella, gremolata, pistache e crostini al limone",55],
+    ],
+    "Massas": [
+      ["Spaghetti alla Carbonara","Com gemas da nossa fazenda, guanciale, pimenta-preta e pecorino",88],
+      ["Gnocchi all'Amatriciana","Com pancetta, cebola, pomodoro e creme de ricota",88],
+      ["Gnocchi Formaggi","Com molho de queijos italianos e pangrattato de ervas",79],
+      ["Tortelli di Manzo al Tartufo","Recheado com costela Angus, molho de porcini e trufas negras",118],
+      ["Ravioli di Mozzarella","Com pomodoro e basílico",87],
+      ["Caramelle Toscano","Massa recheada com ricota e azeitonas, com ragù de linguiça e pesto",89],
+    ],
+    "Carnes": [
+      ["Stinco d'Agnello","Cordeiro assado lentamente na lenha, com risoto de parmesão e molho do cozimento",119],
+      ["Parmegiana de Mignon","Gratinada com mozzarela e parmesão, servida com gnocchi ao sugo",119],
+    ],
+    "Dolci": [
+      ["Meringata","Suspiro com gelato de baunilha, creme pâtissière, morangos frescos e calda de frutas vermelhas",39],
+      ["Ciocolatto Borelli","Tortinha cremosa de chocolate com sorbet de frutas do bosque e frutas frescas",39],
+      ["Panna Cotta","Com calda de frutas vermelhas",39],
+      ["Tiramisù","Clássica receita de café e mascarpone",39],
+    ],
+  },
+};
+
+const real = v => "R$ " + v;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let unidade = "aguafria", abaAtual = "Pizzas";
+
+function pizzasDe(u) {
+  return PIZZAS.map(([n, dP, pP, dA, pA]) => {
+    if (u === "perdizes") return { n, d: dP, p: pP, so: pA === null };
+    if (pA === null) return null;
+    return { n, d: dA || dP, p: pA || pP.map(v => v + 1) };
+  }).filter(Boolean);
+}
+
+function htmlPizzas() {
+  const lista = pizzasDe(unidade);
+  return `<div class="cab-pizza" aria-hidden="true"><span>Individual</span><span>Grande</span></div>
+    <ul class="menu-lista">${lista.map(p => `<li><div class="lin"><h3>${esc(p.n)}${p.so ? '<span class="so-aqui">só em Perdizes</span>' : ""}</h3>
+      <span class="v"><span aria-label="individual">${real(p.p[0])}</span> <span aria-label="grande">${real(p.p[1])}</span></span></div>
+      <p>${esc(p.d)}</p></li>`).join("")}</ul>`;
+}
+function htmlExecutivo() {
+  return `<p class="intro" style="margin-bottom:18px">Entrada, prato principal e sobremesa por <b>R$ 69</b>. Com uma taça de vinho, <b>R$ 89</b>.</p>
+    ${htmlSecao([["Entrada","Carpaccio di Manzo, com mix de folhas e parmesão, ou polenta cremosa com ragu toscano",""],
+      ["Principal","Saint Peter grelhado com creme de limão e risotto de parmesão, spaghetti alla Norma com pomodoro e stracciatella, ou ravioli de búfala ao pomodoro",""],
+      ["Sobremesa","Gelato na casquinha, no sabor do dia",""]])}`;
+}
+function htmlSecao(itens) {
+  return `<ul class="menu-lista">${itens.map(([n, d, v]) => `<li><div class="lin"><h3>${esc(n)}</h3>${v ? `<span class="v">${real(v)}</span>` : ""}</div>${d ? `<p>${esc(d)}</p>` : ""}</li>`).join("")}</ul>`;
+}
+
+const abas = document.getElementById("abas"), painel = document.getElementById("painel");
+function montarCardapio() {
+  const secoes = ["Pizzas", ...Object.keys(CARDAPIO[unidade])];
+  if (!secoes.includes(abaAtual)) abaAtual = "Pizzas";
+  abas.innerHTML = secoes.map(s => `<button class="aba" role="tab" aria-selected="${s === abaAtual}">${s}</button>`).join("");
+  abas.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () => { abaAtual = b.textContent; montarCardapio(); }));
+  const sec = CARDAPIO[unidade][abaAtual];
+  painel.innerHTML = abaAtual === "Pizzas" ? htmlPizzas() : sec === "executivo" ? htmlExecutivo() : htmlSecao(sec);
+}
+
+const icoWhats = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>';
+function aberto(u, agora = new Date()) {
+  // horário de São Paulo, sem depender do fuso de quem abre a página
+  const sp = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  const min = sp.getHours() * 60 + sp.getMinutes(), m = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  return u.horario.some(([dias, faixas]) => dias.includes(sp.getDay()) && faixas.some(([a, b]) => min >= m(a) && min < m(b)));
+}
+function montarUnidades() {
+  document.getElementById("cards-unidades").innerHTML = Object.entries(UNIDADES).map(([k, u]) => `
+    <article class="unidade${k === unidade ? " ativa" : ""}">
+      <h3>${u.nome}</h3>
+      <address>${u.endereco}</address>
+      <p class="status ${aberto(u) ? "on" : ""}">${aberto(u) ? "Aberto agora" : "Fechado agora"}</p>
+      <dl class="horas">${u.horarioTxt.map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join("")}</dl>
+      <div class="acoes">
+        <a class="btn btn-cheio" href="${u.reserva}" target="_blank" rel="noopener">Reservar</a>
+        <a class="btn btn-vazio" href="https://wa.me/${u.whats}" target="_blank" rel="noopener">${icoWhats}${u.whatsTxt}</a>
+        ${k === unidade ? "" : `<button type="button" class="btn btn-vazio" data-ver="${k}">Ver cardápio daqui</button>`}
+      </div>
+    </article>`).join("");
+  document.querySelectorAll("[data-ver]").forEach(b => b.addEventListener("click", () => { escolher(b.dataset.ver); document.getElementById("cardapio").scrollIntoView(); }));
+}
+
+function escolher(u) {
+  unidade = u;
+  const d = UNIDADES[u];
+  try { localStorage.setItem("lacrosta-unidade", u); } catch {}
+  document.querySelectorAll(".troca button").forEach(b => b.setAttribute("aria-pressed", b.dataset.u === u));
+  document.querySelectorAll("[data-nome]").forEach(e => e.textContent = d.nome);
+  document.querySelectorAll("[data-reserva]").forEach(a => a.href = d.reserva);
+  document.querySelectorAll("[data-whats]").forEach(a => a.href = "https://wa.me/" + d.whats);
+  document.getElementById("mapa").src = "https://maps.google.com/maps?q=" + encodeURIComponent("La Crosta Forneria, " + d.endereco) + "&z=16&output=embed";
+  document.getElementById("mapa").title = "Mapa da La Crosta " + d.nome;
+  montarCardapio(); montarUnidades();
+}
+
+document.querySelectorAll(".troca button").forEach(b => b.addEventListener("click", () => escolher(b.dataset.u)));
+let inicial = new URLSearchParams(location.search).get("unidade");
+if (inicial === "pompeia") inicial = "perdizes";
+if (!UNIDADES[inicial]) { try { inicial = localStorage.getItem("lacrosta-unidade"); } catch {} }
+escolher(UNIDADES[inicial] ? inicial : "aguafria");
+</script>
+</body>
+</html>

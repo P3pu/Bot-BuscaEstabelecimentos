@@ -81,6 +81,7 @@ export const PREVIAS_PROPRIAS = {
   "3977733140173633507": { pasta: "bar-mooca", cardapioPdf: true },             // Bar Mooca
   "2000969507710491519": { pasta: "morada-dos-paes" },                          // Morada dos Pães Butantã (feita do Instagram, sem PDF)
   "17526257169363603809": { pasta: "poncho-verde" },                            // Poncho Verde (Shopping Butantã e Max), feita do Instagram
+  "18269423644066878546": { pasta: "la-crosta-forneria", cardapioPdf: true },   // La Crosta Forneria (Pompeia e Água Fria)
 };
 
 export function linkPrevia(base, lead) {
