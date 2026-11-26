@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>La Crosta Forneria</title>
-<meta name="description" content="Pizza napolitana e massas artesanais do chef Diego Sacilotto, em Pompeia e Água Fria. Cardápio, reservas e WhatsApp.">
+<meta name="description" content="Pizza napolitana e massas artesanais do chef Diego Sacilotto, em Perdizes e Água Fria. Cardápio, reservas e WhatsApp.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -102,6 +102,12 @@ h2{font:700 clamp(1.9rem,4vw,2.8rem)/1.08 var(--display);margin:0 0 12px;letter-
 .unidade address{font-style:normal;color:var(--muted)}
 .unidade .acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .unidade .btn{padding:11px 18px;font-size:.88rem}
+.status{margin:0;font-weight:600;font-size:.9rem;color:var(--muted)}
+.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#b9aca1;margin-right:8px;vertical-align:1px}
+.status.on{color:#2f6b34}.status.on::before{background:#2f9b3b}
+.horas{margin:0;display:grid;gap:4px;font-size:.92rem}
+.horas div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--linha);padding-bottom:4px}
+.horas dt{color:var(--muted)}.horas dd{margin:0;font-weight:600;text-align:right}
 .mapa{border-radius:10px;overflow:hidden;border:1px solid var(--linha);height:340px;background:var(--linho)}
 .mapa iframe{width:100%;height:100%;border:0}
 
@@ -137,7 +143,7 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
 <header class="topo"><div class="wrap">
   <a class="marca" href="#">La Crosta<small>Forneria</small></a>
   <div class="troca" role="group" aria-label="Escolha a unidade">
-    <button type="button" data-u="pompeia">Pompeia</button>
+    <button type="button" data-u="perdizes">Perdizes</button>
     <button type="button" data-u="aguafria">Água Fria</button>
   </div>
   <a class="btn btn-cheio" data-reserva href="#" target="_blank" rel="noopener">Reservar mesa</a>
@@ -147,21 +153,21 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
 <section class="hero"><div class="wrap">
   <div>
     <h1>Pizza napolitana e massa feita na casa</h1>
-    <p class="sub">Massa de longa fermentação, forno de pizza e um cardápio de massas artesanais assinado pelo chef Diego Sacilotto. Duas casas em São Paulo: Pompeia e Água Fria.</p>
+    <p class="sub">Massa de longa fermentação, forno de pizza e um cardápio de massas artesanais assinado pelo chef Diego Sacilotto. Duas casas em São Paulo, com cozinha aberta: Perdizes e Água Fria.</p>
     <div class="acoes">
       <a class="btn btn-cheio" data-reserva href="#" target="_blank" rel="noopener"><span>Reservar em <span data-nome>…</span></span></a>
       <a class="btn btn-vazio" href="#cardapio">Ver o cardápio</a>
     </div>
   </div>
   <div class="prato">
-    <img src="img/penne.webp" width="720" height="540" alt="Massa curta ao sugo com burrata, servida no prato branco de borda vermelha da La Crosta">
+    <img src="img/pizza-queijo.webp" width="640" height="480" alt="Pizza napolitana de borda alta e tostada, com o queijo puxando">
     <div class="selo-veja"><b>Melhor pizza de SP</b><span>Veja Comer &amp; Beber 2023, 2024 e 2025</span></div>
   </div>
 </div></section>
 
 <div class="premio"><div class="wrap">
   <p>Melhor pizza de São Paulo, três anos seguidos<small>Guia Veja Comer &amp; Beber 2023, 2024 e 2025</small></p>
-  <p>Chef Diego Sacilotto<small>campeão do MasterChef Profissionais</small></p>
+  <p>Chef Diego Sacilotto<small>campeão do MasterChef Profissionais 2022</small></p>
 </div></div>
 
 <section class="bloco" id="cardapio"><div class="wrap">
@@ -179,6 +185,10 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
     <figure><img src="img/mesa-pratos.webp" width="720" height="540" loading="lazy" alt="Mesa com massas, polvo, bruschettas, vinho e drink"><figcaption>Mesa completa</figcaption></figure>
     <figure><img src="img/risoto-camarao.webp" width="720" height="540" loading="lazy" alt="Risoto de limão-siciliano com camarões"><figcaption>Risotto di Gamberi</figcaption></figure>
     <figure><img src="img/peixe-risoto.webp" width="720" height="540" loading="lazy" alt="Peixe grelhado com gremolata de pistache sobre risoto de limão"><figcaption>Peixe do dia com risotto de limão</figcaption></figure>
+    <figure><img src="img/burrata.webp" width="640" height="480" loading="lazy" alt="Burrata com passata e pesto no prato de borda vermelha da casa"><figcaption>Burrata Tricolore</figcaption></figure>
+    <figure><img src="img/penne.webp" width="720" height="540" loading="lazy" alt="Casarecce com ragù de linguiça e burrata"><figcaption>Casarecce Toscano</figcaption></figure>
+    <figure><img src="img/pizzaiolo.webp" width="640" height="480" loading="lazy" alt="Pizzaiolo sorrindo na bancada da cozinha aberta"><figcaption>Cozinha aberta</figcaption></figure>
+    <figure><img src="img/salao-perdizes.webp" width="640" height="480" loading="lazy" alt="Mesas de madeira no salão de Perdizes, com parede de tijolos e plantas"><figcaption>Salão de Perdizes</figcaption></figure>
     <figure><img src="img/sobremesa.webp" width="720" height="540" loading="lazy" alt="Fatia de sobremesa cremosa com calda"><figcaption>Dolci</figcaption></figure>
   </div>
 </div></section>
@@ -187,14 +197,14 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
   <img src="img/massa-farinha.webp" width="720" height="540" loading="lazy" alt="Massa de pizza descansando na bancada enfarinhada">
   <div>
     <h2>Pizza, pasta e vino</h2>
-    <p>A La Crosta nasceu da cozinha do chef Diego Sacilotto, campeão do MasterChef Profissionais. A pizza é napolitana, de massa de longa fermentação, e as massas são feitas na casa, do tortelli de costela com trufa ao carbonara com gemas da fazenda.</p>
+    <p>A La Crosta nasceu da cozinha do chef Diego Sacilotto, campeão do MasterChef Profissionais 2022. A pizza é napolitana, de massa de longa fermentação, e as massas são feitas na casa, do tortelli de costela com trufa ao carbonara com gemas da fazenda. As cozinhas das duas casas são abertas: dá para ver a equipe trabalhando.</p>
     <p>O resultado levou o prêmio de melhor pizza de São Paulo no guia Veja Comer &amp; Beber em 2023, 2024 e 2025.</p>
   </div>
 </div></section>
 
 <section class="bloco" id="unidades"><div class="wrap">
   <h2>Nossas casas</h2>
-  <p class="intro">Reserve pelo Get In ou fale com a equipe da unidade pelo WhatsApp.</p>
+  <p class="intro">Reserve pelo Get In ou fale com a equipe da unidade pelo WhatsApp. As duas casas fecham às segundas.</p>
   <div class="unidades" id="cards-unidades"></div>
   <div class="mapa"><iframe id="mapa" title="Mapa da La Crosta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>
@@ -213,18 +223,23 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
 <script>
 // Dados das duas unidades (Linktree @lacrostaforneria e PDFs dos cardápios, nov/2026)
 const UNIDADES = {
-  pompeia: {
-    nome: "Pompeia", endereco: "R. Caraíbas, 389 – Pompeia, São Paulo – SP, 05020-000",
+  perdizes: {
+    nome: "Perdizes", endereco: "R. Caraíbas, 389 – Pompeia, São Paulo – SP, 05020-000",
     whats: "5511921030101", whatsTxt: "(11) 92103-0101", reserva: "https://getinapp.com.br/sao-paulo/la-crosta-forneria",
+    // destaque "Funcionamento": [dias 0=dom..6=sáb, faixas]
+    horario: [[[2,3,4,5],[["12:00","15:30"],["18:00","23:00"]]], [[6,0],[["12:00","23:00"]]]],
+    horarioTxt: [["Terça a sexta","12h–15h30 e 18h–23h"],["Sábado e domingo","12h–23h"],["Segunda","fechado"]],
   },
   aguafria: {
     nome: "Água Fria", endereco: "R. Ismael Neri, 306 – Água Fria, São Paulo – SP, 02335-000",
     whats: "5511920440771", whatsTxt: "(11) 92044-0771", reserva: "https://reservation.getin.app/868LKb6A",
+    horario: [[[2,3,4],[["18:00","23:00"]]], [[5],[["12:00","15:30"],["18:00","23:00"]]], [[6,0],[["12:00","16:00"],["18:00","23:00"]]]],
+    horarioTxt: [["Terça a quinta","18h–23h"],["Sexta","12h–15h30 e 18h–23h"],["Sábado e domingo","12h–16h e 18h–23h"],["Segunda","fechado"]],
   },
 };
 
-// Pizzas: [nome, descrição Pompeia, [ind, gde] Pompeia, descrição Água Fria (se mudar), [ind, gde] Água Fria]
-// Em Água Fria cada pizza custa R$ 1 a mais; Cuesta Azul e Aglio I Oliva só aparecem no cardápio da Pompeia.
+// Pizzas: [nome, descrição Perdizes, [ind, gde] Perdizes, descrição Água Fria (se mudar), [ind, gde] Água Fria]
+// Em Água Fria cada pizza custa R$ 1 a mais; Cuesta Azul e Aglio i Oliva só aparecem no cardápio de Perdizes.
 const PIZZAS = [
   ["Margherita","Mozzarela, pomodoro e basílico",[68,117]],
   ["Calabresa","Linguiça artesanal e cebola roxa",[68,117]],
@@ -260,7 +275,8 @@ const PIZZAS = [
 
 // Demais seções: [nome, descrição, preço]
 const CARDAPIO = {
-  pompeia: {
+  perdizes: {
+    "Menu executivo": "executivo",
     "Antipasti": [
       ["Burrata Tricolore","Servida com pesto, passata defumada, pó de azeitonas e pane bianco",92],
       ["Carpaccio di Manzo","Com verdes da horta, grana padano, trufa negra e crostini al limone",94],
@@ -337,7 +353,7 @@ let unidade = "aguafria", abaAtual = "Pizzas";
 
 function pizzasDe(u) {
   return PIZZAS.map(([n, dP, pP, dA, pA]) => {
-    if (u === "pompeia") return { n, d: dP, p: pP, so: pA === null };
+    if (u === "perdizes") return { n, d: dP, p: pP, so: pA === null };
     if (pA === null) return null;
     return { n, d: dA || dP, p: pA || pP.map(v => v + 1) };
   }).filter(Boolean);
@@ -346,29 +362,44 @@ function pizzasDe(u) {
 function htmlPizzas() {
   const lista = pizzasDe(unidade);
   return `<div class="cab-pizza" aria-hidden="true"><span>Individual</span><span>Grande</span></div>
-    <ul class="menu-lista">${lista.map(p => `<li><div class="lin"><h3>${esc(p.n)}${p.so ? '<span class="so-aqui">só na Pompeia</span>' : ""}</h3>
+    <ul class="menu-lista">${lista.map(p => `<li><div class="lin"><h3>${esc(p.n)}${p.so ? '<span class="so-aqui">só em Perdizes</span>' : ""}</h3>
       <span class="v"><span aria-label="individual">${real(p.p[0])}</span> <span aria-label="grande">${real(p.p[1])}</span></span></div>
       <p>${esc(p.d)}</p></li>`).join("")}</ul>`;
 }
+function htmlExecutivo() {
+  return `<p class="intro" style="margin-bottom:18px">Entrada, prato principal e sobremesa por <b>R$ 69</b>. Com uma taça de vinho, <b>R$ 89</b>.</p>
+    ${htmlSecao([["Entrada","Carpaccio di Manzo, com mix de folhas e parmesão, ou polenta cremosa com ragu toscano",""],
+      ["Principal","Saint Peter grelhado com creme de limão e risotto de parmesão, spaghetti alla Norma com pomodoro e stracciatella, ou ravioli de búfala ao pomodoro",""],
+      ["Sobremesa","Gelato na casquinha, no sabor do dia",""]])}`;
+}
 function htmlSecao(itens) {
-  return `<ul class="menu-lista">${itens.map(([n, d, v]) => `<li><div class="lin"><h3>${esc(n)}</h3><span class="v">${real(v)}</span></div>${d ? `<p>${esc(d)}</p>` : ""}</li>`).join("")}</ul>`;
+  return `<ul class="menu-lista">${itens.map(([n, d, v]) => `<li><div class="lin"><h3>${esc(n)}</h3>${v ? `<span class="v">${real(v)}</span>` : ""}</div>${d ? `<p>${esc(d)}</p>` : ""}</li>`).join("")}</ul>`;
 }
 
 const abas = document.getElementById("abas"), painel = document.getElementById("painel");
 function montarCardapio() {
   const secoes = ["Pizzas", ...Object.keys(CARDAPIO[unidade])];
-  if (!secoes.includes(abaAtual)) abaAtual = secoes.find(s => s === "Massas") || "Pizzas";
+  if (!secoes.includes(abaAtual)) abaAtual = "Pizzas";
   abas.innerHTML = secoes.map(s => `<button class="aba" role="tab" aria-selected="${s === abaAtual}">${s}</button>`).join("");
   abas.querySelectorAll(".aba").forEach(b => b.addEventListener("click", () => { abaAtual = b.textContent; montarCardapio(); }));
-  painel.innerHTML = abaAtual === "Pizzas" ? htmlPizzas() : htmlSecao(CARDAPIO[unidade][abaAtual]);
+  const sec = CARDAPIO[unidade][abaAtual];
+  painel.innerHTML = abaAtual === "Pizzas" ? htmlPizzas() : sec === "executivo" ? htmlExecutivo() : htmlSecao(sec);
 }
 
 const icoWhats = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>';
+function aberto(u, agora = new Date()) {
+  // horário de São Paulo, sem depender do fuso de quem abre a página
+  const sp = new Date(agora.toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+  const min = sp.getHours() * 60 + sp.getMinutes(), m = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  return u.horario.some(([dias, faixas]) => dias.includes(sp.getDay()) && faixas.some(([a, b]) => min >= m(a) && min < m(b)));
+}
 function montarUnidades() {
   document.getElementById("cards-unidades").innerHTML = Object.entries(UNIDADES).map(([k, u]) => `
     <article class="unidade${k === unidade ? " ativa" : ""}">
       <h3>${u.nome}</h3>
       <address>${u.endereco}</address>
+      <p class="status ${aberto(u) ? "on" : ""}">${aberto(u) ? "Aberto agora" : "Fechado agora"}</p>
+      <dl class="horas">${u.horarioTxt.map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join("")}</dl>
       <div class="acoes">
         <a class="btn btn-cheio" href="${u.reserva}" target="_blank" rel="noopener">Reservar</a>
         <a class="btn btn-vazio" href="https://wa.me/${u.whats}" target="_blank" rel="noopener">${icoWhats}${u.whatsTxt}</a>
@@ -393,6 +424,7 @@ function escolher(u) {
 
 document.querySelectorAll(".troca button").forEach(b => b.addEventListener("click", () => escolher(b.dataset.u)));
 let inicial = new URLSearchParams(location.search).get("unidade");
+if (inicial === "pompeia") inicial = "perdizes";
 if (!UNIDADES[inicial]) { try { inicial = localStorage.getItem("lacrosta-unidade"); } catch {} }
 escolher(UNIDADES[inicial] ? inicial : "aguafria");
 </script>
