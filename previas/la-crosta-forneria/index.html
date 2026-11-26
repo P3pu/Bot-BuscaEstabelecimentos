@@ -133,7 +133,22 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
   .barra{display:flex}
 }
 @media (max-width:420px){.troca button{padding:7px 10px;font-size:.82rem}.marca{font-size:1.3rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* fotos dos pratos espalhadas nas laterais, como fotos soltas sobre a mesa */
+main{position:relative}
+.mesa{display:none}
+@media (min-width:1380px){
+  .mesa{display:block;position:absolute;inset:0;pointer-events:none;z-index:4}
+  .mesa figure{--ww:clamp(120px,calc((100vw - 1120px) / 2 - 30px),var(--w));--dd:min(var(--dx),max(0px,calc((100vw - 1500px) / 4)));position:absolute;top:var(--t);width:var(--ww);margin:0;
+    background:#fff;padding:7px;border-radius:3px;pointer-events:auto;
+    box-shadow:0 22px 40px -20px rgba(42,26,18,.55),0 0 0 1px rgba(42,26,18,.07);
+    transform:translateY(var(--y,0px)) rotate(var(--r));transition:transform .35s ease,box-shadow .35s ease}
+  .mesa figure img{width:100%;height:auto;border-radius:1px}
+  .mesa figure.e{left:calc(50% - 562px - var(--ww) - var(--dd))}
+  .mesa figure.d{left:calc(50% + 562px + var(--dd))}
+  .mesa figure:hover{transform:translateY(var(--y,0px)) rotate(0deg) scale(1.04);box-shadow:0 30px 60px -24px rgba(42,26,18,.7),0 0 0 1px rgba(42,26,18,.07);z-index:2}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mesa figure{transition:none}}
 </style>
 </head>
 <body>
@@ -150,6 +165,24 @@ footer b{font:italic 700 1.1rem var(--display);color:var(--borda)}
 </div></header>
 
 <main>
+<div class="mesa" aria-hidden="true">
+  <figure class="e" style="--t:3%;--w:250px;--r:-6deg;--dx:10px"><img src="img/mesa/duas-pizzas.webp" width="480" height="640" loading="lazy" alt="Duas pizzas napolitanas vistas de cima"></figure>
+  <figure class="d" style="--t:4%;--w:230px;--r:5deg;--dx:0px"><img src="img/mesa/pizza-burrata.webp" width="480" height="519" loading="lazy" alt="Pizza com burrata no centro"></figure>
+  <figure class="e" style="--t:11%;--w:200px;--r:4deg;--dx:40px"><img src="img/mesa/caramelle.webp" width="480" height="600" loading="lazy" alt="Caramelle recheado sendo finalizado no prato azul"></figure>
+  <figure class="d" style="--t:14%;--w:260px;--r:-4deg;--dx:30px"><img src="img/mesa/pizza-ovo.webp" width="480" height="600" loading="lazy" alt="Pizza com gema no centro vista de cima"></figure>
+  <figure class="e" style="--t:21%;--w:240px;--r:-3deg;--dx:0px"><img src="img/mesa/carbonara.webp" width="480" height="600" loading="lazy" alt="Spaghetti carbonara no prato escuro"></figure>
+  <figure class="d" style="--t:25%;--w:200px;--r:7deg;--dx:10px"><img src="img/mesa/pizza-abobrinha.webp" width="480" height="640" loading="lazy" alt="Pizza de abobrinha com folhas verdes"></figure>
+  <figure class="e" style="--t:32%;--w:210px;--r:6deg;--dx:30px"><img src="img/mesa/sobremesa-frutas.webp" width="480" height="640" loading="lazy" alt="Sobremesa com frutas vermelhas"></figure>
+  <figure class="d" style="--t:36%;--w:240px;--r:-5deg;--dx:40px"><img src="img/mesa/pizza-presunto.webp" width="480" height="480" loading="lazy" alt="Pizza com presunto cru sobre a mesa de madeira"></figure>
+  <figure class="e" style="--t:43%;--w:250px;--r:-6deg;--dx:10px"><img src="img/mesa/massa-recheada.webp" width="480" height="600" loading="lazy" alt="Massa recheada amarela com garfo"></figure>
+  <figure class="d" style="--t:47%;--w:210px;--r:4deg;--dx:0px"><img src="img/mesa/pepperoni.webp" width="480" height="600" loading="lazy" alt="Close de pizza de pepperoni com manjericão"></figure>
+  <figure class="e" style="--t:54%;--w:230px;--r:3deg;--dx:40px"><img src="img/mesa/burrata-prosciutto.webp" width="480" height="475" loading="lazy" alt="Burrata com presunto cru e pizza ao fundo"></figure>
+  <figure class="d" style="--t:58%;--w:250px;--r:-3deg;--dx:20px"><img src="img/mesa/margherita-azeite.webp" width="480" height="600" loading="lazy" alt="Margherita recebendo um fio de azeite"></figure>
+  <figure class="e" style="--t:65%;--w:200px;--r:-5deg;--dx:20px"><img src="img/mesa/sobremesa-prato-azul.webp" width="480" height="600" loading="lazy" alt="Sobremesa servida no prato azul"></figure>
+  <figure class="d" style="--t:70%;--w:230px;--r:6deg;--dx:40px"><img src="img/mesa/pizza-queijo-puxando.webp" width="480" height="600" loading="lazy" alt="Fatia de pizza com o queijo puxando"></figure>
+  <figure class="e" style="--t:77%;--w:270px;--r:4deg;--dx:0px"><img src="img/mesa/forno.webp" width="480" height="320" loading="lazy" alt="Chef colocando a pizza no forno de azulejos"></figure>
+  <figure class="d" style="--t:82%;--w:220px;--r:-6deg;--dx:10px"><img src="img/mesa/pizzas-mesa.webp" width="480" height="600" loading="lazy" alt="Mesa com duas pizzas"></figure>
+</div>
 <section class="hero"><div class="wrap">
   <div>
     <h1>Pizza napolitana e massa feita na casa</h1>
@@ -427,6 +460,25 @@ let inicial = new URLSearchParams(location.search).get("unidade");
 if (inicial === "pompeia") inicial = "perdizes";
 if (!UNIDADES[inicial]) { try { inicial = localStorage.getItem("lacrosta-unidade"); } catch {} }
 escolher(UNIDADES[inicial] ? inicial : "aguafria");
+
+// Fotos das laterais: um leve deslocamento ao rolar, cada uma num ritmo
+(() => {
+  const figs = [...document.querySelectorAll(".mesa figure")];
+  if (!figs.length || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  let pendente = false;
+  function mover() {
+    pendente = false;
+    if (!matchMedia("(min-width:1380px)").matches) return;
+    const meio = innerHeight / 2;
+    figs.forEach((f, i) => {
+      const r = f.getBoundingClientRect();
+      const vel = [0.06, -0.04, 0.09, -0.07][i % 4];
+      f.style.setProperty("--y", ((r.top + r.height / 2 - meio) * vel).toFixed(1) + "px");
+    });
+  }
+  addEventListener("scroll", () => { if (!pendente) { pendente = true; requestAnimationFrame(mover); } }, { passive: true });
+  addEventListener("resize", mover); mover();
+})();
 </script>
 </body>
 </html>
