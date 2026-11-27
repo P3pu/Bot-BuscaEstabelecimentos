@@ -170,6 +170,51 @@ h3{font:400 1.7rem/1 var(--display);letter-spacing:.03em;margin:0 0 12px}
 .mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
 .unidades{margin:6px 0 0;color:var(--muted-claro);font-size:.95rem}
 
+/* corrente (como nos stories da casa) */
+.corrente{display:block;width:100%;height:22px;color:var(--ouro);opacity:.55;margin:0}
+/* ritual do saco */
+.ritual{margin-top:56px}
+.ritual h3{color:var(--navy);font-size:2rem}
+.passos{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:p}
+.passos li{counter-increment:p;position:relative;min-width:0}
+.passos img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:3px solid var(--navy)}
+.passos li::before{content:counter(p);position:absolute;top:-12px;left:-8px;width:44px;height:44px;border-radius:50%;background:var(--ouro);color:var(--navy-2);font:400 1.6rem/44px var(--display);text-align:center;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);z-index:1}
+.passos b{display:block;font:400 1.35rem/1.05 var(--display);letter-spacing:.03em;color:var(--navy);margin:12px 0 4px}
+.passos p{margin:0;font-size:.95rem;color:var(--muted-claro)}
+.bowl{display:flex;gap:16px;align-items:center;margin-top:26px;background:var(--navy);color:var(--espuma);border-radius:18px;padding:14px}
+.bowl img{width:110px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;flex:none}
+.bowl p{margin:0}.bowl b{color:var(--ouro)}
+/* rodízio: foto do buffet */
+.rod-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:center;margin-bottom:28px}
+.rod-topo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:3px solid rgba(245,248,249,.85);transform:rotate(-1.2deg)}
+/* antes de vir */
+.antes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.horario{background:var(--navy);color:var(--espuma);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+.horario h3{color:var(--ouro)}
+.horario table{width:100%;border-collapse:collapse}
+.horario th,.horario td{padding:9px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+.horario td{text-align:right;font-family:var(--display);font-size:1.25rem;letter-spacing:.03em}
+.horario tr.hoje th,.horario tr.hoje td{color:var(--ouro)}
+.status{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 12px;font:700 .85rem var(--body);background:rgba(255,255,255,.08);margin-bottom:12px}
+.status i{width:9px;height:9px;border-radius:50%;background:#e5554f}
+.status.aberto i{background:#3fd17a;box-shadow:0 0 0 4px rgba(63,209,122,.25)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border:1px solid rgba(12,35,71,.12);border-radius:16px;padding:16px;min-width:0}
+.card b{display:block;font:400 1.3rem/1 var(--display);letter-spacing:.03em;color:var(--navy);margin-bottom:6px}
+.card p{margin:0;font-size:.95rem;color:var(--muted-claro)}
+.card.vale{grid-column:1/-1;background:var(--ouro);border-color:transparent}
+.card.vale p{color:#3b3410}
+.pag{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pag span{font-size:.8rem;font-weight:700;border:1px solid rgba(12,35,71,.2);border-radius:999px;padding:3px 9px;color:var(--navy)}
+/* unidades */
+.seletor{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.seletor button{appearance:none;border:1.5px solid rgba(2,39,91,.3);background:transparent;color:var(--navy);border-radius:999px;padding:9px 16px;font:700 .9rem var(--body);cursor:pointer}
+.seletor button[aria-pressed="true"]{background:var(--navy);color:var(--espuma);border-color:var(--navy)}
+.mural{margin-top:56px;display:grid;grid-template-columns:minmax(0,.45fr) minmax(0,1fr);gap:28px;align-items:center}
+.mural img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:3px solid var(--navy)}
+.mural blockquote{margin:0;font:400 clamp(2rem,4.5vw,3rem)/1 var(--display);color:var(--navy)}
+.mural blockquote span{font-family:var(--script);color:#d9a512;font-size:.8em}
+
 footer{background:var(--navy-2);border-top:1px solid var(--line);padding:40px 0 110px;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer b{font:400 1.5rem var(--script);color:var(--espuma)}
@@ -184,6 +229,8 @@ footer b{font:400 1.5rem var(--script);color:var(--espuma)}
   .hero .wrap,.boil,.local .local-grid{grid-template-columns:minmax(0,1fr)}
   .foto-hero{order:-1;margin:10px 8px 0}
   .listas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+  .rod-topo,.antes,.mural{grid-template-columns:minmax(0,1fr)}
   .canais{grid-template-columns:minmax(0,1fr)}
   .itens{grid-template-columns:minmax(0,1fr)}
   section.bloco{padding:64px 0}
@@ -191,7 +238,7 @@ footer b{font:400 1.5rem var(--script);color:var(--espuma)}
   .barra{display:flex}
 }
 @media (max-width:560px){
-  .precos,.listas,.duas{grid-template-columns:minmax(0,1fr)}
+  .precos,.listas,.duas,.cards{grid-template-columns:minmax(0,1fr)}
   .tabela-boil th,.tabela-boil td{padding:12px 6px}
   .tabela-boil td{font-size:1.35rem}
   .tabela-boil tbody th{padding-left:10px;font-size:.78rem}
@@ -202,12 +249,12 @@ footer b{font:400 1.5rem var(--script);color:var(--espuma)}
 </head>
 <body>
 
-<div class="aviso">Prévia criada por Pedro para mostrar como o site do Santo Mar Tatuapé poderia ficar. Cardápio e preços conforme o PDF da casa; fotos meramente ilustrativas.</div>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Santo Mar Tatuapé poderia ficar. Cardápio e preços conforme o PDF da casa; horários, fotos e informações do Instagram @santomarestaurante.</div>
 
 <header class="topo"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Santo Mar Restaurante, início"><b>Santo Mar</b><small>Restaurante · Tatuapé</small></a>
   <nav class="menu" aria-label="Seções">
-    <a href="#saco">Saco de frutos do mar</a><a href="#rodizio">Rodízio</a><a href="#cardapio">Cardápio</a><a href="#reservas">Reservas</a><a href="#local">Como chegar</a>
+    <a href="#saco">Saco de frutos do mar</a><a href="#rodizio">Rodízio</a><a href="#cardapio">Cardápio</a><a href="#reservas">Reservas</a><a href="#antes">Horário</a><a href="#local">Unidades</a>
   </nav>
   <a class="btn btn-ouro" href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">Reservar mesa</a>
 </div></header>
@@ -216,9 +263,9 @@ footer b{font:400 1.5rem var(--script);color:var(--espuma)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="selo"><b>★ 4,3</b> · 8.291 avaliações no Google</span>
+      <span class="selo"><b>★ 4,3</b> · 8.291 avaliações no Google · <b>1,5 mi</b> no Instagram</span>
       <h1>Frutos do mar no Tatuapé <span class="script">do jeito que o mar pede</span></h1>
-      <p class="sub">Rodízio com buffet frio, buffet quente e pratos volantes, saco de frutos do mar para comer com as mãos, barcas para dividir e drinks autorais.</p>
+      <p class="sub">O seafood boil que viralizou, o primeiro do Brasil com king crab. Rodízio com bebida inclusa, barcas para dividir e drinks autorais.</p>
       <div class="acoes">
         <a class="btn btn-ouro" href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">Reservar mesa</a>
         <a class="btn btn-borda" href="#cardapio">Ver cardápio</a>
@@ -256,12 +303,26 @@ footer b{font:400 1.5rem var(--script);color:var(--espuma)}
     <img src="img/boil-bag.webp" alt="Saco de frutos do mar aberto com lagosta, camarão, linguiça, batata e milho" width="900" height="394" loading="lazy">
     <p class="muted">Valores em reais, por saco.</p>
   </div>
-</div></section>
+</div>
+<div class="wrap ritual">
+  <h3>Como se come <span class="script" style="color:#d9a512;font-size:.8em">sem cerimônia</span></h3>
+  <ol class="passos">
+    <li><img src="img/ritual-babador.webp" alt="Clientes de babador e luvas do Santo Mar diante dos frutos do mar na mesa" width="720" height="960" loading="lazy"><b>Babador e luvas</b><p>Todo mundo ganha babador do Santo Mar e luvas. Vai precisar.</p></li>
+    <li><img src="img/ritual-cozinha.webp" alt="Cozinheiro mostrando o saco de frutos do mar recém-preparado" width="720" height="960" loading="lazy"><b>O saco sai da cozinha</b><p>Fechado, quente, com o molho amanteigado da casa.</p></li>
+    <li><img src="img/ritual-mesa.webp" alt="Garçom despejando o saco de frutos do mar direto sobre a mesa" width="720" height="960" loading="lazy"><b>Direto na mesa</b><p>O garçom abre o saco e espalha tudo no papel, no estilo do sul dos EUA.</p></li>
+    <li><img src="img/ritual-maos.webp" alt="Cliente de babador comendo caranguejo, milho e batata com as mãos" width="720" height="960" loading="lazy"><b>Mão na massa</b><p>Martelinho no caranguejo, pão no molho e ninguém olha o celular.</p></li>
+  </ol>
+  <div class="bowl"><img src="img/boil-bowl.webp" alt="Saco de frutos do mar servido numa tigela azul" width="720" height="960" loading="lazy"><p><b>Prefere no prato?</b> O saco também pode vir servido na tigela, sem ir direto para a mesa. É só pedir.</p></div>
+</div>
+</section>
+<svg class="corrente" viewBox="0 0 1200 22" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="elo" width="44" height="22" patternUnits="userSpaceOnUse"><rect x="3" y="6" width="26" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="25" y="9" width="16" height="4" rx="2" fill="currentColor"/></pattern></defs><rect width="1200" height="22" fill="url(#elo)"/></svg>
 
 <section class="bloco rodizio" id="rodizio"><div class="wrap">
+  <div class="rod-topo"><div>
   <p class="olho">Rodízio de frutos do mar</p>
   <h2>Uma experiência completa <span class="script">à vontade</span></h2>
-  <p class="intro">Buffet frio, buffet quente, pratos volantes e bebidas à vontade.</p>
+  <p class="intro" style="margin-bottom:0">Buffet frio, buffet quente com caranguejo à vontade, pratos volantes que chegam na mesa e bebida inclusa no preço.</p>
+  </div><img src="img/buffet.webp" alt="Buffet quente do rodízio com panelas de paella, moqueca, bobó e camarão" width="960" height="720" loading="lazy"></div>
   <div class="precos">
     <div class="preco"><strong>R$ 135,99<small>por pessoa</small></strong><ul><li>Terça a sexta-feira, no jantar</li><li>Domingo, no jantar</li></ul></div>
     <div class="preco destaque"><strong>R$ 159,99<small>por pessoa</small></strong><ul><li>Sábado, no almoço e no jantar</li><li>Domingo, no almoço</li></ul></div>
@@ -312,32 +373,58 @@ footer b{font:400 1.5rem var(--script);color:var(--espuma)}
   </div>
 </div></section>
 
-<section class="bloco claro local" id="local"><div class="wrap local-grid">
+<section class="bloco claro" id="antes"><div class="wrap">
+  <p class="olho">Antes de vir</p>
+  <h2>Horário e <span class="script">bom saber</span></h2>
+  <p class="intro">Horário da casa no Tatuapé e em Santana, como publicado no Instagram.</p>
+  <div class="antes">
+    <div class="horario">
+      <span class="status" id="status"><i></i><span>Horário de funcionamento</span></span>
+      <table><tbody id="horas"></tbody></table>
+      <p style="margin:12px 0 0;font-size:.9rem;color:var(--muted)">Feriados podem ter horário especial. Confirme pelo WhatsApp.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><b>Pet friendly</b><p>Área externa com água sempre à disposição. Seu pet é bem-vindo no Tatuapé e em Pinheiros.</p></div>
+      <div class="card"><b>Estacionamento</b><p>O Tatuapé não tem estacionamento próprio. Em Santana há valet (R$ 25).</p></div>
+      <div class="card"><b>Pagamento</b><div class="pag"><span>Débito</span><span>Crédito</span><span>PIX</span><span>Dinheiro</span><span>VR</span><span>Alelo</span><span>Ticket</span><span>Sodexo</span></div></div>
+      <div class="card"><b>Couvert</b><p>Couvert artístico de R$ 10,00 por pessoa.</p></div>
+      <div class="card vale"><b>Vale-presente do rodízio</b><p>Mesmo valor do rodízio, sem taxa, válido por 60 dias. Um presente para quem ama frutos do mar.</p></div>
+    </div>
+  </div>
+  <div class="mural">
+    <img src="img/mural-caranguejo.webp" alt="Mural do salão com um caranguejo gigante de coroa sobre um baú de tesouro" width="720" height="960" loading="lazy">
+    <blockquote>Polvo na parede, caranguejo de coroa no mural e o salão cheio de luminária de palha. <span>Aqui o mar é o tema da casa.</span></blockquote>
+  </div>
+</div></section>
+
+<section class="bloco claro local" id="local" style="padding-top:0"><div class="wrap local-grid">
   <div class="info">
     <div>
       <p class="olho">Onde estamos</p>
-      <h2>Santo Mar <span class="script">Tatuapé</span></h2>
+      <h2>Santo Mar <span class="script" id="u-nome">Tatuapé</span></h2>
+    </div>
+    <div class="seletor" role="group" aria-label="Escolha a unidade">
+      <button type="button" data-u="0" aria-pressed="true">Tatuapé</button><button type="button" data-u="1" aria-pressed="false">Santana</button><button type="button" data-u="2" aria-pressed="false">Pinheiros</button>
     </div>
     <dl>
-      <div><dt>Endereço</dt><dd>R. Francisco Marengo, 773<br>Tatuapé, São Paulo – SP, 03313-000</dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5511944672523" target="_blank" rel="noopener">(11) 94467-2523</a></dd></div>
+      <div><dt>Endereço</dt><dd id="u-end">R. Francisco Marengo, 773<br>Tatuapé, São Paulo – SP</dd></div>
+      <div><dt>Contato</dt><dd id="u-tel"><a href="https://wa.me/5511944672523" target="_blank" rel="noopener">(11) 94467-2523</a> · (11) 2942-7594</dd></div>
       <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/santomarestaurante/" target="_blank" rel="noopener">@santomarestaurante</a></dd></div>
     </dl>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-navy" href="https://www.google.com/maps/dir//R.+Francisco+Marengo,+773+-+Tatuap%C3%A9,+S%C3%A3o+Paulo+-+SP,+03313-000" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-navy" id="u-rota" href="https://www.google.com/maps/dir//R.+Francisco+Marengo,+773+-+Tatuap%C3%A9,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Traçar rota</a>
     </div>
-    <p class="unidades">O Santo Mar também tem unidades em Santana e em Pinheiros.</p>
   </div>
   <div class="mapa">
-    <iframe title="Mapa do Santo Mar Restaurante Tatuapé" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    <iframe id="u-mapa" title="Mapa do Santo Mar Restaurante" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
       src="https://maps.google.com/maps?q=R.%20Francisco%20Marengo%2C%20773%20-%20Tatuap%C3%A9%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span><b>Santo Mar</b> · Restaurante de frutos do mar no Tatuapé</span>
-  <span>Prévia de site feita por Pedro</span>
+  <span><b>Santo Mar</b> · Frutos do mar no Tatuapé, em Santana e em Pinheiros</span>
+  <a href="https://www.instagram.com/santomarestaurante/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@santomarestaurante</a><span>Prévia de site feita por Pedro</span>
 </div></footer>
 
 <div class="barra">
@@ -519,6 +606,39 @@ abas.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") { e.preventDefault(); mostrar((i-1+botoes.length) % botoes.length, true); }
 });
 mostrar(0);
+
+// Horário (legendas mais recentes do Instagram, nov/2026). 0 = domingo
+const HORAS = [[[12,17],[19,22]],[],[[12,16],[19,22]],[[12,16],[19,22]],[[12,16],[19,22]],[[12,16],[19,22]],[[12,17],[19,22]]];
+const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const agora = new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+const hoje = agora.getDay(), h = agora.getHours() + agora.getMinutes()/60;
+const fx = t => t.map(([a,b]) => `${a}h–${b}h`).join(" · ");
+document.getElementById("horas").innerHTML = [2,3,4,5,6,0,1].map(d =>
+  `<tr class="${d===hoje?"hoje":""}"><th scope="row">${DIAS[d]}${d===hoje?" (hoje)":""}</th><td>${HORAS[d].length ? fx(HORAS[d]) : "Fechado"}</td></tr>`).join("");
+const aberto = HORAS[hoje].some(([a,b]) => h >= a && h < b);
+const st = document.getElementById("status");
+st.classList.toggle("aberto", aberto);
+st.querySelector("span").textContent = aberto ? "Aberto agora" : "Fechado agora";
+
+// Unidades
+const UN = [
+  {nome:"Tatuapé", end:"R. Francisco Marengo, 773<br>Tatuapé, São Paulo – SP", q:"R. Francisco Marengo, 773 - Tatuapé, São Paulo - SP",
+   tel:'<a href="https://wa.me/5511944672523" target="_blank" rel="noopener">(11) 94467-2523</a> · (11) 2942-7594'},
+  {nome:"Santana", end:"Av. Luiz Dumont Villares, 1306<br>Santana, São Paulo – SP · valet R$ 25", q:"Av. Luiz Dumont Villares, 1306 - Santana, São Paulo - SP",
+   tel:'<a href="https://wa.me/5511942076609" target="_blank" rel="noopener">(11) 94207-6609</a>'},
+  {nome:"Pinheiros", end:"R. Padre Garcia Velho, 72<br>Pinheiros, São Paulo – SP · a casa mais nova", q:"R. Padre Garcia Velho, 72 - Pinheiros, São Paulo - SP",
+   tel:'Reservas pelo link <a href="https://usetag.me/gruposantomar" target="_blank" rel="noopener">usetag.me/gruposantomar</a>'}
+];
+const bts = [...document.querySelectorAll(".seletor button")];
+bts.forEach(b => b.addEventListener("click", () => {
+  const u = UN[+b.dataset.u];
+  bts.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.getElementById("u-nome").textContent = u.nome;
+  document.getElementById("u-end").innerHTML = u.end;
+  document.getElementById("u-tel").innerHTML = u.tel;
+  document.getElementById("u-rota").href = "https://www.google.com/maps/dir//" + encodeURIComponent(u.q);
+  document.getElementById("u-mapa").src = "https://maps.google.com/maps?q=" + encodeURIComponent(u.q) + "&z=16&output=embed";
+}));
 </script>
 </body>
 </html>
