@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parrillada Fuego Celeste</title>
+<meta name="description" content="Parrillada uruguaia em São Paulo desde 2017. Cortes na lenha, cardápio com preços, menu executivo e reservas pelo WhatsApp em Vila Mariana, Moema e Pinheiros.">
+<meta name="theme-color" content="#0e2a52">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --celeste:#5fa8dc; --celeste-claro:#e6f1fa; --marinho:#0e2a52; --sol:#f2b705;
+  --papel:#ffffff; --carvao:#22201e; --ink:#1a2433; --muted:#566273; --linha:#d9e2ec;
+  --display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif; --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;color:var(--marinho)}
+h2{font-size:clamp(2rem,4.5vw,3rem)}
+.intro{max-width:60ch;color:var(--muted);margin:10px 0 28px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* listras da bandeira: divisor entre blocos */
+.listras{height:36px;background:repeating-linear-gradient(180deg,var(--celeste) 0 4px,var(--papel) 4px 8px)}
+
+/* topo */
+.topo{background:var(--papel);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca svg{width:38px;height:38px;flex:none}
+.marca b{font:700 1.35rem/1 var(--display);color:var(--marinho)}
+.marca small{display:block;font:500 .72rem/1.2 var(--body);color:var(--muted)}
+.menu{display:flex;gap:20px;font-weight:500;font-size:.95rem}
+.menu a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-color:var(--celeste)}
+
+/* hero */
+.hero{position:relative;background:var(--carvao);color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,30,.88) 0%,rgba(14,20,30,.55) 55%,rgba(14,20,30,.1) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:clamp(72px,12vw,140px);padding-bottom:clamp(64px,10vw,120px)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,5rem);max-width:13ch}
+.hero p{font-size:1.15rem;max-width:44ch;margin:18px 0 30px;color:#e8eef5}
+.hero .desde{font:italic 500 1.25rem/1 var(--display);color:var(--sol);margin:0 0 14px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);font-size:.98rem}
+.btn-sol{background:var(--sol);color:var(--marinho)}
+.btn-sol:hover{background:#ffc928}
+.btn-linha{border-color:#fff;color:#fff;background:transparent}
+.btn-linha:hover{background:rgba(255,255,255,.12)}
+.btn-marinho{background:var(--marinho);color:#fff}
+.btn-marinho:hover{background:#163d72}
+.btn svg{width:18px;height:18px}
+
+.bloco{padding:clamp(56px,8vw,96px) 0}
+
+/* cortes */
+.cortes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.lista-cortes{list-style:none;margin:0;padding:0;border-top:2px solid var(--marinho)}
+.lista-cortes button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;padding:14px 12px;border-bottom:1px solid var(--linha);cursor:pointer;font-weight:500}
+.lista-cortes button span:last-child{color:var(--muted);white-space:nowrap}
+.lista-cortes button:hover{background:var(--celeste-claro)}
+.lista-cortes button[aria-pressed="true"]{background:var(--marinho);color:#fff}
+.lista-cortes button[aria-pressed="true"] span:last-child{color:var(--sol)}
+.lista-cortes button:focus-visible{outline:2px solid var(--sol);outline-offset:-2px}
+.ficha{position:sticky;top:84px;border:2px solid var(--marinho);border-radius:4px;overflow:hidden;background:var(--papel)}
+.ficha img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ficha .corpo{padding:22px 24px 26px}
+.ficha h3{font-size:clamp(1.7rem,3vw,2.3rem)}
+.ficha .peso{color:var(--muted);margin:6px 0 0}
+.ficha .desc{margin:12px 0 0}
+.ficha .preco{font:700 2rem/1 var(--display);color:var(--marinho);margin:18px 0 0}
+.ponto{margin-top:22px}
+.ponto p{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
+.escala{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.escala div{border-radius:3px;padding:30px 6px 6px;font-size:.74rem;line-height:1.2;text-align:center;color:#fff;font-weight:600;position:relative;opacity:.45}
+.escala div.rec{opacity:1;box-shadow:0 0 0 3px var(--sol)}
+.escala div:nth-child(1){background:linear-gradient(180deg,#5a2a22 0 22%,#a3202f 22% 78%,#5a2a22 78%)}
+.escala div:nth-child(2){background:linear-gradient(180deg,#5a2a22 0 22%,#c4505a 22% 78%,#5a2a22 78%)}
+.escala div:nth-child(3){background:linear-gradient(180deg,#5a2a22 0 22%,#b98273 22% 78%,#5a2a22 78%)}
+.escala div:nth-child(4){background:linear-gradient(180deg,#4d2b21 0 22%,#8a6a58 22% 78%,#4d2b21 78%)}
+.escala span{background:rgba(0,0,0,.35);border-radius:2px;padding:1px 4px}
+.molho{margin:14px 0 0;font-size:.92rem}
+
+/* cardápio */
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.abas button{font:600 .95rem var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--marinho);background:var(--papel);color:var(--marinho);cursor:pointer}
+.abas button[aria-selected="true"]{background:var(--marinho);color:#fff}
+.itens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed var(--linha)}
+.item b{font-weight:600}
+.item .p{font:700 1.08rem var(--display);color:var(--marinho);white-space:nowrap}
+.item small{grid-column:1/-1;color:var(--muted);font-size:.9rem;line-height:1.45}
+.item .sug{color:#9a7400;font-size:.78rem;font-weight:600;margin-left:6px}
+.nota{color:var(--muted);font-size:.88rem;margin-top:20px}
+
+/* destaque com foto */
+.lenha{background:var(--carvao);color:#f1ede8}
+.lenha .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lenha h2{color:#fff}
+.lenha p{color:#d8d2cb;max-width:52ch}
+.lenha img{border-radius:4px}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* executivo */
+.exec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.exec article{border:2px solid var(--marinho);border-radius:4px;padding:26px}
+.exec article.plus{background:var(--celeste-claro)}
+.exec h3{font-size:1.9rem;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.exec h3 span{font-size:1.5rem}
+.exec .sub{color:var(--muted);margin:4px 0 14px}
+.exec dl{margin:0}
+.exec dt{font:700 1.02rem var(--display);color:var(--marinho);margin-top:14px}
+.exec dd{margin:2px 0 0}
+.quando{display:inline-block;background:var(--sol);color:var(--marinho);font-weight:600;border-radius:4px;padding:4px 10px;margin-bottom:22px}
+
+/* casas */
+.casas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.casa{border-top:6px solid var(--celeste);background:var(--papel);box-shadow:0 1px 0 var(--linha);display:flex;flex-direction:column}
+.casa img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ficha{scroll-margin-top:76px}
+.casa .corpo{padding:20px 4px 4px;display:flex;flex-direction:column;gap:8px;flex:1}
+.casa h3{font-size:1.8rem}
+.casa .ano{font:italic 500 1rem var(--display);color:var(--muted)}
+.casa address{font-style:normal}
+.casa ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.casa .acoes{margin-top:auto;padding-top:12px}
+.casa .btn{padding:10px 16px;font-size:.9rem}
+.casa .btn-borda{border-color:var(--marinho);color:var(--marinho)}
+.casa .btn-borda:hover{background:var(--celeste-claro)}
+.horario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;background:var(--papel);border:2px solid var(--marinho);border-radius:4px;padding:24px 26px;margin-bottom:28px}
+.horario h3{font-size:1.8rem}
+.horario .mesmo{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.status{display:inline-block;margin:10px 0 0;font-weight:600;padding:4px 12px;border-radius:999px;background:#eef1f4;color:var(--muted)}
+.status.on{background:var(--sol);color:var(--marinho)}
+.horario dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0;align-self:center}
+.horario dt{font-weight:600}
+.horario dd{margin:0}
+.horario .hoje{color:var(--marinho);background:var(--celeste-claro);border-radius:3px;padding:0 6px;margin:0 -6px}
+@media (max-width:900px){.horario{grid-template-columns:minmax(0,1fr)}}
+.regras{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:.92rem}
+
+footer{background:var(--marinho);color:#cfdcec;padding:36px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:#fff;font-family:var(--display);font-size:1.1rem}
+
+@media (max-width:900px){
+  .menu{display:none}
+  .cortes,.lenha .wrap,.exec{grid-template-columns:minmax(0,1fr)}
+  .ficha{position:static}
+  .casas{grid-template-columns:minmax(0,1fr)}
+  .itens{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Parrillada Fuego Celeste poderia ficar. Cardápio e preços tirados do menu publicado pela casa; fotos do Instagram @fuegocelesteoficial.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#inicio" aria-label="Fuego Celeste, início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#f2b705"><circle cx="20" cy="20" r="8"/><g id="r"><path d="M20 2l2 8h-4z"/><path d="M20 38l-2-8h4z"/><path d="M2 20l8-2v4z"/><path d="M38 20l-8 2v-4z"/></g><use href="#r" transform="rotate(45 20 20)"/></g></svg>
+    <span><b>Fuego Celeste</b><small>Parrillada uruguaya</small></span>
+  </a>
+  <nav class="menu" aria-label="Seções"><a href="#cortes">Cortes</a><a href="#cardapio">Cardápio</a><a href="#executivo">Executivo</a><a href="#casas">Casas e reservas</a></nav>
+</div></header>
+
+<main id="inicio">
+<section class="hero">
+  <img src="img/parrilla-lenha.webp" width="960" height="720" alt="A parrilla a lenha do Fuego Celeste, com carnes na grelha e o letreiro Uruguay nomá">
+  <div class="wrap">
+    <p class="desde">Desde 2017 em São Paulo</p>
+    <h1>Parrilla uruguaia na lenha, à vista do salão</h1>
+    <p>Carnes Black Angus, morcilla, chinchulines, chivito e doce de leite uruguaio. Feito e servido por uruguaios, em Vila Mariana, Moema e Pinheiros. Travellers’ Choice 2026 do Tripadvisor.</p>
+    <div class="acoes">
+      <a class="btn btn-sol" href="#casas">Reservar uma mesa</a>
+      <a class="btn btn-linha" href="#cortes">Ver os cortes</a>
+    </div>
+  </div>
+</section>
+<div class="listras" aria-hidden="true"></div>
+
+<section class="bloco" id="cortes"><div class="wrap">
+  <h2>Escolha o seu corte</h2>
+  <p class="intro">Todos vão para a parrilla a lenha. Toque num corte para ver o peso, o preço e o ponto que a casa recomenda.</p>
+  <div class="cortes">
+    <ul class="lista-cortes" id="lista-cortes"></ul>
+    <article class="ficha" aria-live="polite">
+      <img src="img/bife.webp" width="960" height="720" alt="Bife alto grelhado na lenha, cortado ao meio e rosado por dentro">
+      <div class="corpo" id="ficha"></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="bloco lenha"><div class="wrap">
+  <div>
+    <h2>Uruguay nomá</h2>
+    <p>A parrilla fica no meio do salão, com lenha e fogo à vista. Na mesa chegam cerveja Patricia e Norteña, Pomelo Paso de los Toros e a panqueca de doce de leite que a casa chama de rainha das sobremesas.</p>
+    <p>Para levar, tem o chimichurri da casa. Delivery pelo iFood em cada unidade.</p>
+  </div>
+  <div class="fotos">
+    <img src="img/chivito-brasa.webp" width="960" height="720" loading="lazy" alt="Sanduíche com bandeirinha do Uruguai na frente do fogo da parrilla">
+    <img src="img/panqueca-doce-leite.webp" width="960" height="720" loading="lazy" alt="Panqueca caramelizada com doce de leite e sorvete de nata">
+    <img src="img/linguica-pao.webp" width="960" height="720" loading="lazy" alt="Linguiça uruguaia com pão, chimichurri e taça de vinho">
+    <img src="img/carnes-mesa.webp" width="960" height="720" loading="lazy" alt="Pratos com cortes grelhados na mesa">
+  </div>
+</div></section>
+
+<section class="bloco" id="cardapio"><div class="wrap">
+  <h2>Cardápio</h2>
+  <p class="intro">O mesmo nas três casas. As sugestões da casa estão marcadas.</p>
+  <div class="abas" role="tablist" id="abas"></div>
+  <div class="itens" id="itens" role="tabpanel"></div>
+  <p class="nota">Taxa de serviço opcional. Não aceitamos cheque, vale nem cartão-refeição. Embalagem para viagem: R$ 5.</p>
+</div></section>
+
+<div class="listras" aria-hidden="true"></div>
+<section class="bloco" id="executivo"><div class="wrap">
+  <h2>Menu executivo</h2>
+  <p class="intro">Entrada, prato, acompanhamentos e sobremesa por um preço fechado.</p>
+  <span class="quando">De terça a sexta, só no almoço (exceto feriados)</span>
+  <div class="exec">
+    <article>
+      <h3>Padrão <span>R$ 89,90</span></h3>
+      <p class="sub">Não inclui bebida.</p>
+      <dl>
+        <dt>Entrada</dt><dd>Linguiça com pão e chimichurri, ou salada individual.</dd>
+        <dt>Prato</dt><dd>Picaña de cordeiro (220 g), ojo de bife Black Angus (200 g), coxa e sobrecoxa com chimichurri, ou nhoque de batata artesanal com molho caruso ou sugo.</dd>
+        <dt>Acompanhamentos (2)</dt><dd>Batata frita, salada, arroz, farofa ou cebola caramelizada. Extra: R$ 5,50 cada.</dd>
+        <dt>Sobremesa</dt><dd>Sorvete de nata artesanal com doce de leite.</dd>
+      </dl>
+    </article>
+    <article class="plus">
+      <h3>Plus <span>R$ 129,90</span></h3>
+      <p class="sub">Inclui uma bebida e mais opções.</p>
+      <dl>
+        <dt>Bebida</dt><dd>Água ou refrigerante.</dd>
+        <dt>Entrada</dt><dd>As do Padrão, ou morcilla levemente apimentada, ou matambrito suíno.</dd>
+        <dt>Prato</dt><dd>Os do Padrão, ou bife ancho Black Angus (200 g), asado de tira (300 g) ou milanesa de filé mignon.</dd>
+        <dt>Acompanhamentos (2)</dt><dd>Os do Padrão, ou batata noisette, noisette ao molho caruso, ou papa al plomo com caruso ou gorgonzola.</dd>
+        <dt>Sobremesa</dt><dd>Copa Don Bladimir (sorvete de nata, Jack Daniel’s Honey e nozes pecan caramelizadas) ou sorvete de nata com doce de leite.</dd>
+      </dl>
+    </article>
+  </div>
+</div></section>
+
+<section class="bloco" id="casas" style="background:var(--celeste-claro)"><div class="wrap">
+  <h2>Três casas, reserva pelo WhatsApp</h2>
+  <p class="intro">As reservas são feitas direto com cada casa, por WhatsApp ou ligação. Não fazemos reservas pelo Instagram.</p>
+  <div class="horario">
+    <div><h3>Horário</h3><p class="status" id="status"></p><p class="mesmo">O mesmo nas três casas.</p></div>
+    <dl id="horas"></dl>
+  </div>
+  <div class="casas" id="casas-lista"></div>
+  <div class="regras"><span>Cartões: Visa, Mastercard, Amex, Diners, Hipercard e Elo</span><span>Embalagem para viagem: R$ 5</span><span>Taxa de serviço opcional</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Parrillada Fuego Celeste</b><br>Familia Fuego Celeste, desde 2017.</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<script>
+const CORTES = [
+  {n:"Bife Fuego Celeste", p:"R$ 184,90", g:"350 g", d:"O campeão de vendas da casa: corte especial do bife ancho, muito macio e com marmoreio excelente.", r:1},
+  {n:"Bife de Chorizo Premium", p:"R$ 134,90", g:"350 g", d:"Corte macio, com ótimo marmoreio e a gordura lateral no ponto.", r:1},
+  {n:"Asado de tira", p:"R$ 129,90", g:"300 g, a tira", d:"Costela do dianteiro de novilho Angus, cortada na transversal, com ossos pequenos. O corte símbolo do Uruguai.", r:-1},
+  {n:"Bife Ancho", p:"R$ 159,90", g:"350 g", d:"O ojo de bife ancho com um marmoreio que derrete na boca.", r:-1},
+  {n:"Ojo de Bife", p:"R$ 148,90", g:"350 g", d:"O miolo do bife ancho: magro, alto e muito macio.", r:1, m:"Escolha o molho por cima: gorgonzola, caruso ou sem molho."},
+  {n:"Entraña Black Angus", p:"R$ 149,90", g:"300 g", d:"Magro, fino e alongado, típico do Uruguai. Corte sempre contra as fibras.", r:1},
+  {n:"Vacío especial", p:"R$ 159,90", g:"300 g", d:"A fraldinha uruguaia: magra, saborosa e com ótimo marmoreio.", r:1},
+  {n:"Picaña de Cordero", p:"R$ 138,90", g:"350 g", d:"Picanha de cordeiro, macia e suculenta, com uma camada fina de gordura.", r:-1},
+  {n:"Coxa e sobrecoxa desossada", p:"R$ 89,90", g:"330 g", d:"Frango na brasa com chimichurri.", r:-1},
+  {n:"Milanesa Napolitana", p:"R$ 96,90", g:"com fritas", d:"Filé mignon empanado, muita mozzarella gratinada e molho de tomate italiano caseiro.", r:-1}
+];
+const PONTOS = ["Mal passado","Ao ponto","Ponto mais","Bem passado"];
+
+const CARDAPIO = {
+  "Entradas":[
+    ["Empanadas artesanais","R$ 24,90 cada","Carne, queijo e cebola, ou panceta defumada e mozzarella. Frita ou de forno.",1],
+    ["Matrimonio Uruguayo","R$ 64,90","Uma linguiça e uma morcilla.",1],
+    ["Linguiça uruguaya especial","R$ 34,90","Artesanal, cerca de 100 g, com pão e chimichurri.",1],
+    ["Provoleta na brasa","R$ 49,90","200 g.",1],
+    ["Morcilla","R$ 36,90 cada","Cerca de 80 g: salgada, apimentada ou agridoce."],
+    ["Molleja","R$ 49,90","Timo Black Angus, 200 g."],
+    ["Chinchulin","R$ 31,90","Miúdo típico uruguaio, 200 g."],
+    ["Mix de molleja e chinchulin","R$ 69,90","Cerca de 250 g."],
+    ["Matambrito suíno na brasa","R$ 39,90","200 g de capa da costela com limão, sal, pimenta-do-reino e chimichurri."],
+    ["Braseiro para 2","R$ 289,90","Linguiça, morcilla, carne à escolha até 350 g, frango, fritas, chinchulin, pimentão recheado e cebola na brasa."],
+    ["Cesta de pão","R$ 7,90",""]
+  ],
+  "Típicos e massas":[
+    ["Chivito al plato con fritas","R$ 89,90","Sem pão: carne, alface, tomate, panceta, pimentão caramelizado, presunto, mozzarella, fritas e dois ovos a caballo."],
+    ["Milanesa al pan con fritas","R$ 89,90","Pão artesanal, maionese, alface, tomate, filé mignon empanado, pimentão assado e ovo cozido."],
+    ["Choripan","R$ 39,90","Linguiça uruguaya artesanal no pão, com maionese, alface e tomate."],
+    ["Nhoque artesanal de batata","R$ 79,90","Obrigatório aos domingos no Uruguai. Molho sugo ou caruso."],
+    ["Sorrentinos de presunto e mozzarella","R$ 89,90","Molho sugo ou caruso."],
+    ["Ravióli de mozzarella e manjericão","R$ 89,90","Massa de espinafre. Molho sugo ou caruso."],
+    ["Menu kids","R$ 79,90","Paillard de filé mignon com fritas, ou frango à milanesa com arroz."]
+  ],
+  "Acompanhamentos":[
+    ["Brochete de vegetais","R$ 39,90","Conforme a estação.",1],
+    ["Papa al plomo","R$ 39,90","Batata assada na brasa com gorgonzola e creme de leite, ou molho caruso.",1],
+    ["Boniato al plomo","R$ 39,90","Batata-doce assada na brasa com requeijão ou caruso."],
+    ["Papas noisette al champi","R$ 59,90","350 g com o molho caruso uruguaio: creme de leite, champignon, presunto e caldo de carne.",1],
+    ["Papas fritas al champi","R$ 54,90","350 g com molho caruso.",1],
+    ["Papas noisette","R$ 51,90","350 g."],
+    ["Papas fritas","R$ 45,90","350 g."],
+    ["Pimentão na brasa","R$ 39,90","Meio pimentão recheado com ovo e mozzarella."],
+    ["Cebola caramelizada na brasa","R$ 29,90",""],
+    ["Salada Fuego para 2","R$ 54,90","Rúcula, tomate, palmito, azeitona preta e lascas de parmesão."],
+    ["Salada mista para 2","R$ 44,90","Alface, tomate, cenoura, ovo e cebola, com molho de mostarda e mel."],
+    ["Meia porção de massa","R$ 54,90",""],
+    ["Arroz","R$ 25,90",""],
+    ["Farofa caseira na manteiga","R$ 24,90",""]
+  ],
+  "Sobremesas":[
+    ["Panqueca caramelizada com doce de leite","R$ 38,90","Com sorvete de nata artesanal. A mais pedida.",1],
+    ["Cesta de churros","R$ 38,90","Com sorvete de nata e doce de leite uruguaio.",1],
+    ["Flan uruguayo","R$ 27,90","Com doce de leite uruguaio."],
+    ["Chajá","R$ 34,90","Suspiro, pêssego e chantilly gelado."],
+    ["Massini","R$ 34,90","Pão de ló, chantilly gelado e açúcar caramelizado por cima."],
+    ["Copa Don Pedro Facal","R$ 31,90","Sorvete de creme artesanal, Jack Daniel’s Honey e nozes pecan caramelizadas."],
+    ["Sorvete de nata artesanal","R$ 24,90","Com calda de doce de leite."]
+  ],
+  "Bebidas":[
+    ["Pomelo Paso de los Toros","R$ 36,90","O refrigerante típico uruguaio. Consulte a disponibilidade.",1],
+    ["Cerveza Norteña ou Patricia","R$ 28,90","Lager uruguaia, 473 ml.",1],
+    ["Chopp Patagonia Amber Lager","R$ 18,90",""],
+    ["Chopp Patagonia IPA","R$ 21,90",""],
+    ["Corona Cero","R$ 24,90","Sem álcool."],
+    ["Suco natural de laranja ou limão","R$ 15,90",""],
+    ["Suco de polpa","R$ 15,90","Abacaxi, manga, goiaba ou maracujá."],
+    ["Refrigerantes","R$ 11,90","Coca, Guaraná, Soda Limão e Tônica, normais ou zero."],
+    ["H2O Limoneto","R$ 11,90",""],
+    ["Água mineral","R$ 10,90",""]
+  ]
+};
+
+const CASAS = [
+  {n:"Vila Mariana", ano:"A primeira casa, de 2017", end:"Rua Joaquim Távora, 1068, Vila Mariana", whats:"5511966274747", whatsTxt:"(11) 96627-4747",
+   foto:"img/vila-mariana.webp", alt:"Salão da unidade Vila Mariana sob o toldo listrado em azul e branco",
+   ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-vila-mariana-vila-mariana/fa08513e-f5ec-44ff-864f-bf9f8e29ebfa",
+   extras:["Parrilla a lenha à vista","Travellers’ Choice 2026 do Tripadvisor"]},
+  {n:"Moema", ano:"Desde 2021", end:"Avenida Jacutinga, 365, Moema", whats:"5511937211427", whatsTxt:"(11) 93721-1427",
+   foto:"img/moema.webp", alt:"Salão da unidade Moema, com arcos, lustres e o balcão",
+   ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-moema-indianopolis/49ba2063-98d1-434c-9040-71615fcabc30",
+   extras:["Decoração que lembra o Uruguai antigo","Confraternizações a partir de 10 pessoas"]},
+  {n:"Pinheiros", ano:"A casa nova, de 2025", end:"Rua Dr. Roberto Kikawa, 157, Pinheiros", whats:"5511975530722", whatsTxt:"(11) 97553-0722",
+   foto:"img/pinheiros.webp", alt:"Salão da unidade Pinheiros com teto de vidro e o sol do Fuego Celeste na parede",
+   ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-pinheiros-pinheiros/fca22144-bafb-44cc-8892-d2ce671104ae",
+   extras:["150 lugares e teto de vidro retrátil","Parrilla no meio do salão","Deck com área pet","Noites de tango ao vivo","Confraternizações a partir de 10 pessoas"]}
+];
+
+const icoWhats = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// cortes
+const lista = document.getElementById("lista-cortes");
+lista.innerHTML = CORTES.map((c,i) => `<li><button type="button" aria-pressed="${i===0}" data-i="${i}"><span>${esc(c.n)}</span><span>${c.p}</span></button></li>`).join("");
+function mostrarCorte(i){
+  const c = CORTES[i];
+  lista.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+  const rec = c.r === 1;
+  document.getElementById("ficha").innerHTML = `
+    <h3>${esc(c.n)}</h3>
+    <p class="peso">${esc(c.g)}</p>
+    <p class="desc">${esc(c.d)}</p>
+    <p class="preco">${c.p}</p>
+    ${rec ? `<div class="ponto"><p>A casa recomenda pedir ao ponto.</p>
+      <div class="escala">${PONTOS.map((p,k) => `<div class="${k===1?"rec":""}"><span>${p}</span></div>`).join("")}</div></div>`
+      : `<div class="ponto"><p>Peça no ponto que preferir.</p>
+      <div class="escala">${PONTOS.map(p => `<div class="rec"><span>${p}</span></div>`).join("")}</div></div>`}
+    ${c.m ? `<p class="molho">${esc(c.m)}</p>` : ""}`;
+}
+lista.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  mostrarCorte(+b.dataset.i);
+  if (matchMedia("(max-width:900px)").matches) {
+    const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    document.querySelector(".ficha").scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"});
+  }
+});
+mostrarCorte(0);
+
+// cardápio em abas
+const abas = document.getElementById("abas"), itens = document.getElementById("itens");
+const nomes = Object.keys(CARDAPIO);
+abas.innerHTML = nomes.map((n,i) => `<button type="button" role="tab" aria-selected="${i===0}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+function mostrarAba(n){
+  abas.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.n === n));
+  itens.innerHTML = CARDAPIO[n].map(([t,p,d,s]) => `<div class="item"><b>${esc(t)}${s?'<span class="sug">sugestão da casa</span>':""}</b><span class="p">${p}</span>${d?`<small>${esc(d)}</small>`:""}</div>`).join("");
+}
+abas.addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostrarAba(b.dataset.n); });
+abas.addEventListener("keydown", e => {
+  if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
+  const bs = [...abas.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+  const j = (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length; bs[j].focus(); mostrarAba(bs[j].dataset.n);
+});
+mostrarAba(nomes[0]);
+
+// horário (igual nas três casas). Faixas em minutos; dia 0 = domingo.
+const HORAS = {0:[[720,960]],1:[],2:[[720,900],[1110,1320]],3:[[720,900],[1110,1320]],4:[[720,900],[1110,1320]],5:[[720,900],[1110,1320]],6:[[720,1320]]};
+const LINHAS = [["Segunda","Fechado",[1]],["Terça a sexta","12h às 15h e 18h30 às 22h",[2,3,4,5]],["Sábado e feriados","12h às 22h, sem intervalo",[6]],["Domingo","12h às 16h",[0]]];
+function horaSP(){ const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value; return {dia:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), min:+g("hour")*60 + +g("minute")}; }
+const agora = horaSP(), aberto = HORAS[agora.dia].some(([a,b]) => agora.min >= a && agora.min < b);
+const st = document.getElementById("status"); st.textContent = aberto ? "Aberto agora" : "Fechado agora"; st.classList.toggle("on", aberto);
+document.getElementById("horas").innerHTML = LINHAS.map(([d,h,dias]) => { const c = dias.includes(agora.dia) ? ' class="hoje"' : ""; return `<dt${c}>${d}</dt><dd${c}>${h}</dd>`; }).join("");
+
+// casas
+document.getElementById("casas-lista").innerHTML = CASAS.map(c => {
+  const msg = encodeURIComponent(`Olá, gostaria de reservar uma mesa no Fuego Celeste ${c.n}`);
+  return `<article class="casa">
+    <img${c.cls ? ` class="${c.cls}"` : ""} src="${c.foto}" width="960" height="720" loading="lazy" alt="${esc(c.alt)}">
+    <div class="corpo">
+      <h3>${c.n}</h3>
+      <span class="ano">${c.ano}</span>
+      <address>${esc(c.end)}</address>
+      <ul>${c.extras.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="acoes">
+        <a class="btn btn-marinho" href="https://wa.me/${c.whats}?text=${msg}" target="_blank" rel="noopener">${icoWhats}Reservar ${c.whatsTxt}</a>
+        <a class="btn btn-borda" href="${c.ifood}" target="_blank" rel="noopener">Pedir no iFood</a>
+        <a class="btn btn-borda" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Fuego Celeste " + c.end + ", São Paulo")}" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+  </article>`;
+}).join("");
+</script>
+</body>
+</html>
