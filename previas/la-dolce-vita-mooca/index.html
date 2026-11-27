@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>La Dolce Vita Mooca</title>
+<meta name="description" content="Cozinha romana na Mooca: carbonara sem creme de leite, receitas da nonna, almoço executivo, terça romântica e quinta de pizza. Reservas pelo WhatsApp.">
+<meta name="theme-color" content="#b8262b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{
+  --rosso:#b8262b; --verde:#2f6b3f; --crema:#fbf5ea; --carta:#fffdf8; --ink:#2a1d17; --muted:#6f5d52; --linha:#eadfcd; --oro:#c79a3a;
+  --display:"Bodoni Moda",Didot,Georgia,serif; --body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--carta);color:var(--ink);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--rosso);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(2.1rem,5vw,3.3rem)}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+.intro{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+.xadrez{height:18px;background:
+  repeating-linear-gradient(90deg,rgba(184,38,43,.85) 0 18px,transparent 18px 36px),
+  repeating-linear-gradient(0deg,rgba(184,38,43,.55) 0 9px,transparent 9px 18px),#fff}
+
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:74px}
+.logo{text-decoration:none;font:italic 500 1.9rem/1 var(--display);color:var(--rosso)}
+.logo small{font:500 .82rem var(--body);font-style:normal;color:var(--muted);margin-left:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:3px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:.96rem}
+.btn-rosso{background:var(--rosso);color:#fff}
+.btn-rosso:hover{background:#9c1f24}
+.btn-borda{border-color:var(--ink)}
+.btn-borda:hover{background:var(--crema)}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(26px,4vw,52px);padding-bottom:clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem)}
+.hero h1 em{display:block;font-size:.5em;color:var(--verde);margin-top:10px}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:42ch;margin:18px 0 26px}
+.hero img{aspect-ratio:4/3;object-fit:cover;border:10px solid #fff;box-shadow:0 18px 40px -20px rgba(42,29,23,.5);transform:rotate(1.2deg)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+.bloco{padding:clamp(60px,8vw,100px) 0}
+
+/* a semana: elemento principal */
+.semana{background:var(--crema)}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--ink);background:#fff}
+.dia{padding:16px 12px 20px;border-right:1px solid var(--linha);min-height:190px;display:flex;flex-direction:column;gap:6px}
+.dia:last-child{border-right:0}
+.dia h3{font:700 .95rem var(--body);color:var(--muted)}
+.dia b{font:500 1.2rem/1.15 var(--display)}
+.dia .preco{font:700 1.05rem var(--body);color:var(--rosso);margin-top:auto}
+.dia.fechado{background:repeating-linear-gradient(135deg,#fff 0 8px,#f6efe4 8px 16px)}
+.dia.hoje{outline:3px solid var(--rosso);outline-offset:-3px;position:relative}
+.dia.hoje h3::after{content:" · hoje";color:var(--rosso)}
+.exec{display:grid;grid-template-columns:auto 1fr auto;gap:18px 26px;align-items:center;margin-top:26px;background:var(--verde);color:#fff;padding:22px 26px}
+.exec h3{font-size:1.7rem}
+.exec p{margin:0;opacity:.9}
+.exec .valor{font:700 2rem/1 var(--display)}
+
+/* pratos */
+.pratos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px)}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{padding:14px 0;border-bottom:1px solid var(--linha);display:flex;justify-content:space-between;gap:16px}
+.lista li b{font:500 1.2rem var(--display)}
+.lista li span{color:var(--muted);font-size:.92rem}
+.lista .p{color:var(--rosso);font-weight:700;white-space:nowrap}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaico img{aspect-ratio:1/1;object-fit:cover}
+
+/* história */
+.historia{background:var(--rosso);color:#fff}
+.historia .wrap{max-width:820px;text-align:center}
+.historia blockquote{margin:0;font:italic 500 clamp(1.7rem,4vw,2.6rem)/1.2 var(--display)}
+.historia p{opacity:.92;margin:22px auto 0;max-width:56ch}
+
+/* eventos */
+.eventos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ev{border-top:3px solid var(--verde);padding-top:14px}
+.ev h3{font-size:1.45rem}
+.ev p{color:var(--muted);margin:6px 0 0}
+
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.visita img{aspect-ratio:4/3;object-fit:cover}
+
+footer{background:var(--ink);color:#e5d8c8;padding:28px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:900px){
+  .hero .wrap,.pratos,.visita .wrap{grid-template-columns:minmax(0,1fr)}
+  .dias{grid-template-columns:minmax(0,1fr)}
+  .dia{min-height:0;border-right:0;border-bottom:1px solid var(--linha);flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .dia h3{width:100%}
+  .dia .preco{margin-top:0}
+  .exec{grid-template-columns:minmax(0,1fr)}
+  .eventos{grid-template-columns:minmax(0,1fr)}
+  .topo .btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da La Dolce Vita poderia ficar. Pratos e valores conforme os posts do Instagram @dolcevita_mooca; fotos da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#">La Dolce Vita<small>Mooca</small></a>
+  <a class="btn btn-rosso" data-whats href="#">Reservar mesa</a>
+</div></header>
+<div class="xadrez" aria-hidden="true"></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Cozinha romana na Mooca<em>A Itália que abraça você</em></h1>
+    <p>Elisa e Riccardo vieram de Roma e trouxeram as receitas da nonna. Aqui a carbonara é feita como lá: sem creme de leite.</p>
+    <div class="acoes">
+      <a class="btn btn-rosso" data-whats href="#">Reservar pelo WhatsApp</a>
+      <a class="btn btn-borda" href="#semana">Ver a semana</a>
+    </div>
+  </div>
+  <img src="img/antipasto.webp" width="960" height="720" alt="Tábua de antipasto com burrata, presunto e pães">
+</div></section>
+
+<section class="bloco semana" id="semana"><div class="wrap">
+  <h2>Cada dia tem o seu programa</h2>
+  <p class="intro">Reserve pelo WhatsApp e diga qual noite quer vir.</p>
+  <div class="dias" id="dias">
+    <div class="dia fechado" data-d="1"><h3>Segunda</h3><b>Fechado</b></div>
+    <div class="dia" data-d="2"><h3>Terça</h3><b>Jantar romântico</b><span class="preco">R$ 129 por pessoa</span></div>
+    <div class="dia" data-d="3"><h3>Quarta</h3><b>Cardápio da casa</b></div>
+    <div class="dia" data-d="4"><h3>Quinta</h3><b>Rodízio de pizza e pinsa romana</b><span class="preco">R$ 99</span></div>
+    <div class="dia" data-d="5"><h3>Sexta</h3><b>Cardápio da casa</b></div>
+    <div class="dia" data-d="6"><h3>Sábado</h3><b>Cardápio da casa</b></div>
+    <div class="dia" data-d="0"><h3>Domingo</h3><b>Almoço e jantar</b></div>
+  </div>
+  <div class="exec">
+    <h3>Almoço executivo</h3>
+    <p>Entrada, prato principal e sobremesa.</p>
+    <span class="valor">R$ 79</span>
+  </div>
+</div></section>
+
+<section class="bloco"><div class="wrap pratos">
+  <div>
+    <h2>Da cozinha da nonna</h2>
+    <p class="intro">Alguns pratos que saem da cozinha. O cardápio completo está na casa.</p>
+    <ul class="lista">
+      <li><div><b>Carbonara</b><br><span>Do jeito romano, sem creme de leite</span></div></li>
+      <li><div><b>Amatriciana</b></div></li>
+      <li><div><b>Cavatelli ao ragù</b></div></li>
+      <li><div><b>Gnocchi alla sorrentina</b></div></li>
+      <li><div><b>Penne alla norma</b></div></li>
+      <li><div><b>Parmigiana</b></div></li>
+      <li><div><b>Antipasto Dolce Vita</b><br><span>Serve 4 pessoas</span></div><span class="p">R$ 178 a 188</span></li>
+    </ul>
+  </div>
+  <div class="mosaico">
+    <img src="img/spaghetti.webp" width="960" height="720" loading="lazy" alt="Spaghetti servido no prato">
+    <img src="img/ravioli.webp" width="960" height="720" loading="lazy" alt="Ravioli ao molho">
+    <img src="img/ossobuco-risoto.webp" width="960" height="720" loading="lazy" alt="Ossobuco sobre risoto">
+    <img src="img/arancini.webp" width="960" height="720" loading="lazy" alt="Arancini dourados">
+  </div>
+</div></section>
+
+<section class="bloco historia"><div class="wrap">
+  <blockquote>Receitas da nonna, feitas por romanos, na Mooca</blockquote>
+  <p>A casa é comandada por Elisa e Riccardo. São mais de mil avaliações no Google, com nota 4,8, e a casa já apareceu na Record TV.</p>
+</div></section>
+
+<section class="bloco"><div class="wrap">
+  <h2>Noites especiais</h2>
+  <p class="intro">As datas saem no Instagram; a reserva é sempre pelo WhatsApp.</p>
+  <div class="eventos">
+    <article class="ev"><h3>Samba com Pixuléh</h3><p>Música ao vivo no salão.</p></article>
+    <article class="ev"><h3>Jantar degustação</h3><p>Menu em etapas acompanhado de vinhos.</p></article>
+    <article class="ev"><h3>Réveillon 2027</h3><p>R$ 470 por pessoa.</p></article>
+  </div>
+</div></section>
+
+<section class="bloco visita" style="background:var(--crema)"><div class="wrap">
+  <img src="img/varanda.webp" width="960" height="720" loading="lazy" alt="Varanda da La Dolce Vita com toldo vermelho na calçada">
+  <div>
+    <h2>Venha jantar</h2>
+    <p>Rua Guaimbé, 277, Mooca, São Paulo<br>Abrimos de terça a domingo. Domingo tem almoço e jantar.</p>
+    <div class="acoes">
+      <a class="btn btn-rosso" data-whats href="#">Reservar (11) 99779-8293</a>
+      <a class="btn btn-borda" href="https://www.google.com/maps/search/?api=1&query=La%20Dolce%20Vita%20Rua%20Guaimb%C3%A9%20277%20Mooca%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<div class="xadrez" aria-hidden="true"></div>
+<footer><div class="wrap"><span>La Dolce Vita · Cozinha romana · Mooca, São Paulo</span><span>Prévia de site feita por Pedro</span></div></footer>
+
+<script>
+const WHATS = "5511997798293";
+document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Ciao! Gostaria de reservar uma mesa na La Dolce Vita."); a.target = "_blank"; a.rel = "noopener"; });
+const wd = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short"}).format(new Date());
+const d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(wd);
+document.querySelector(`.dia[data-d="${d}"]`).classList.add("hoje");
+</script>
+</body>
+</html>
