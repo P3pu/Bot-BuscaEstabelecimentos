@@ -84,6 +84,8 @@ export const PREVIAS_PROPRIAS = {
   "17526257169363603809": { pasta: "poncho-verde" },                            // Poncho Verde (Shopping Butantã e Max), feita do Instagram
   "18269423644066878546": { pasta: "la-crosta-forneria", cardapioPdf: true },   // La Crosta Forneria (Pompeia e Água Fria)
   "essencial-sp": { pasta: "grupo-essencial", jaTemSite: true },                // Grupo Essencial (Embu das Artes), lead manual, sem cid do Google
+  "14523920013893158595": { pasta: "fuego-celeste" },                        // Fuego Celeste Vila Mariana
+  "13139081881647326766": { pasta: "fuego-celeste" },                        // Fuego Celeste Pinheiros
 };
 
 export function linkPrevia(base, lead) {
