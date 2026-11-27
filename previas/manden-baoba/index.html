@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Manden Baobá</title>
+<meta name="description" content="Comida africana na Vila Mariana, a 3 minutos do metrô. Pratos de Angola, Mali, Etiópia e mais. Reservas pelo WhatsApp.">
+<meta name="theme-color" content="#5a2e17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{
+  --terra:#5a2e17; --barro:#a4532a; --mostarda:#e0a21f; --folha:#2e5a3a; --creme:#f7eddc; --papel:#fffaf1;
+  --ink:#2a170c; --muted:#6e5442; --linha:#e7d6bd;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Literata",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--ink);font:17px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--mostarda);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,5vw,3.2rem)}
+.aviso{background:#fff7d6;color:#4a3d00;font:.8rem/1.5 system-ui,sans-serif;text-align:center;padding:8px 16px}
+.intro{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+
+/* faixa de padrão: o elemento que marca a página */
+.padrao{height:26px;background:
+  linear-gradient(135deg,var(--terra) 25%,transparent 25%) 0 0/26px 26px,
+  linear-gradient(225deg,var(--terra) 25%,transparent 25%) 0 0/26px 26px,
+  linear-gradient(90deg,var(--mostarda) 0 33%,var(--barro) 33% 66%,var(--folha) 66%) 0 0/78px 26px}
+
+.topo{background:var(--terra);color:var(--creme)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.logo{text-decoration:none;font:800 1.6rem/1 var(--display)}
+.logo span{color:var(--mostarda)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:700 .98rem var(--display);text-decoration:none;border:2px solid transparent}
+.btn-mostarda{background:var(--mostarda);color:var(--terra)}
+.btn-mostarda:hover{background:#f0b737}
+.btn-creme{border-color:var(--creme);color:var(--creme)}
+.btn-creme:hover{background:rgba(247,237,220,.12)}
+.btn-terra{border-color:var(--terra);color:var(--terra)}
+.btn-terra:hover{background:var(--creme)}
+
+.hero{background:var(--terra);color:var(--creme)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(2.8rem,7.5vw,5.6rem)}
+.hero p{font-size:1.12rem;max-width:42ch;margin:18px 0 26px;color:#ecdcc4}
+.hero img{border-radius:50% 50% 18px 18px;aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.status{margin-top:22px;font:600 .95rem var(--display);display:flex;align-items:center;gap:8px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#bba68c}
+.status.on::before{background:#9ad36e}
+
+.bloco{padding:clamp(60px,8vw,100px) 0}
+
+/* pratos por país */
+.paises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pais{background:var(--creme);border-radius:18px;padding:24px 24px 26px;border-top:8px solid var(--barro)}
+.pais:nth-child(2){border-top-color:var(--mostarda)}
+.pais:nth-child(3){border-top-color:var(--folha)}
+.pais h3{font-size:1.7rem}
+.pais ul{list-style:none;margin:14px 0 0;padding:0}
+.pais li{padding:8px 0;border-bottom:1px dashed var(--linha)}
+.pais li:last-child{border:0}
+.tambem{margin-top:26px;color:var(--muted)}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.fotos img{aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+
+/* história */
+.historia{background:var(--creme)}
+.historia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.citacao{font:800 clamp(1.7rem,3.6vw,2.5rem)/1.15 var(--display);color:var(--terra);margin:0}
+.historia p{max-width:48ch}
+.midia{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
+.midia li{background:var(--papel);border:1.5px solid var(--terra);border-radius:999px;padding:6px 14px;font:600 .88rem var(--display)}
+
+/* eventos */
+.eventos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.card{border:2px solid var(--terra);border-radius:18px;padding:26px}
+.card h3{font-size:1.6rem}
+.card p{color:var(--muted);margin:10px 0 20px}
+
+/* visita */
+.visita{background:var(--terra);color:var(--creme)}
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.visita h2{color:var(--creme)}
+.horas{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:20px 0 0}
+.horas dd{margin:0}
+.horas .hoje{color:var(--mostarda);font-weight:600}
+
+footer{background:var(--ink);color:#d6c3a8;padding:28px 0;font:.9rem/1.5 system-ui,sans-serif}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:860px){
+  .hero .wrap,.historia .wrap,.visita .wrap,.eventos{grid-template-columns:minmax(0,1fr)}
+  .paises{grid-template-columns:minmax(0,1fr)}
+  .fotos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topo .btn{display:none}
+}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Manden Baobá poderia ficar. Pratos, horário e links conforme o Instagram @restaurantemandenbaoba e o Linktree; fotos da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#">Manden <span>Baobá</span></a>
+  <a class="btn btn-mostarda" data-whats href="#">Reservar mesa</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Comida africana na Vila Mariana</h1>
+    <p>Mufete de Angola, tigadèguèna do Mali, injera da Etiópia. Uma casinha pequena, a 3 minutos do metrô Vila Mariana, que carrega a África inteira.</p>
+    <div class="acoes">
+      <a class="btn btn-mostarda" data-whats href="#">Reservar pelo WhatsApp</a>
+      <a class="btn btn-creme" href="https://pedido.anota.ai/loja/manden-baoba-culinaria-africana?from=site" target="_blank" rel="noopener">Ver cardápio e pedir</a>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+  <img src="img/funge-frango.webp" width="960" height="720" alt="Prato com funge, frango, couve e farofa servido na pedra">
+</div></section>
+<div class="padrao" aria-hidden="true"></div>
+
+<section class="bloco"><div class="wrap">
+  <h2>Uma viagem pelo continente</h2>
+  <p class="intro">Receitas de Angola, Congo, Nigéria, Mali, África do Sul, Benin, São Tomé e Guiné. Alguns dos pratos que já passaram pela mesa:</p>
+  <div class="paises">
+    <article class="pais"><h3>Angola</h3><ul><li>Mufete</li><li>Funge</li><li>Kizaca</li><li>Calulu de peixe seco</li></ul></article>
+    <article class="pais"><h3>Mali</h3><ul><li>Tigadèguèna</li></ul></article>
+    <article class="pais"><h3>Etiópia</h3><ul><li>Injera</li></ul></article>
+  </div>
+  <p class="tambem">Também na mesa: frango ao curry, banana-da-terra, feijão e drinks autorais, como o de hibisco. O cardápio completo, com preços, está no <a href="https://pedido.anota.ai/loja/manden-baoba-culinaria-africana?from=site" target="_blank" rel="noopener">pedido online</a>.</p>
+  <div class="fotos">
+    <img src="img/feijao-funge.webp" width="960" height="720" loading="lazy" alt="Feijão com carne e funge">
+    <img src="img/banana-couve.webp" width="960" height="720" loading="lazy" alt="Banana-da-terra, couve e carne">
+    <img src="img/prato-servido.webp" width="960" height="720" loading="lazy" alt="Prato servido à mesa">
+    <img src="img/drink-hibisco.webp" width="960" height="720" loading="lazy" alt="Drink de hibisco com limão">
+  </div>
+</div></section>
+
+<section class="bloco historia"><div class="wrap">
+  <div>
+    <p class="citacao">“A nossa casinha é pequena, mas carrega a África inteira.”</p>
+  </div>
+  <div>
+    <p>O Manden Baobá foi fundado por Laila Santos e completou 3 anos em outubro de 2026. Tem 4,8 estrelas no Google, com mais de mil avaliações.</p>
+    <p>Já apareceu em:</p>
+    <ul class="midia"><li>TV Globo, Paulistar</li><li>Guia da Culinária Imigrante de SP</li><li>Itaú Cultural e Feira Preta</li></ul>
+  </div>
+</div></section>
+
+<section class="bloco"><div class="wrap">
+  <h2>Eventos e empresas</h2>
+  <p class="intro">Além do salão, o Manden recebe noites especiais e leva a comida para fora.</p>
+  <div class="eventos">
+    <article class="card"><h3>Noites na casa</h3><p>Noite da Sinfonia, Kizomba Sunset, Dia da África e rodas de conversa. As datas saem no Instagram.</p><a class="btn btn-terra" href="https://www.instagram.com/restaurantemandenbaoba/" target="_blank" rel="noopener">Ver a agenda</a></article>
+    <article class="card"><h3>Manden com você</h3><p>Refeições africanas para empresas e eventos. Conte o que precisa no formulário.</p><a class="btn btn-terra" href="https://form.typeform.com/to/QEjcGE4j" target="_blank" rel="noopener">Pedir orçamento</a></article>
+  </div>
+</div></section>
+
+<div class="padrao" aria-hidden="true"></div>
+<section class="bloco visita"><div class="wrap">
+  <div>
+    <h2>Venha nos visitar</h2>
+    <p>Rua Capitão Cavalcanti, 33, Vila Mariana<br>A 3 minutos do metrô Vila Mariana</p>
+    <div class="acoes"><a class="btn btn-mostarda" data-whats href="#">Reservar (11) 97069-1726</a>
+    <a class="btn btn-creme" href="https://www.google.com/maps/search/?api=1&query=Manden%20Baob%C3%A1%20Rua%20Capit%C3%A3o%20Cavalcanti%2033%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a></div>
+  </div>
+  <div>
+    <h3 style="font-size:1.6rem">Horário</h3>
+    <dl class="horas" id="horas"></dl>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Manden Baobá · Culinária africana · Vila Mariana, São Paulo</span><span>Prévia de site feita por Pedro</span></div></footer>
+
+<script>
+const WHATS = "5511970691726";
+document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Quero fazer uma reserva no Manden Baobá."); a.target = "_blank"; a.rel = "noopener"; });
+// dia 0 = domingo; faixas em minutos
+const HORAS = {0:[720,960],1:null,2:[720,1080],3:[720,1080],4:[720,1080],5:[720,1320],6:[720,1320]};
+const LINHAS = [["Segunda","Fechado",[1]],["Terça a quinta","12h às 18h",[2,3,4]],["Sexta e sábado","12h às 22h",[5,6]],["Domingo","12h às 16h",[0]]];
+const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const g = t => p.find(x => x.type === t).value;
+const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), min = +g("hour")*60 + +g("minute");
+const h = HORAS[dia], aberto = !!h && min >= h[0] && min < h[1];
+const st = document.getElementById("status"); st.textContent = aberto ? `Aberto agora, até ${h[1]/60}h` : "Fechado agora"; st.classList.toggle("on", aberto);
+document.getElementById("horas").innerHTML = LINHAS.map(([d,t,ds]) => { const c = ds.includes(dia) ? ' class="hoje"' : ""; return `<dt${c}>${d}</dt><dd${c}>${t}</dd>`; }).join("");
+</script>
+</body>
+</html>
