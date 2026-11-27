@@ -6,134 +6,146 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Manden Baobá</title>
 <meta name="description" content="Comida africana na Vila Mariana, a 3 minutos do metrô. Pratos de Angola, Mali, Etiópia e mais. Reservas pelo WhatsApp.">
-<meta name="theme-color" content="#5a2e17">
+<meta name="theme-color" content="#3d2314">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
 <style>
 :root{
-  --terra:#5a2e17; --barro:#a4532a; --mostarda:#e0a21f; --folha:#2e5a3a; --creme:#f7eddc; --papel:#fffaf1;
-  --ink:#2a170c; --muted:#6e5442; --linha:#e7d6bd;
+  --lama:#3d2314; --lama2:#5a331d; --ocre:#c8792f; --mostarda:#e3a62a; --cru:#efe2c8; --papel:#fbf4e6; --folha:#3e5b39;
+  --ink:#24140b; --muted:#6d5442; --linha:#e2d0b0;
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Literata",Georgia,serif;
+  /* bogolan: marcas de lama sobre algodão cru, desenhadas em SVG */
+  --bogolan:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%239a6a45' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 18l12-10 12 10 12-10 12 10 12-10 12 10 12-10'/%3E%3Cpath d='M6 88l12-10 12 10 12-10 12 10 12-10 12 10 12-10'/%3E%3Cpath d='M30 36v24M18 48h24'/%3E%3Ccircle cx='72' cy='48' r='9'/%3E%3C/g%3E%3Cg fill='%239a6a45'%3E%3Ccircle cx='72' cy='48' r='3'/%3E%3Ccircle cx='12' cy='32' r='2.5'/%3E%3Ccircle cx='48' cy='32' r='2.5'/%3E%3Ccircle cx='84' cy='66' r='2.5'/%3E%3Ccircle cx='48' cy='66' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--ink);font:17px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
 :focus-visible{outline:3px solid var(--mostarda);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,5vw,3.2rem)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,5vw,3.3rem)}
 .aviso{background:#fff7d6;color:#4a3d00;font:.8rem/1.5 system-ui,sans-serif;text-align:center;padding:8px 16px}
 .intro{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+.tecido{background-color:var(--lama);background-image:var(--bogolan);background-size:96px 96px;color:var(--cru)}
+.faixa{height:34px;background-color:var(--lama);background-image:var(--bogolan);background-size:34px 34px;border-top:3px solid var(--mostarda);border-bottom:3px solid var(--mostarda)}
 
-/* faixa de padrão: o elemento que marca a página */
-.padrao{height:26px;background:
-  linear-gradient(135deg,var(--terra) 25%,transparent 25%) 0 0/26px 26px,
-  linear-gradient(225deg,var(--terra) 25%,transparent 25%) 0 0/26px 26px,
-  linear-gradient(90deg,var(--mostarda) 0 33%,var(--barro) 33% 66%,var(--folha) 66%) 0 0/78px 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:4px;font:700 .98rem var(--display);text-decoration:none;border:2px solid transparent}
+.btn-mostarda{background:var(--mostarda);color:var(--ink)}
+.btn-mostarda:hover{background:#f0b940}
+.btn-cru{border-color:var(--cru);color:var(--cru);background:rgba(61,35,20,.6)}
+.btn-lama{border-color:var(--lama);color:var(--lama)}
+.btn-lama:hover{background:var(--cru)}
 
-.topo{background:var(--terra);color:var(--creme)}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
-.logo{text-decoration:none;font:800 1.6rem/1 var(--display)}
+/* abertura: o baobá sobre o tecido */
+.abre{position:relative;overflow:hidden}
+.abre .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,60px);align-items:end;padding-top:24px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0 30px;grid-column:1/-1}
+.logo{font:800 1.5rem/1 var(--display);text-decoration:none}
 .logo span{color:var(--mostarda)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font:700 .98rem var(--display);text-decoration:none;border:2px solid transparent}
-.btn-mostarda{background:var(--mostarda);color:var(--terra)}
-.btn-mostarda:hover{background:#f0b737}
-.btn-creme{border-color:var(--creme);color:var(--creme)}
-.btn-creme:hover{background:rgba(247,237,220,.12)}
-.btn-terra{border-color:var(--terra);color:var(--terra)}
-.btn-terra:hover{background:var(--creme)}
-
-.hero{background:var(--terra);color:var(--creme)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(30px,5vw,60px);padding-bottom:clamp(40px,6vw,72px)}
-.hero h1{font-size:clamp(2.8rem,7.5vw,5.6rem)}
-.hero p{font-size:1.12rem;max-width:42ch;margin:18px 0 26px;color:#ecdcc4}
-.hero img{border-radius:50% 50% 18px 18px;aspect-ratio:1/1.05;object-fit:cover;width:100%}
+.painel{background:var(--lama);padding:clamp(22px,4vw,40px);margin-bottom:clamp(40px,6vw,72px);border:3px solid var(--cru)}
+.painel h1{font-size:clamp(2.8rem,7vw,5.2rem)}
+.painel p{font-size:1.1rem;margin:18px 0 24px;color:#e8d6b7}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.status{margin-top:22px;font:600 .95rem var(--display);display:flex;align-items:center;gap:8px}
-.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#bba68c}
+.status{margin-top:18px;font:700 .95rem var(--display);display:flex;align-items:center;gap:8px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#a8927a}
 .status.on::before{background:#9ad36e}
+.arvore{align-self:end;position:relative}
+.arvore svg{width:100%;height:auto;display:block}
+.arvore img{position:absolute;width:44%;right:8%;top:6%;border-radius:50%;aspect-ratio:1;object-fit:cover;border:6px solid var(--cru)}
 
 .bloco{padding:clamp(60px,8vw,100px) 0}
 
-/* pratos por país */
-.paises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.pais{background:var(--creme);border-radius:18px;padding:24px 24px 26px;border-top:8px solid var(--barro)}
-.pais:nth-child(2){border-top-color:var(--mostarda)}
-.pais:nth-child(3){border-top-color:var(--folha)}
-.pais h3{font-size:1.7rem}
-.pais ul{list-style:none;margin:14px 0 0;padding:0}
-.pais li{padding:8px 0;border-bottom:1px dashed var(--linha)}
-.pais li:last-child{border:0}
-.tambem{margin-top:26px;color:var(--muted)}
-.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
-.fotos img{aspect-ratio:1/1;object-fit:cover;border-radius:14px}
+/* rota pelo continente */
+.rota{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.africa{width:100%;height:auto}
+.africa .terra{fill:var(--cru);stroke:var(--lama);stroke-width:3;stroke-linejoin:round}
+.africa .pais circle{fill:var(--ocre);stroke:var(--papel);stroke-width:3;cursor:pointer;transition:r .2s}
+.africa .pais.tem circle{fill:var(--lama)}
+.africa .pais.on circle{fill:var(--mostarda);stroke:var(--lama)}
+.africa .pais text{font:700 13px var(--display);fill:var(--ink);pointer-events:none}
+.africa .pais:focus-visible circle{stroke:var(--mostarda);stroke-width:5}
+.africa g{outline:none}
+.legenda{font-size:.9rem;color:var(--muted);margin-top:8px}
+.prato-card{background:#fff;border:3px solid var(--lama);border-radius:4px;padding:26px;box-shadow:8px 8px 0 var(--ocre)}
+.prato-card h3{font-size:2.2rem}
+.prato-card ul{margin:14px 0 0;padding-left:20px}
+.prato-card li{padding:4px 0}
+.prato-card p{color:var(--muted);margin:12px 0 0}
+.paises{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.paises button{font:700 .9rem var(--display);background:var(--cru);border:2px solid var(--lama);color:var(--lama);padding:5px 12px;border-radius:999px;cursor:pointer}
+.paises button[aria-pressed="true"]{background:var(--lama);color:var(--cru)}
+.fotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px}
+.fotos img{aspect-ratio:1/1;object-fit:cover;border:4px solid var(--lama)}
 
 /* história */
-.historia{background:var(--creme)}
 .historia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.citacao{font:800 clamp(1.7rem,3.6vw,2.5rem)/1.15 var(--display);color:var(--terra);margin:0}
-.historia p{max-width:48ch}
-.midia{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding:0;list-style:none}
-.midia li{background:var(--papel);border:1.5px solid var(--terra);border-radius:999px;padding:6px 14px;font:600 .88rem var(--display)}
+.citacao{background:var(--papel);color:var(--lama);padding:clamp(24px,4vw,40px);font:800 clamp(1.7rem,3.6vw,2.5rem)/1.15 var(--display);margin:0;border:3px solid var(--mostarda)}
+.midia{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
+.midia li{background:var(--cru);color:var(--lama);border-radius:4px;padding:6px 14px;font:700 .88rem var(--display)}
 
 /* eventos */
 .eventos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
-.card{border:2px solid var(--terra);border-radius:18px;padding:26px}
-.card h3{font-size:1.6rem}
+.card{border:3px solid var(--lama);padding:26px;background:#fff}
+.card h3{font-size:1.7rem}
 .card p{color:var(--muted);margin:10px 0 20px}
 
-/* visita */
-.visita{background:var(--terra);color:var(--creme)}
-.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
-.visita h2{color:var(--creme)}
-.horas{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:20px 0 0}
+/* visita e mapa */
+.visita .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px);align-items:stretch}
+.horas{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:20px 0 26px}
 .horas dd{margin:0}
 .horas .hoje{color:var(--mostarda);font-weight:600}
+.mapa{border:6px solid var(--cru);min-height:380px;background:var(--cru)}
+.mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
 
 footer{background:var(--ink);color:#d6c3a8;padding:28px 0;font:.9rem/1.5 system-ui,sans-serif}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:860px){
-  .hero .wrap,.historia .wrap,.visita .wrap,.eventos{grid-template-columns:minmax(0,1fr)}
-  .paises{grid-template-columns:minmax(0,1fr)}
+  .abre .wrap,.rota,.historia .wrap,.visita .wrap,.eventos{grid-template-columns:minmax(0,1fr)}
+  .arvore{max-width:420px;margin:0 auto}
+  .painel{margin-bottom:0}
   .fotos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .topo .btn{display:none}
 }
 </style>
 </head>
 <body>
 <div class="aviso">Prévia criada por Pedro para mostrar como o site do Manden Baobá poderia ficar. Pratos, horário e links conforme o Instagram @restaurantemandenbaoba e o Linktree; fotos da casa.</div>
 
-<header class="topo"><div class="wrap">
-  <a class="logo" href="#">Manden <span>Baobá</span></a>
-  <a class="btn btn-mostarda" data-whats href="#">Reservar mesa</a>
-</div></header>
-
 <main>
-<section class="hero"><div class="wrap">
-  <div>
+<section class="abre tecido"><div class="wrap">
+  <div class="topo"><a class="logo" href="#">Manden <span>Baobá</span></a><a class="btn btn-mostarda" data-whats href="#">Reservar mesa</a></div>
+  <div class="painel">
     <h1>Comida africana na Vila Mariana</h1>
     <p>Mufete de Angola, tigadèguèna do Mali, injera da Etiópia. Uma casinha pequena, a 3 minutos do metrô Vila Mariana, que carrega a África inteira.</p>
     <div class="acoes">
       <a class="btn btn-mostarda" data-whats href="#">Reservar pelo WhatsApp</a>
-      <a class="btn btn-creme" href="https://pedido.anota.ai/loja/manden-baoba-culinaria-africana?from=site" target="_blank" rel="noopener">Ver cardápio e pedir</a>
+      <a class="btn btn-cru" href="https://pedido.anota.ai/loja/manden-baoba-culinaria-africana?from=site" target="_blank" rel="noopener">Ver cardápio e pedir</a>
     </div>
     <p class="status" id="status"></p>
   </div>
-  <img src="img/funge-frango.webp" width="960" height="720" alt="Prato com funge, frango, couve e farofa servido na pedra">
+  <div class="arvore" aria-hidden="true">
+    <svg viewBox="0 0 400 420"><path fill="#24140b" d="M150 420 C160 340 158 270 150 205 C120 190 92 170 70 140 L50 150 L60 128 C40 112 26 100 18 82 L40 88 C60 110 90 132 120 150 C112 120 110 92 116 62 L100 40 L124 52 C126 80 132 112 150 142 C156 110 170 80 192 54 L186 26 L206 46 C196 78 188 112 192 140 C206 110 230 84 262 66 L270 40 L284 64 C258 86 234 116 224 150 C254 134 290 124 326 128 L346 110 L350 136 C310 138 270 152 244 180 C238 230 238 330 254 420 Z"/></svg>
+    <img src="img/funge-frango.webp" width="960" height="720" alt="Prato com funge, frango, couve e farofa">
+  </div>
 </div></section>
-<div class="padrao" aria-hidden="true"></div>
 
 <section class="bloco"><div class="wrap">
-  <h2>Uma viagem pelo continente</h2>
-  <p class="intro">Receitas de Angola, Congo, Nigéria, Mali, África do Sul, Benin, São Tomé e Guiné. Alguns dos pratos que já passaram pela mesa:</p>
-  <div class="paises">
-    <article class="pais"><h3>Angola</h3><ul><li>Mufete</li><li>Funge</li><li>Kizaca</li><li>Calulu de peixe seco</li></ul></article>
-    <article class="pais"><h3>Mali</h3><ul><li>Tigadèguèna</li></ul></article>
-    <article class="pais"><h3>Etiópia</h3><ul><li>Injera</li></ul></article>
+  <h2>Uma rota pelo continente</h2>
+  <p class="intro">Toque num país para ver os pratos dele que já passaram pela mesa. O cardápio completo, com preços, está no <a href="https://pedido.anota.ai/loja/manden-baoba-culinaria-africana?from=site" target="_blank" rel="noopener">pedido online</a>.</p>
+  <div class="rota">
+    <div>
+      <svg class="africa" viewBox="0 0 400 440" role="group" aria-label="Mapa da África com os países da cozinha do Manden">
+        <path class="terra" d="M110,38 L180,30 L250,45 L300,55 L318,95 L335,140 L388,160 L370,190 L345,230 L338,280 L318,315 L290,360 L250,405 L215,420 L195,405 L182,350 L170,300 L162,255 L175,215 L150,200 L110,195 L75,180 L45,150 L38,120 L60,90 L85,62 Z"/>
+        <ellipse class="terra" cx="360" cy="320" rx="12" ry="34" transform="rotate(18 360 320)"/>
+      </svg>
+      <p class="legenda">Pontos escuros: países com pratos no cardápio. Os outros também fazem parte da cozinha da casa.</p>
+    </div>
+    <div>
+      <article class="prato-card" id="card" aria-live="polite"></article>
+      <div class="paises" id="paises"></div>
+    </div>
   </div>
-  <p class="tambem">Também na mesa: frango ao curry, banana-da-terra, feijão e drinks autorais, como o de hibisco. O cardápio completo, com preços, está no <a href="https://pedido.anota.ai/loja/manden-baoba-culinaria-africana?from=site" target="_blank" rel="noopener">pedido online</a>.</p>
   <div class="fotos">
     <img src="img/feijao-funge.webp" width="960" height="720" loading="lazy" alt="Feijão com carne e funge">
     <img src="img/banana-couve.webp" width="960" height="720" loading="lazy" alt="Banana-da-terra, couve e carne">
@@ -141,39 +153,35 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <img src="img/drink-hibisco.webp" width="960" height="720" loading="lazy" alt="Drink de hibisco com limão">
   </div>
 </div></section>
+<div class="faixa" aria-hidden="true"></div>
 
-<section class="bloco historia"><div class="wrap">
-  <div>
-    <p class="citacao">“A nossa casinha é pequena, mas carrega a África inteira.”</p>
-  </div>
-  <div>
+<section class="bloco historia tecido"><div class="wrap">
+  <p class="citacao">“A nossa casinha é pequena, mas carrega a África inteira.”</p>
+  <div class="painel" style="margin:0">
     <p>O Manden Baobá foi fundado por Laila Santos e completou 3 anos em outubro de 2026. Tem 4,8 estrelas no Google, com mais de mil avaliações.</p>
     <p>Já apareceu em:</p>
     <ul class="midia"><li>TV Globo, Paulistar</li><li>Guia da Culinária Imigrante de SP</li><li>Itaú Cultural e Feira Preta</li></ul>
   </div>
 </div></section>
+<div class="faixa" aria-hidden="true"></div>
 
 <section class="bloco"><div class="wrap">
   <h2>Eventos e empresas</h2>
   <p class="intro">Além do salão, o Manden recebe noites especiais e leva a comida para fora.</p>
   <div class="eventos">
-    <article class="card"><h3>Noites na casa</h3><p>Noite da Sinfonia, Kizomba Sunset, Dia da África e rodas de conversa. As datas saem no Instagram.</p><a class="btn btn-terra" href="https://www.instagram.com/restaurantemandenbaoba/" target="_blank" rel="noopener">Ver a agenda</a></article>
-    <article class="card"><h3>Manden com você</h3><p>Refeições africanas para empresas e eventos. Conte o que precisa no formulário.</p><a class="btn btn-terra" href="https://form.typeform.com/to/QEjcGE4j" target="_blank" rel="noopener">Pedir orçamento</a></article>
+    <article class="card"><h3>Noites na casa</h3><p>Noite da Sinfonia, Kizomba Sunset, Dia da África e rodas de conversa. As datas saem no Instagram.</p><a class="btn btn-lama" href="https://www.instagram.com/restaurantemandenbaoba/" target="_blank" rel="noopener">Ver a agenda</a></article>
+    <article class="card"><h3>Manden com você</h3><p>Refeições africanas para empresas e eventos. Conte o que precisa no formulário.</p><a class="btn btn-lama" href="https://form.typeform.com/to/QEjcGE4j" target="_blank" rel="noopener">Pedir orçamento</a></article>
   </div>
 </div></section>
 
-<div class="padrao" aria-hidden="true"></div>
-<section class="bloco visita"><div class="wrap">
-  <div>
+<section class="bloco visita tecido"><div class="wrap">
+  <div class="painel" style="margin:0">
     <h2>Venha nos visitar</h2>
     <p>Rua Capitão Cavalcanti, 33, Vila Mariana<br>A 3 minutos do metrô Vila Mariana</p>
-    <div class="acoes"><a class="btn btn-mostarda" data-whats href="#">Reservar (11) 97069-1726</a>
-    <a class="btn btn-creme" href="https://www.google.com/maps/search/?api=1&query=Manden%20Baob%C3%A1%20Rua%20Capit%C3%A3o%20Cavalcanti%2033%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a></div>
-  </div>
-  <div>
-    <h3 style="font-size:1.6rem">Horário</h3>
     <dl class="horas" id="horas"></dl>
+    <div class="acoes"><a class="btn btn-mostarda" data-whats href="#">Reservar (11) 97069-1726</a></div>
   </div>
+  <div class="mapa"><iframe title="Mapa do Manden Baobá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Manden%20Baob%C3%A1%2C%20Rua%20Capit%C3%A3o%20Cavalcanti%2C%2033%20-%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe></div>
 </div></section>
 </main>
 
@@ -182,12 +190,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <script>
 const WHATS = "5511970691726";
 document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Quero fazer uma reserva no Manden Baobá."); a.target = "_blank"; a.rel = "noopener"; });
-// dia 0 = domingo; faixas em minutos
+
+// países (posições aproximadas no desenho) e pratos citados pela casa
+const PAISES = [
+  {n:"Angola", x:205, y:285, pratos:["Mufete","Funge","Kizaca","Calulu de peixe seco"]},
+  {n:"Mali", x:115, y:118, pratos:["Tigadèguèna"]},
+  {n:"Etiópia", x:325, y:168, pratos:["Injera"]},
+  {n:"Guiné", x:62, y:162}, {n:"Benin", x:140, y:178, esq:1}, {n:"Nigéria", x:168, y:172},
+  {n:"São Tomé", x:160, y:222}, {n:"Congo", x:210, y:232}, {n:"África do Sul", x:222, y:388}
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const svg = document.querySelector(".africa"), NS = "http://www.w3.org/2000/svg";
+PAISES.forEach((p,i) => {
+  const g = document.createElementNS(NS,"g");
+  g.setAttribute("class","pais" + (p.pratos ? " tem" : "")); g.setAttribute("tabindex","0"); g.setAttribute("role","button"); g.setAttribute("aria-label",p.n); g.dataset.i = i;
+  const esq = p.esq || p.x > 300;
+  g.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="${p.pratos ? 11 : 8}"/><text x="${esq ? p.x - 14 : p.x + 14}" y="${p.y + 4}" text-anchor="${esq ? "end" : "start"}">${esc(p.n)}</text>`;
+  g.addEventListener("click", () => mostrar(i));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostrar(i); } });
+  svg.appendChild(g);
+});
+const bots = document.getElementById("paises");
+bots.innerHTML = PAISES.map((p,i) => `<button type="button" data-i="${i}">${esc(p.n)}</button>`).join("");
+bots.addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostrar(+b.dataset.i); });
+function mostrar(i){
+  const p = PAISES[i];
+  svg.querySelectorAll(".pais").forEach(g => g.classList.toggle("on", g.dataset.i == i));
+  bots.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+  document.getElementById("card").innerHTML = p.pratos
+    ? `<h3>${esc(p.n)}</h3><ul>${p.pratos.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`
+    : `<h3>${esc(p.n)}</h3><p>Faz parte da cozinha do Manden. Pergunte pelo WhatsApp quais pratos estão no cardápio desta semana.</p>`;
+}
+mostrar(0);
+
+// horário: dia 0 = domingo; faixas em minutos
 const HORAS = {0:[720,960],1:null,2:[720,1080],3:[720,1080],4:[720,1080],5:[720,1320],6:[720,1320]};
 const LINHAS = [["Segunda","Fechado",[1]],["Terça a quinta","12h às 18h",[2,3,4]],["Sexta e sábado","12h às 22h",[5,6]],["Domingo","12h às 16h",[0]]];
-const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
-const g = t => p.find(x => x.type === t).value;
-const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), min = +g("hour")*60 + +g("minute");
+const pp = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const gg = t => pp.find(x => x.type === t).value;
+const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(gg("weekday")), min = +gg("hour")*60 + +gg("minute");
 const h = HORAS[dia], aberto = !!h && min >= h[0] && min < h[1];
 const st = document.getElementById("status"); st.textContent = aberto ? `Aberto agora, até ${h[1]/60}h` : "Fechado agora"; st.classList.toggle("on", aberto);
 document.getElementById("horas").innerHTML = LINHAS.map(([d,t,ds]) => { const c = ds.includes(dia) ? ' class="hoje"' : ""; return `<dt${c}>${d}</dt><dd${c}>${t}</dd>`; }).join("");

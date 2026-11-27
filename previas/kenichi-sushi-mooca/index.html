@@ -6,155 +6,187 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Kenichi Sushi Mooca</title>
 <meta name="description" content="Rodízio japonês com padrão à la carte na Mooca. Tradicional, Especial e Premium, com o preço de cada turno. Reservas pelo WhatsApp.">
-<meta name="theme-color" content="#0d0c0a">
+<meta name="theme-color" content="#121a24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{
-  --sumi:#0d0c0a; --sumi2:#1a1814; --ouro:#c9a45c; --ouro2:#e6cf9c; --creme:#f3ead9; --shu:#b23a2a;
-  --texto:#ece5d8; --muted:#a59c8c; --linha:rgba(201,164,92,.28);
-  --display:"Shippori Mincho","Hiragino Mincho ProN",Georgia,serif; --body:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ai:#121a24; --ai2:#1b2633; --noren:#1f3550; --ouro:#cfa75a; --ouro2:#ecd6a4; --shu:#c8372d; --washi:#f4ecdc; --hinoki:#d9b98c;
+  --texto:#eae4d6; --muted:#a49c8c; --linha:rgba(207,167,90,.28);
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN",Georgia,serif; --body:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sumi);color:var(--texto);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--ai);color:var(--texto);font:16px/1.7 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
 :focus-visible{outline:2px solid var(--ouro2);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.15;margin:0}
-h2{font-size:clamp(1.9rem,4.4vw,2.9rem);color:var(--creme)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.15;margin:0}
+h2{font-size:clamp(2rem,4.6vw,3rem);color:var(--washi)}
 .aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
-.intro{color:var(--muted);max-width:56ch;margin:12px 0 32px}
-
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
-.logo{text-decoration:none;font:700 1.75rem/1 var(--display);color:var(--ouro);letter-spacing:.04em}
-.logo small{font:400 .8rem var(--body);color:var(--muted);letter-spacing:0;margin-left:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;font-weight:700;text-decoration:none;border:1px solid var(--ouro);font-size:.95rem}
-.btn-ouro{background:var(--ouro);color:var(--sumi)}
+.intro{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;font-weight:700;text-decoration:none;border:1px solid var(--ouro);font-size:.95rem;color:var(--ouro2)}
+.btn:hover{background:rgba(207,167,90,.12)}
+.btn-ouro{background:var(--ouro);color:var(--ai)}
 .btn-ouro:hover{background:var(--ouro2)}
-.btn-linha{color:var(--ouro2)}
-.btn-linha:hover{background:rgba(201,164,92,.12)}
 
-/* hero */
-.hero{position:relative;min-height:min(80vh,680px);display:flex;align-items:flex-end;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.1) 30%,var(--sumi) 96%)}
-.hero .wrap{position:relative;z-index:1;padding-bottom:56px;width:100%}
-.hero h1{font-size:clamp(2.5rem,7vw,5rem);color:var(--creme);max-width:14ch}
-.hero p{max-width:44ch;color:var(--texto);font-size:1.1rem;margin:18px 0 26px}
+/* noren: a cortina da entrada */
+.noren{position:relative;background:var(--hinoki);padding-top:10px}
+.noren .vara{height:12px;background:linear-gradient(#a07a48,#6d4f2c);margin:0 4%;border-radius:6px}
+.panos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 6%;transform-origin:top}
+.pano{background:var(--noren);height:clamp(150px,22vw,230px);display:flex;align-items:center;justify-content:center;
+  font:800 clamp(2.4rem,7vw,5rem)/1 var(--display);color:var(--washi);border-radius:0 0 4px 4px;box-shadow:inset 0 -10px 0 rgba(0,0,0,.18);
+  transform-origin:top center;transition:transform .5s}
+.noren:hover .pano:nth-child(odd){transform:skewX(2deg)}
+.noren:hover .pano:nth-child(even){transform:skewX(-2deg)}
+@media (prefers-reduced-motion:reduce){.pano{transition:none}.noren:hover .pano{transform:none}}
+.noren .marca{position:absolute;right:6%;bottom:14px;background:var(--washi);color:var(--ai);font:700 .85rem var(--body);padding:3px 10px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(40px,6vw,76px)}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem);color:var(--washi)}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:44ch;margin:18px 0 26px}
+.hero img{aspect-ratio:4/3;object-fit:cover;border:1px solid var(--linha);padding:8px}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
 
-.bloco{padding:clamp(60px,9vw,104px) 0}
-
-/* quadro de preços: o elemento principal */
-.agora{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:20px;font-size:1.05rem}
-.agora b{font-family:var(--display);font-size:1.35rem;color:var(--ouro2)}
-.agora .ponto{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block;margin-right:8px}
-.agora.on .ponto{background:#7fc46a}
+/* lanterna com o preço do turno */
+.precos{padding:clamp(60px,8vw,100px) 0;background:var(--ai2)}
+.precos .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.lanterna{position:sticky;top:30px;display:flex;flex-direction:column;align-items:center}
+.lanterna .fio{width:2px;height:40px;background:var(--muted)}
+.lanterna .tampa{width:46%;height:16px;background:#111;border-radius:4px}
+.lanterna .corpo{width:100%;aspect-ratio:1/1.15;border-radius:46%;background:
+  repeating-linear-gradient(180deg,transparent 0 22px,rgba(0,0,0,.18) 22px 24px),radial-gradient(circle at 50% 45%,#f0553f,var(--shu) 60%,#7c1c16);
+  box-shadow:0 0 70px rgba(232,84,60,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16%;color:#fff3e6}
+.lanterna.apagada .corpo{background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(0,0,0,.2) 22px 24px),radial-gradient(circle at 50% 45%,#6b4440,#3c2624 70%);box-shadow:none;color:#d8c8bc}
+.lanterna .base{width:46%;height:16px;background:#111;border-radius:4px}
+.lanterna .borla{width:6px;height:44px;background:var(--ouro);border-radius:0 0 3px 3px}
+.lanterna small{font-weight:700;font-size:.8rem;letter-spacing:.04em}
+.lanterna b{font:800 clamp(1.4rem,2.6vw,1.8rem)/1.1 var(--display);margin:6px 0}
+.lanterna .v{font-size:.95rem;line-height:1.4}
 .quadro{width:100%;border-collapse:collapse;table-layout:fixed}
-.quadro th,.quadro td{padding:18px 14px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
-.quadro thead th{font-family:var(--display);font-weight:500;font-size:1.35rem;color:var(--creme);border-bottom:1px solid var(--ouro)}
-.quadro thead th span{display:block;font:400 .85rem/1.4 var(--body);color:var(--muted);margin-top:4px}
-.quadro tbody th{font-weight:500;color:var(--texto);width:30%}
-.quadro tbody th small{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
-.quadro td{font-family:var(--display);font-size:1.5rem;color:var(--ouro2);white-space:nowrap}
+.quadro th,.quadro td{padding:16px 12px;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+.quadro thead th{font-family:var(--display);font-size:1.3rem;color:var(--washi);border-bottom:1px solid var(--ouro)}
+.quadro thead th span{display:block;font:400 .82rem/1.4 var(--body);color:var(--muted);margin-top:4px}
+.quadro tbody th{font-weight:500;width:30%}
+.quadro tbody th small{display:block;color:var(--muted);font-size:.84rem;font-weight:400}
+.quadro td{font-family:var(--display);font-size:1.45rem;color:var(--ouro2);white-space:nowrap}
 .quadro td.nao{font:400 .9rem var(--body);color:var(--muted)}
-.quadro tr.atual th,.quadro tr.atual td{background:rgba(201,164,92,.12)}
-.quadro tr.atual th::before{content:"agora";display:inline-block;background:var(--shu);color:#fff;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:2px;margin-bottom:6px}
-.nota{color:var(--muted);font-size:.88rem;margin-top:16px}
+.quadro tr.atual th,.quadro tr.atual td{background:rgba(200,55,45,.18)}
+.nota{color:var(--muted);font-size:.88rem;margin-top:14px}
+
+/* esteira */
+.esteira-sec{padding:clamp(60px,8vw,100px) 0 clamp(40px,6vw,70px);overflow:hidden}
+.esteira{position:relative;margin-top:30px;padding:26px 0;background:linear-gradient(#2a333d,#1c242d);border-top:6px solid #586370;border-bottom:6px solid #586370}
+.esteira::before{content:"";position:absolute;inset:50% 0 auto;height:2px;background:repeating-linear-gradient(90deg,#46505b 0 14px,transparent 14px 22px)}
+.trilho{display:flex;gap:34px;width:max-content;animation:anda 48s linear infinite}
+.esteira:hover .trilho{animation-play-state:paused}
+@keyframes anda{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.trilho{animation:none}.esteira{overflow-x:auto}}
+.prato{width:200px;flex:none;text-align:center;position:relative}
+.prato .p{width:200px;height:200px;border-radius:50%;padding:12px;background:var(--washi);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.prato:nth-child(3n+2) .p{background:#28323d;border:2px solid var(--ouro)}
+.prato:nth-child(3n) .p{background:var(--shu)}
+.prato img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.prato span{display:block;margin-top:10px;font-size:.88rem;color:var(--ouro2)}
 
 /* premium */
-.premium{background:var(--sumi2)}
-.premium .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
-.premium ul{list-style:none;margin:22px 0 0;padding:0}
-.premium li{padding:12px 0;border-bottom:1px solid var(--linha);font-family:var(--display);font-size:1.2rem;color:var(--creme)}
-.premium li span{display:block;font:400 .9rem var(--body);color:var(--muted)}
+.premium .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,70px);padding-bottom:clamp(60px,8vw,100px)}
+.premium ol{list-style:none;margin:20px 0 0;padding:0;counter-reset:p}
+.premium li{display:flex;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font:700 1.3rem var(--display);color:var(--washi)}
+.premium li span{font:400 .9rem var(--body);color:var(--muted)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .duo img{aspect-ratio:3/4;object-fit:cover}
-.duo img:nth-child(2){margin-top:40px}
+.duo img:nth-child(2){margin-top:44px}
 
-/* galeria */
-.galeria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.galeria img{aspect-ratio:1/1;object-fit:cover}
-.galeria img:first-child{grid-column:span 2;grid-row:span 2}
-
-/* horário e casa */
-.casa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-.horas{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:20px 0 28px}
-.horas dt{color:var(--muted)}
+/* casa e mapa */
+.casa{background:var(--washi);color:var(--ai)}
+.casa .wrap{padding-top:clamp(60px,8vw,96px);padding-bottom:clamp(60px,8vw,96px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,60px)}
+.casa h2{color:var(--ai)}
+.horas{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:18px 0 24px}
+.horas dt{color:#6b6458}
 .horas dd{margin:0}
-.horas .hoje{color:var(--ouro2);font-weight:700}
-.casa img{aspect-ratio:4/3;object-fit:cover}
-.end{margin-top:18px}
+.horas .hoje{color:var(--shu);font-weight:700}
+.casa .btn{color:var(--ai);border-color:var(--ai)}
+.casa .btn-ouro{background:var(--ai);color:var(--washi)}
+.casa p{margin:18px 0 0}
+.mapa{border:1px solid #c9bda6;padding:10px;background:#fff}
+.mapa iframe{width:100%;height:100%;min-height:400px;border:0;display:block}
 
-footer{border-top:1px solid var(--linha);padding:30px 0;color:var(--muted);font-size:.9rem}
+footer{border-top:1px solid var(--linha);padding:28px 0;color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media (max-width:860px){
-  .topo .btn{display:none}
-  .premium .wrap,.casa .wrap{grid-template-columns:minmax(0,1fr)}
-  .galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){
+  .hero,.premium .wrap,.casa .wrap{grid-template-columns:minmax(0,1fr)}
+  .precos .wrap{grid-template-columns:minmax(0,1fr)}
+  .lanterna{position:static;width:100%;max-width:260px;margin:0 auto}
   .quadro thead{display:none}
   .quadro,.quadro tbody,.quadro tr,.quadro th,.quadro td{display:block;width:100%}
-  .quadro tr{border-bottom:1px solid var(--linha);padding:10px 0}
-  .quadro th,.quadro td{border:0;padding:6px 12px}
   .quadro tbody th{width:100%}
+  .quadro tr{border-bottom:1px solid var(--linha);padding:10px 0}
+  .quadro th,.quadro td{border:0;padding:4px 10px}
   .quadro td::before{content:attr(data-r);display:inline-block;width:8.5em;font:400 .95rem var(--body);color:var(--texto)}
   .quadro td.nao{display:none}
+  .prato,.prato .p{width:150px}.prato .p{height:150px}
+  .mapa iframe{min-height:320px}
 }
 </style>
 </head>
 <body>
 <div class="aviso">Prévia criada por Pedro para mostrar como o site do Kenichi poderia ficar. Preços e horários conforme os destaques do Instagram @kenichisushimooca; fotos da casa.</div>
 
-<header class="topo"><div class="wrap">
-  <a class="logo" href="#">Kenichi<small>Sushi · Mooca</small></a>
-  <a class="btn btn-ouro" data-whats href="#">Reservar mesa</a>
-</div></header>
+<header class="noren" aria-label="Kenichi Sushi">
+  <div class="vara"></div>
+  <div class="panos" aria-hidden="true"><div class="pano">ケ</div><div class="pano">ン</div><div class="pano">イ</div><div class="pano">チ</div></div>
+  <span class="marca">Kenichi Sushi · Mooca</span>
+</header>
 
 <main>
-<section class="hero">
-  <img src="img/sashimi-prato.webp" width="960" height="720" alt="Prato de sashimi sobre a mesa escura">
-  <div class="wrap">
+<div class="wrap hero">
+  <div>
     <h1>Rodízio japonês com padrão à la carte</h1>
-    <p>Na Avenida Paes de Barros, na Mooca. Do niguiri de vieira ao carpaccio de salmão com azeite trufado, 4,7 estrelas em mais de 5 mil avaliações no Google.</p>
-    <div class="acoes">
-      <a class="btn btn-ouro" data-whats href="#">Reservar pelo WhatsApp</a>
-      <a class="btn btn-linha" href="#precos">Ver os preços</a>
-    </div>
+    <p>Na Avenida Paes de Barros, na Mooca. Do niguiri de vieira ao carpaccio de salmão com azeite trufado, com 4,7 estrelas em mais de 5 mil avaliações no Google.</p>
+    <div class="acoes"><a class="btn btn-ouro" data-whats href="#">Reservar pelo WhatsApp</a><a class="btn" href="#precos">Ver o preço de agora</a></div>
   </div>
-</section>
+  <img src="img/sashimi-prato.webp" width="960" height="720" alt="Prato de sashimi sobre a mesa escura">
+</div>
 
-<section class="bloco" id="precos"><div class="wrap">
-  <h2>Três rodízios, um preço por turno</h2>
-  <p class="intro">O valor muda conforme o dia e a hora. A linha marcada é a que vale agora.</p>
-  <p class="agora" id="agora"></p>
-  <table class="quadro">
-    <thead><tr><th></th>
-      <th>Tradicional<span>Sem frutos do mar</span></th>
-      <th>Especial<span>Com camarão e sobremesa</span></th>
-      <th>Premium<span>Iguarias, frutos do mar e sobremesa</span></th></tr></thead>
-    <tbody>
-      <tr data-turno="almoco"><th>Almoço de semana<small>Seg. a sex., 12h às 15h, exceto feriados</small></th>
-        <td data-r="Tradicional">R$ 89,90</td><td class="nao">Não tem</td><td class="nao">Não tem</td></tr>
-      <tr data-turno="jantar"><th>Jantar de semana<small>Seg. a qui., 18h30 às 23h</small></th>
-        <td class="nao">Não tem</td><td data-r="Especial">R$ 119,90</td><td data-r="Premium">R$ 149,90</td></tr>
-      <tr data-turno="fds"><th>Sexta à noite e fim de semana<small>Sex. jantar, sáb., dom. e feriados</small></th>
-        <td class="nao">Não tem</td><td data-r="Especial">R$ 124,90</td><td data-r="Premium">R$ 154,90</td></tr>
-    </tbody>
-  </table>
-  <p class="nota">Valores por pessoa. Nos feriados vale o preço de fim de semana.</p>
+<section class="precos" id="precos"><div class="wrap">
+  <div class="lanterna" id="lanterna" aria-live="polite">
+    <div class="fio"></div><div class="tampa"></div>
+    <div class="corpo" id="lanterna-txt"></div>
+    <div class="base"></div><div class="borla"></div>
+  </div>
+  <div>
+    <h2>Um preço para cada turno</h2>
+    <p class="intro">A lanterna acesa mostra o que vale agora. A tabela completa:</p>
+    <table class="quadro">
+      <thead><tr><th></th><th>Tradicional<span>Sem frutos do mar</span></th><th>Especial<span>Com camarão e sobremesa</span></th><th>Premium<span>Iguarias, frutos do mar e sobremesa</span></th></tr></thead>
+      <tbody>
+        <tr data-turno="almoco"><th>Almoço de semana<small>Seg. a sex., 12h às 15h, exceto feriados</small></th><td data-r="Tradicional">R$ 89,90</td><td class="nao">Não tem</td><td class="nao">Não tem</td></tr>
+        <tr data-turno="jantar"><th>Jantar de semana<small>Seg. a qui., 18h30 às 23h</small></th><td class="nao">Não tem</td><td data-r="Especial">R$ 119,90</td><td data-r="Premium">R$ 149,90</td></tr>
+        <tr data-turno="fds"><th>Sexta à noite e fim de semana<small>Sex. jantar, sáb., dom. e feriados</small></th><td class="nao">Não tem</td><td data-r="Especial">R$ 124,90</td><td data-r="Premium">R$ 154,90</td></tr>
+      </tbody>
+    </table>
+    <p class="nota">Valores por pessoa. Nos feriados vale o preço de fim de semana.</p>
+  </div>
 </div></section>
 
-<section class="bloco premium"><div class="wrap">
+<section class="esteira-sec"><div class="wrap">
+  <h2>Passando pela esteira</h2>
+  <p class="intro" style="margin-bottom:0">Algumas das peças do rodízio. Passe o mouse para parar a esteira.</p>
+</div>
+  <div class="esteira"><div class="trilho" id="trilho"></div></div>
+</section>
+
+<section class="premium"><div class="wrap">
   <div>
     <h2>O que só o Premium tem</h2>
-    <ul>
+    <ol>
       <li>Niguiri de vieira</li>
       <li>Wagyu</li>
       <li>Barriga de salmão</li>
-      <li>Carpaccio de salmão<span>Azeite trufado, flor de sal e limão-siciliano</span></li>
-    </ul>
+      <li>Carpaccio de salmão <span>com azeite trufado, flor de sal e limão-siciliano</span></li>
+    </ol>
     <p class="nota">Para acompanhar: geleia de pimenta, molho de azeitona, shoyu e tarê.</p>
   </div>
   <div class="duo">
@@ -163,27 +195,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   </div>
 </div></section>
 
-<section class="bloco"><div class="wrap">
-  <h2>Da cozinha para a mesa</h2>
-  <p class="intro">Algumas das peças que passam pelo salão durante o rodízio.</p>
-  <div class="galeria">
-    <img src="img/barca.webp" width="960" height="720" loading="lazy" alt="Barca de sushi com várias peças">
-    <img src="img/niguiris.webp" width="960" height="720" loading="lazy" alt="Niguiris com ovas por cima">
-    <img src="img/uramakis.webp" width="960" height="720" loading="lazy" alt="Uramakis enfileirados">
-    <img src="img/combinado-madeira.webp" width="960" height="720" loading="lazy" alt="Combinado servido em caixas de madeira">
-    <img src="img/sashimi-salmao.webp" width="960" height="720" loading="lazy" alt="Sashimi de salmão">
-  </div>
-</div></section>
-
-<section class="bloco casa" style="background:var(--sumi2)"><div class="wrap">
+<section class="casa" id="visite"><div class="wrap">
   <div>
     <h2>Horário</h2>
     <dl class="horas" id="horas"></dl>
-    <a class="btn btn-ouro" data-whats href="#">Reservar (11) 93264-3112</a>
-    <p class="end">Av. Paes de Barros, 906, Parque da Mooca, São Paulo<br>
-      Telefone (11) 2386-2462 · <a href="https://www.google.com/maps/search/?api=1&query=Kenichi%20Sushi%20Av.%20Paes%20de%20Barros%20906%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a> · <a href="https://www.ifood.com.br/delivery/sao-paulo-sp/kenichi-sushi-mooca/35e4b29a-ad1a-4f31-9418-afc18949fb1c" target="_blank" rel="noopener">Delivery no iFood</a></p>
+    <div class="acoes"><a class="btn btn-ouro" data-whats href="#">Reservar (11) 93264-3112</a><a class="btn" href="https://www.ifood.com.br/delivery/sao-paulo-sp/kenichi-sushi-mooca/35e4b29a-ad1a-4f31-9418-afc18949fb1c" target="_blank" rel="noopener">Delivery no iFood</a></div>
+    <p>Av. Paes de Barros, 906, Parque da Mooca, São Paulo<br>Telefone (11) 2386-2462</p>
   </div>
-  <img src="img/salao-jardim.webp" width="960" height="720" loading="lazy" alt="Salão do Kenichi com mesas de madeira e jardim vertical">
+  <div class="mapa"><iframe title="Mapa do Kenichi Sushi Mooca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kenichi%20Sushi%2C%20Av.%20Paes%20de%20Barros%2C%20906%20-%20Parque%20da%20Mooca%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe></div>
 </div></section>
 </main>
 
@@ -193,26 +212,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 const WHATS = "5511932643112";
 document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Gostaria de reservar uma mesa no Kenichi."); a.target = "_blank"; a.rel = "noopener"; });
 
+// esteira: a lista aparece duas vezes para o giro não ter emenda
+const PECAS = [["niguiris","Niguiris com ovas"],["uramakis","Uramakis"],["sashimi-salmao","Sashimi de salmão"],["barca","Barca"],["combinado-madeira","Combinado"],["entrada-limao","Entrada no prato de pedra"],["sashimi-flores","Sashimi com flores"],["sashimi-drink","Sashimi e drink"]];
+const prato = ([f,n], dup) => `<div class="prato"${dup ? ' aria-hidden="true"' : ""}><div class="p"><img src="img/${f}.webp" width="960" height="720" loading="lazy" alt="${dup ? "" : n}"></div><span>${n}</span></div>`;
+document.getElementById("trilho").innerHTML = PECAS.map(x => prato(x)).join("") + PECAS.map(x => prato(x, true)).join("");
+
 // turnos em minutos (dia 0 = domingo). Feriados não são detectados.
 const TURNOS = {0:[[720,1350,"fds"]],1:[[720,900,"almoco"],[1110,1380,"jantar"]],2:[[720,900,"almoco"],[1110,1380,"jantar"]],3:[[720,900,"almoco"],[1110,1380,"jantar"]],4:[[720,900,"almoco"],[1110,1380,"jantar"]],5:[[720,900,"almoco"],[1110,1410,"fds"]],6:[[720,1410,"fds"]]};
+const PRECO = {almoco:["Almoço de semana","Tradicional R$ 89,90"], jantar:["Jantar de semana","Especial R$ 119,90<br>Premium R$ 149,90"], fds:["Fim de semana","Especial R$ 124,90<br>Premium R$ 154,90"]};
 const HORAS = [["Seg. a qui.","12h às 15h e 18h30 às 23h",[1,2,3,4]],["Sexta","12h às 15h e 18h30 às 23h30",[5]],["Sábado","12h às 23h30",[6]],["Domingo","12h às 22h30",[0]]];
-const NOMES = {almoco:"almoço de semana", jantar:"jantar de semana", fds:"preço de fim de semana"};
 const hm = m => Math.floor(m/60) + "h" + (m%60 ? String(m%60).padStart(2,"0") : "");
 const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
 const g = t => p.find(x => x.type === t).value;
 const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), min = +g("hour")*60 + +g("minute");
 const turno = TURNOS[dia].find(([a,b]) => min >= a && min < b);
-const el = document.getElementById("agora");
+const lt = document.getElementById("lanterna-txt");
 if (turno) {
-  el.classList.add("on");
-  el.innerHTML = `<span><span class="ponto"></span>Aberto agora, até ${hm(turno[1])}</span><b>Vale o ${NOMES[turno[2]]}</b>`;
+  const [nome, v] = PRECO[turno[2]];
+  lt.innerHTML = `<small>ACESA · ATÉ ${hm(turno[1])}</small><b>${nome}</b><span class="v">${v}</span>`;
   document.querySelector(`tr[data-turno="${turno[2]}"]`).classList.add("atual");
 } else {
-  // próximo turno: hoje mais tarde ou nos próximos dias
   let prox;
   for (let k = 0; k < 7 && !prox; k++) { const d = (dia + k) % 7; const t = TURNOS[d].find(([a]) => k > 0 || a > min); if (t) prox = [k, t]; }
   const quando = prox[0] === 0 ? "hoje" : prox[0] === 1 ? "amanhã" : "";
-  el.innerHTML = `<span><span class="ponto"></span>Fechado agora</span><b>Abre ${quando} às ${hm(prox[1][0])}, com o ${NOMES[prox[1][2]]}</b>`;
+  document.getElementById("lanterna").classList.add("apagada");
+  lt.innerHTML = `<small>APAGADA</small><b>Fechado agora</b><span class="v">Acende ${quando} às ${hm(prox[1][0])}<br>com o ${PRECO[prox[1][2]][0].toLowerCase()}</span>`;
 }
 document.getElementById("horas").innerHTML = HORAS.map(([d,h,ds]) => { const c = ds.includes(dia) ? ' class="hoje"' : ""; return `<dt${c}>${d}</dt><dd${c}>${h}</dd>`; }).join("");
 </script>
