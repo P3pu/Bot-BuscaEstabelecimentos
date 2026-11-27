@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Carolis Confeitaria</title>
+<meta name="description" content="Confeitaria no Sumarezinho com choux cream, bolos e cardápio novo todo mês. Encomendas pelo WhatsApp, delivery pelo iFood.">
+<meta name="theme-color" content="#e9553d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --rosa:#f4d3d8; --rosa2:#fbe9ec; --coral:#e9553d; --menta:#cfe8de; --cacau:#3b2420;
+  --papel:#ffffff; --muted:#7a5f5a; --linha:#efd9dc;
+  --display:"Gilda Display",Didot,"Bodoni 72",Georgia,serif; --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--cacau);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+.intro{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.logo{font:400 2rem/1 var(--display);text-decoration:none;letter-spacing:.01em}
+.topo nav{display:flex;gap:22px;font-weight:600;font-size:.94rem}
+.topo nav a{text-decoration:none}
+.topo nav a:hover{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:.96rem}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-coral:hover{background:#d44630}
+.btn-borda{border-color:var(--cacau)}
+.btn-borda:hover{background:var(--rosa2)}
+
+/* hero: a vitrine */
+.hero{background:var(--rosa);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem)}
+.hero p{max-width:40ch;font-size:1.1rem;margin:18px 0 28px}
+.hero img{border-radius:220px 220px 16px 16px;aspect-ratio:4/4.4;object-fit:cover;width:100%}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.status{display:inline-block;margin-top:22px;font-weight:600;font-size:.92rem}
+.status b{color:var(--coral)}
+
+.bloco{padding:clamp(56px,8vw,96px) 0}
+
+/* prateleira: elemento principal */
+.prateleira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 18px;padding-bottom:18px;border-bottom:10px solid var(--coral)}
+.doce{display:flex;flex-direction:column;align-items:center;text-align:center}
+.doce img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid var(--rosa2)}
+.plaquinha{margin-top:-18px;position:relative;background:var(--papel);border:1.5px solid var(--cacau);border-radius:4px;padding:8px 12px;min-width:70%;box-shadow:2px 2px 0 var(--cacau)}
+.plaquinha b{display:block;font:400 1.15rem/1.15 var(--display)}
+.plaquinha span{font-size:.85rem;color:var(--muted)}
+.plaquinha .preco{color:var(--coral);font-weight:700}
+.nota{color:var(--muted);font-size:.88rem;margin-top:14px}
+
+/* mês */
+.mes{background:var(--menta)}
+.mes .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mes .grande{font:400 clamp(4rem,12vw,8.5rem)/.9 var(--display);color:var(--cacau)}
+.mes ul{list-style:none;padding:0;margin:20px 0 0}
+.mes li{padding:12px 0;border-bottom:1px solid rgba(59,36,32,.15)}
+.mes li b{font-weight:700}
+.mes .fotos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mes .fotos img{border-radius:14px;aspect-ratio:4/3;object-fit:cover}
+
+/* encomendas */
+.encomendas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.enc{background:var(--rosa2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.enc img{aspect-ratio:4/3;object-fit:cover}
+.enc div{padding:20px 22px 24px}
+.enc h3{font-size:1.6rem}
+.enc p{margin:8px 0 0;color:var(--muted)}
+.passo{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+
+/* visita */
+.visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.visita img{border-radius:16px}
+.visita dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:18px 0 24px}
+.visita dt{font-weight:700}
+.visita dd{margin:0}
+
+footer{background:var(--cacau);color:#e9d6d3;padding:30px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:860px){
+  .topo nav{display:none}
+  .hero .wrap,.mes .wrap,.visita .wrap{grid-template-columns:minmax(0,1fr)}
+  .prateleira{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .encomendas{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Carolis poderia ficar. Doces e horários conforme o Instagram @carolis_confeitaria; preços de referência citados em post de cliente; fotos da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#">Carolis</a>
+  <nav aria-label="Seções"><a href="#vitrine">Vitrine</a><a href="#mes">Cardápio do mês</a><a href="#encomendas">Encomendas</a><a href="#visita">Visite</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Uma pausa doce no Sumarezinho</h1>
+    <p>Choux cream craquelin, bolos de camadas e um cardápio novo todo mês, criado pela chef Caroline Sanchez desde 2019.</p>
+    <div class="acoes">
+      <a class="btn btn-coral" data-whats href="#">Encomendar pelo WhatsApp</a>
+      <a class="btn btn-borda" href="https://deliverydireto.com.br/carolisconfeitaria/carolisconfeitaria" target="_blank" rel="noopener">Pedir delivery</a>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+  <img src="img/vitrine.webp" width="960" height="720" alt="Vitrine da Carolis com choux cream decorados e plaquinhas com o nome de cada sabor">
+</div></section>
+
+<section class="bloco" id="vitrine"><div class="wrap">
+  <h2>Sempre na vitrine</h2>
+  <p class="intro">Os doces que não saem do balcão, porque vocês não deixam.</p>
+  <div class="prateleira">
+    <div class="doce"><img src="img/choux.webp" width="960" height="720" loading="lazy" alt="Choux cream craquelin com o selo de chocolate da Carolis"><div class="plaquinha"><b>Choux cream</b><span>Baunilha, chocolatuda ou frutas vermelhas</span><br><span class="preco">R$ 16,50</span></div></div>
+    <div class="doce"><img src="img/bolo-chocolate.webp" width="960" height="720" loading="lazy" alt="Fatia alta de bolo de chocolate"><div class="plaquinha"><b>ChocolaTUDO</b><span>Bolo de chocolate, todo dia</span><br><span class="preco">Fatia R$ 22</span></div></div>
+    <div class="doce"><img src="img/carrot-cake.webp" width="960" height="720" loading="lazy" alt="Bolo de cenoura com cobertura branca, cortado"><div class="plaquinha"><b>Bolo de cenoura</b><span>Com chocolate, o queridinho</span><br><span class="preco">Fatia R$ 22</span></div></div>
+    <div class="doce"><img src="img/creme-brulee.webp" width="960" height="720" loading="lazy" alt="Creme brûlée com a casquinha quebrada pela colher"><div class="plaquinha"><b>Creme brûlée</b><span>Finalizado na hora, só na loja</span></div></div>
+  </div>
+  <p class="nota">Preços de referência, citados por uma cliente; brigadeiro a R$ 7. Confirme no balcão.</p>
+</div></section>
+
+<section class="bloco mes" id="mes"><div class="wrap">
+  <div>
+    <h2 id="mes-nome">Novembro</h2>
+    <p>Todo mês a chef escolhe um cardápio novo, por tempo limitado. Os choux de agora:</p>
+    <ul>
+      <li><b>Baunilha</b>, profiterole recheado com creme diplomata de baunilha</li>
+      <li><b>Amarena</b>, com creme de baunilha e compota de amarena</li>
+      <li><b>Caramelo</b>, com creme de baunilha, caramelo toffee e chantilly de caramelo</li>
+    </ul>
+    <p class="nota">No Natal: panetones e rabanada de brioche com creme inglês, só na loja.</p>
+  </div>
+  <div class="fotos">
+    <img src="img/choux-flores.webp" width="960" height="720" loading="lazy" alt="Choux decorados com creme rosa e frutas vermelhas">
+    <img src="img/mesa-doces.webp" width="960" height="720" loading="lazy" alt="Mesa com vários doces da Carolis">
+    <img src="img/verrines.webp" width="960" height="720" loading="lazy" alt="Verrines de maracujá no copo">
+    <img src="img/torta-chocolate.webp" width="960" height="720" loading="lazy" alt="Torta de chocolate com creme e selo de chocolate">
+  </div>
+</div></section>
+
+<section class="bloco" id="encomendas"><div class="wrap">
+  <h2>Encomendas</h2>
+  <p class="intro">Feitas sob encomenda, para aniversário, almoço de domingo ou para presentear.</p>
+  <div class="encomendas">
+    <article class="enc"><img src="img/fatia-bolo.webp" width="960" height="720" loading="lazy" alt="Fatia de bolo de camadas"><div><h3>Bolos com cobertura</h3><p>Cenoura com chocolate, laranja sem lactose, baunilha com brigadeiro caramelizado.</p></div></article>
+    <article class="enc"><img src="img/cheesecake.webp" width="960" height="720" loading="lazy" alt="Fatia de cheesecake com calda de frutas vermelhas"><div><h3>Tortas</h3><p>A torta perfeita de chocolate e a de chocolate branco com frutas vermelhas.</p></div></article>
+    <article class="enc"><img src="img/bandeja-doces.webp" width="960" height="720" loading="lazy" alt="Bandeja com choux e creme brûlée"><div><h3>Bolos festivos e docinhos</h3><p>Personalize o seu bolo de aniversário e complete com brigadeiros.</p></div></article>
+  </div>
+  <div class="passo"><a class="btn btn-coral" data-whats href="#">Pedir orçamento no WhatsApp</a><span>(11) 95391-7454</span></div>
+</div></section>
+
+<section class="bloco visita" id="visita" style="background:var(--rosa2)"><div class="wrap">
+  <img src="img/fachada.webp" width="960" height="720" loading="lazy" alt="Fachada rosa da Carolis com o letreiro e mesinhas na calçada">
+  <div>
+    <h2>Venha tomar um café</h2>
+    <dl>
+      <dt>Endereço</dt><dd>Rua Purpurina, 332, Sumarezinho</dd>
+      <dt>Seg. a sáb.</dt><dd>12h às 18h30</dd>
+      <dt>Domingo</dt><dd>13h às 18h30</dd>
+      <dt>Delivery</dt><dd>iFood e site de pedidos</dd>
+    </dl>
+    <a class="btn btn-borda" href="https://www.google.com/maps/search/?api=1&query=Carolis%20Confeitaria%20Rua%20Purpurina%20332%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Carolis Confeitaria, por Caroline Sanchez</span><span>Prévia de site feita por Pedro</span></div></footer>
+
+<script>
+const WHATS = "5511953917454";
+document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Vim pelo site da Carolis e queria fazer uma encomenda."); a.target = "_blank"; a.rel = "noopener"; });
+// aberto agora (horário de São Paulo): seg–sáb 12h–18h30, dom 13h–18h30
+const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const g = t => p.find(x => x.type === t).value, min = +g("hour")*60 + +g("minute"), dom = g("weekday") === "Sun";
+const aberto = min >= (dom ? 780 : 720) && min < 1110;
+document.getElementById("status").innerHTML = aberto ? "<b>Aberto agora</b>, até 18h30" : `Fechado agora. Abrimos ${dom && min < 780 ? "às 13h" : g("weekday") === "Sat" && min >= 1110 ? "domingo às 13h" : "às 12h"}`;
+</script>
+</body>
+</html>
