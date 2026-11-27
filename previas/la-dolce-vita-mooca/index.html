@@ -85,6 +85,13 @@ h2{font-size:clamp(2.1rem,5vw,3.3rem)}
 .ev h3{font-size:1.45rem}
 .ev p{color:var(--muted);margin:6px 0 0}
 
+.horas{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:0 0 24px}
+.horas dt{font-weight:700}
+.horas dd{margin:0}
+.horas .hoje{color:var(--rosso)}
+.status{margin-top:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#c9bcae}
+.status.on::before{background:var(--verde)}
 .visita .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
 .visita img{aspect-ratio:4/3;object-fit:cover}
 
@@ -120,6 +127,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <a class="btn btn-rosso" data-whats href="#">Reservar pelo WhatsApp</a>
       <a class="btn btn-borda" href="#semana">Ver a semana</a>
     </div>
+    <p class="status" id="status"></p>
   </div>
   <img src="img/antipasto.webp" width="960" height="720" alt="Tábua de antipasto com burrata, presunto e pães">
 </div></section>
@@ -134,7 +142,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div class="dia" data-d="4"><h3>Quinta</h3><b>Rodízio de pizza e pinsa romana</b><span class="preco">R$ 99</span></div>
     <div class="dia" data-d="5"><h3>Sexta</h3><b>Cardápio da casa</b></div>
     <div class="dia" data-d="6"><h3>Sábado</h3><b>Cardápio da casa</b></div>
-    <div class="dia" data-d="0"><h3>Domingo</h3><b>Almoço e jantar</b></div>
+    <div class="dia" data-d="0"><h3>Domingo</h3><b>Almoço e jantar</b><span class="preco">Novo horário</span></div>
   </div>
   <div class="exec">
     <h3>Almoço executivo</h3>
@@ -184,7 +192,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <img src="img/varanda.webp" width="960" height="720" loading="lazy" alt="Varanda da La Dolce Vita com toldo vermelho na calçada">
   <div>
     <h2>Venha jantar</h2>
-    <p>Rua Guaimbé, 277, Mooca, São Paulo<br>Abrimos de terça a domingo. Domingo tem almoço e jantar.</p>
+    <p>Rua Guaimbé, 277, Mooca, São Paulo</p>
+    <dl class="horas" id="horas"></dl>
     <div class="acoes">
       <a class="btn btn-rosso" data-whats href="#">Reservar (11) 99779-8293</a>
       <a class="btn btn-borda" href="https://www.google.com/maps/search/?api=1&query=La%20Dolce%20Vita%20Rua%20Guaimb%C3%A9%20277%20Mooca%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a>
@@ -202,6 +211,14 @@ document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me
 const wd = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short"}).format(new Date());
 const d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(wd);
 document.querySelector(`.dia[data-d="${d}"]`).classList.add("hoje");
+// horário: ter–sáb 11h30–15h30 e 18h30–23h; dom almoço e jantar (jantar de domingo assumido igual ao da semana); seg fechado
+const T = [[690,930],[1110,1380]], HORAS = {0:T,1:[],2:T,3:T,4:T,5:T,6:T};
+const pp = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const min = +pp.find(x => x.type === "hour").value*60 + +pp.find(x => x.type === "minute").value;
+const aberto = HORAS[d].some(([a,b]) => min >= a && min < b), st = document.getElementById("status");
+st.textContent = aberto ? "Aberto agora" : "Fechado agora"; st.classList.toggle("on", aberto);
+const LINHAS = [["Terça a sábado","11h30 às 15h30 e 18h30 às 23h",[2,3,4,5,6]],["Domingo","Almoço e jantar, a partir das 11h30",[0]],["Segunda","Fechado",[1]]];
+document.getElementById("horas").innerHTML = LINHAS.map(([n,h,ds]) => { const c = ds.includes(d) ? ' class="hoje"' : ""; return `<dt${c}>${n}</dt><dd${c}>${h}</dd>`; }).join("");
 </script>
 </body>
 </html>
