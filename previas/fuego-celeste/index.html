@@ -5,270 +5,269 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Parrillada Fuego Celeste</title>
-<meta name="description" content="Parrillada uruguaia em São Paulo desde 2017. Cortes na lenha, cardápio com preços, menu executivo e reservas pelo WhatsApp em Vila Mariana, Moema e Pinheiros.">
-<meta name="theme-color" content="#0e2a52">
+<meta name="description" content="Parrillada uruguaia na lenha em Vila Mariana, Moema e Pinheiros. Cortes, cardápio com preços, menu executivo e reservas pelo WhatsApp de cada casa.">
+<meta name="theme-color" content="#1d2421">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Archivo:wght@400;500;700&display=swap">
 <style>
 :root{
-  --celeste:#5fa8dc; --celeste-claro:#e6f1fa; --marinho:#0e2a52; --sol:#f2b705;
-  --papel:#ffffff; --carvao:#22201e; --ink:#1a2433; --muted:#566273; --linha:#d9e2ec;
-  --display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif; --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --lousa:#1d2421; --lousa2:#252d29; --giz:#f1eee4; --giz2:#c9c6bb; --celeste:#7cc0ea; --sol:#f4b81c; --brasa:#e0582b;
+  --papel:#f6f0e2; --ink:#1b1a17; --muted:#5f5a50;
+  --chalk:"Cabin Sketch","Chalkboard SE","Comic Sans MS",cursive; --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--papel);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;color:var(--giz);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-color:var(--lousa);background-image:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.05),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(255,255,255,.035),transparent 50%)}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-:focus-visible{outline:2px solid var(--sol);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;color:var(--marinho)}
-h2{font-size:clamp(2rem,4.5vw,3rem)}
-.intro{max-width:60ch;color:var(--muted);margin:10px 0 28px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px dashed var(--sol);outline-offset:4px}
+h1,h2,h3{font-family:var(--chalk);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(2.3rem,6vw,3.8rem)}
 .aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+.intro{color:var(--giz2);max-width:58ch;margin:10px 0 30px}
+.risco{height:3px;background:repeating-linear-gradient(90deg,var(--giz) 0 22px,transparent 22px 30px);opacity:.35;margin:0}
 
-/* listras da bandeira: divisor entre blocos */
-.listras{height:36px;background:repeating-linear-gradient(180deg,var(--celeste) 0 4px,var(--papel) 4px 8px)}
-
-/* topo */
-.topo{background:var(--papel);border-bottom:1px solid var(--linha);position:sticky;top:0;z-index:5}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
-.marca svg{width:38px;height:38px;flex:none}
-.marca b{font:700 1.35rem/1 var(--display);color:var(--marinho)}
-.marca small{display:block;font:500 .72rem/1.2 var(--body);color:var(--muted)}
-.menu{display:flex;gap:20px;font-weight:500;font-size:.95rem}
-.menu a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.menu a:hover{border-color:var(--celeste)}
-
-/* hero */
-.hero{position:relative;background:var(--carvao);color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,20,30,.88) 0%,rgba(14,20,30,.55) 55%,rgba(14,20,30,.1) 100%)}
-.hero .wrap{position:relative;z-index:1;padding-top:clamp(72px,12vw,140px);padding-bottom:clamp(64px,10vw,120px)}
-.hero h1{color:#fff;font-size:clamp(2.6rem,7vw,5rem);max-width:13ch}
-.hero p{font-size:1.15rem;max-width:44ch;margin:18px 0 30px;color:#e8eef5}
-.hero .desde{font:italic 500 1.25rem/1 var(--display);color:var(--sol);margin:0 0 14px}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);font-size:.98rem}
-.btn-sol{background:var(--sol);color:var(--marinho)}
-.btn-sol:hover{background:#ffc928}
-.btn-linha{border-color:#fff;color:#fff;background:transparent}
-.btn-linha:hover{background:rgba(255,255,255,.12)}
-.btn-marinho{background:var(--marinho);color:#fff}
-.btn-marinho:hover{background:#163d72}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 1.5rem/1 var(--chalk)}
+.marca svg{width:38px;height:38px}
+.topo nav{display:flex;gap:22px;font-weight:500}
+.topo nav a{text-decoration:none;border-bottom:2px solid transparent}
+.topo nav a:hover{border-color:var(--sol)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;font-weight:700;text-decoration:none;border:2px solid var(--giz);border-radius:6px 10px 7px 12px;font-size:.96rem;background:transparent;color:var(--giz);cursor:pointer}
 .btn svg{width:18px;height:18px}
+.btn:hover{background:rgba(241,238,228,.08)}
+.btn-sol{background:var(--sol);border-color:var(--sol);color:var(--ink)}
+.btn-sol:hover{background:#ffcb3d}
 
-.bloco{padding:clamp(56px,8vw,96px) 0}
+/* hero: o sol de maio nasce atrás do nome */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,90px) 0 clamp(50px,8vw,100px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.sol{position:absolute;width:min(70vw,620px);aspect-ratio:1;left:-12%;top:-30%;opacity:.16;pointer-events:none}
+.sol svg{width:100%;height:100%;animation:nascer 2.4s ease-out both}
+@keyframes nascer{from{transform:translateY(25%) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sol svg{animation:none}}
+.hero .desde{font:700 1.15rem var(--chalk);color:var(--celeste);margin:0 0 10px}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);position:relative}
+.hero h1 span{color:var(--sol)}
+.hero p{max-width:44ch;color:var(--giz2);font-size:1.08rem;margin:20px 0 28px;position:relative}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;position:relative}
+.polaroid{background:var(--papel);padding:12px 12px 46px;transform:rotate(2.5deg);box-shadow:0 20px 40px -18px rgba(0,0,0,.7);position:relative}
+.polaroid img{aspect-ratio:4/3.3;object-fit:cover;width:100%}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 1.2rem var(--chalk);color:var(--ink)}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(124,192,234,.75);transform:rotate(-4deg)}
 
-/* cortes */
-.cortes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
-.lista-cortes{list-style:none;margin:0;padding:0;border-top:2px solid var(--marinho)}
-.lista-cortes button{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:12px;padding:14px 12px;border-bottom:1px solid var(--linha);cursor:pointer;font-weight:500}
-.lista-cortes button span:last-child{color:var(--muted);white-space:nowrap}
-.lista-cortes button:hover{background:var(--celeste-claro)}
-.lista-cortes button[aria-pressed="true"]{background:var(--marinho);color:#fff}
-.lista-cortes button[aria-pressed="true"] span:last-child{color:var(--sol)}
-.lista-cortes button:focus-visible{outline:2px solid var(--sol);outline-offset:-2px}
-.ficha{position:sticky;top:84px;border:2px solid var(--marinho);border-radius:4px;overflow:hidden;background:var(--papel)}
-.ficha img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.ficha .corpo{padding:22px 24px 26px}
-.ficha h3{font-size:clamp(1.7rem,3vw,2.3rem)}
-.ficha .peso{color:var(--muted);margin:6px 0 0}
-.ficha .desc{margin:12px 0 0}
-.ficha .preco{font:700 2rem/1 var(--display);color:var(--marinho);margin:18px 0 0}
-.ponto{margin-top:22px}
-.ponto p{margin:0 0 8px;font-size:.9rem;color:var(--muted)}
-.escala{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.escala div{border-radius:3px;padding:30px 6px 6px;font-size:.74rem;line-height:1.2;text-align:center;color:#fff;font-weight:600;position:relative;opacity:.45}
-.escala div.rec{opacity:1;box-shadow:0 0 0 3px var(--sol)}
-.escala div:nth-child(1){background:linear-gradient(180deg,#5a2a22 0 22%,#a3202f 22% 78%,#5a2a22 78%)}
-.escala div:nth-child(2){background:linear-gradient(180deg,#5a2a22 0 22%,#c4505a 22% 78%,#5a2a22 78%)}
-.escala div:nth-child(3){background:linear-gradient(180deg,#5a2a22 0 22%,#b98273 22% 78%,#5a2a22 78%)}
-.escala div:nth-child(4){background:linear-gradient(180deg,#4d2b21 0 22%,#8a6a58 22% 78%,#4d2b21 78%)}
-.escala span{background:rgba(0,0,0,.35);border-radius:2px;padding:1px 4px}
-.molho{margin:14px 0 0;font-size:.92rem}
+.bloco{padding:clamp(60px,8vw,100px) 0}
 
-/* cardápio */
-.abas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.abas button{font:600 .95rem var(--body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--marinho);background:var(--papel);color:var(--marinho);cursor:pointer}
-.abas button[aria-selected="true"]{background:var(--marinho);color:#fff}
-.itens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-bottom:1px dashed var(--linha)}
-.item b{font-weight:600}
-.item .p{font:700 1.08rem var(--display);color:var(--marinho);white-space:nowrap}
-.item small{grid-column:1/-1;color:var(--muted);font-size:.9rem;line-height:1.45}
-.item .sug{color:#9a7400;font-size:.78rem;font-weight:600;margin-left:6px}
-.nota{color:var(--muted);font-size:.88rem;margin-top:20px}
+/* lousa dos cortes */
+.lousa{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start}
+.boi{width:100%;height:auto;overflow:visible}
+.boi .contorno{fill:none;stroke:var(--giz);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:url(#giz)}
+.boi .zona{fill:rgba(241,238,228,.04);stroke:var(--giz2);stroke-width:2;stroke-dasharray:7 6;cursor:pointer;transition:fill .2s}
+.boi .zona:hover{fill:rgba(244,184,28,.18)}
+.boi .zona.on{fill:rgba(244,184,28,.38);stroke:var(--sol);stroke-dasharray:none}
+.boi text{font:700 17px var(--chalk);fill:var(--giz);pointer-events:none}
+.boi g:focus-visible .zona{stroke:var(--sol);stroke-width:3}
+.boi g{outline:none}
+.fora{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.fora span{font:700 1.05rem var(--chalk);color:var(--giz2);margin-right:4px}
+.fora button,.zona-lista button{font:500 .92rem var(--body);background:none;color:var(--giz);border:1.5px dashed var(--giz2);border-radius:999px;padding:6px 14px;cursor:pointer}
+.fora button[aria-pressed="true"],.zona-lista button[aria-pressed="true"]{background:var(--sol);color:var(--ink);border:1.5px solid var(--sol)}
+.ficha{background:var(--papel);color:var(--ink);padding:24px 24px 26px;border-radius:3px;transform:rotate(-1.2deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.8);position:sticky;top:20px}
+.ficha::before{content:"";position:absolute;top:-10px;left:22px;width:16px;height:16px;border-radius:50%;background:var(--brasa);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.ficha .zona-lista{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ficha .zona-lista button{color:var(--ink);border-color:#a39b88}
+.ficha h3{font-size:2rem}
+.ficha .peso{color:var(--muted);margin:4px 0 10px}
+.ficha .preco{font:700 2.3rem/1 var(--chalk);color:var(--brasa);margin:14px 0}
+.escala{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.escala div{height:30px;border-radius:3px;display:flex;align-items:flex-end;padding:3px 5px;font-size:.68rem;font-weight:700;color:#fff;opacity:.35}
+.escala div:nth-child(1){background:#b3263a}.escala div:nth-child(2){background:#c75b4f}.escala div:nth-child(3){background:#a07766}.escala div:nth-child(4){background:#6e5a50}
+.escala div.rec{opacity:1}
+.ponto p{margin:0;font-size:.9rem;color:var(--muted)}
+.molho{font-size:.9rem;margin:12px 0 0}
 
-/* destaque com foto */
-.lenha{background:var(--carvao);color:#f1ede8}
-.lenha .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.lenha h2{color:#fff}
-.lenha p{color:#d8d2cb;max-width:52ch}
-.lenha img{border-radius:4px}
-.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* cardápio em giz */
+.abas{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:24px}
+.abas button{font:700 1.35rem var(--chalk);background:none;border:0;color:var(--giz2);padding:4px 0;cursor:pointer;border-bottom:3px solid transparent}
+.abas button[aria-selected="true"]{color:var(--sol);border-color:var(--sol)}
+.itens{columns:2 340px;column-gap:56px}
+.item{break-inside:avoid;padding:12px 0}
+.item .linha{display:flex;align-items:baseline;gap:8px}
+.item b{font-weight:700}
+.item .pontos{flex:1;border-bottom:2px dotted rgba(241,238,228,.35);transform:translateY(-4px)}
+.item .p{font:700 1.15rem var(--chalk);color:var(--sol);white-space:nowrap}
+.item .d{color:var(--giz2);font-size:.92rem;margin:2px 0 0}
+.item .sug{font:700 .85rem var(--chalk);color:var(--celeste);margin-left:6px}
+.nota{color:var(--giz2);font-size:.88rem;margin-top:20px}
 
-/* executivo */
-.exec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.exec article{border:2px solid var(--marinho);border-radius:4px;padding:26px}
-.exec article.plus{background:var(--celeste-claro)}
-.exec h3{font-size:1.9rem;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.exec h3 span{font-size:1.5rem}
-.exec .sub{color:var(--muted);margin:4px 0 14px}
+/* fotos presas na lousa */
+.mural{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:10px}
+.mural figure{margin:0;background:var(--papel);padding:8px 8px 30px;box-shadow:0 14px 28px -16px rgba(0,0,0,.8);position:relative}
+.mural figure:nth-child(odd){transform:rotate(-2deg)}
+.mural figure:nth-child(even){transform:rotate(1.8deg) translateY(14px)}
+.mural img{aspect-ratio:1/1;object-fit:cover}
+.mural figcaption{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:700 .95rem var(--chalk);color:var(--ink)}
+
+/* executivo: dois quadros */
+.quando{display:inline-block;font:700 1.1rem var(--chalk);color:var(--ink);background:var(--sol);padding:4px 14px;transform:rotate(-1deg);margin-bottom:24px}
+.exec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.exec article{border:2.5px solid var(--giz);border-radius:8px 14px 10px 16px;padding:24px}
+.exec article.plus{border-color:var(--celeste)}
+.exec h3{font-size:2rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exec h3 span{color:var(--sol)}
+.exec .sub{color:var(--giz2);margin:4px 0 14px}
 .exec dl{margin:0}
-.exec dt{font:700 1.02rem var(--display);color:var(--marinho);margin-top:14px}
-.exec dd{margin:2px 0 0}
-.quando{display:inline-block;background:var(--sol);color:var(--marinho);font-weight:600;border-radius:4px;padding:4px 10px;margin-bottom:22px}
+.exec dt{font:700 1.1rem var(--chalk);color:var(--celeste);margin-top:12px}
+.exec dd{margin:2px 0 0;color:var(--giz)}
 
-/* casas */
-.casas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.casa{border-top:6px solid var(--celeste);background:var(--papel);box-shadow:0 1px 0 var(--linha);display:flex;flex-direction:column}
-.casa img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.ficha{scroll-margin-top:76px}
-.casa .corpo{padding:20px 4px 4px;display:flex;flex-direction:column;gap:8px;flex:1}
-.casa h3{font-size:1.8rem}
-.casa .ano{font:italic 500 1rem var(--display);color:var(--muted)}
-.casa address{font-style:normal}
-.casa ul{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
-.casa .acoes{margin-top:auto;padding-top:12px}
-.casa .btn{padding:10px 16px;font-size:.9rem}
-.casa .btn-borda{border-color:var(--marinho);color:var(--marinho)}
-.casa .btn-borda:hover{background:var(--celeste-claro)}
-.horario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;background:var(--papel);border:2px solid var(--marinho);border-radius:4px;padding:24px 26px;margin-bottom:28px}
-.horario h3{font-size:1.8rem}
-.horario .mesmo{color:var(--muted);margin:4px 0 0;font-size:.92rem}
-.status{display:inline-block;margin:10px 0 0;font-weight:600;padding:4px 12px;border-radius:999px;background:#eef1f4;color:var(--muted)}
-.status.on{background:var(--sol);color:var(--marinho)}
-.horario dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0;align-self:center}
-.horario dt{font-weight:600}
-.horario dd{margin:0}
-.horario .hoje{color:var(--marinho);background:var(--celeste-claro);border-radius:3px;padding:0 6px;margin:0 -6px}
-@media (max-width:900px){.horario{grid-template-columns:minmax(0,1fr)}}
-.regras{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:.92rem}
+/* casas e mapa */
+.horario{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-bottom:26px;border:2px dashed var(--giz2);padding:16px 20px;border-radius:6px}
+.horario h3{font-size:1.6rem}
+.horario dl{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+.horario dt{font-weight:700;display:inline}
+.horario dd{display:inline;margin:0 0 0 6px;color:var(--giz2)}
+.horario .hoje,.horario .hoje+dd{color:var(--sol)}
+.status{font:700 1.15rem var(--chalk);color:var(--giz2)}
+.status.on{color:#9be07a}
+.casas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.casa{background:var(--lousa2);border:2px solid rgba(241,238,228,.25);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.casa img{aspect-ratio:4/3;object-fit:cover}
+.casa .c{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.casa h3{font-size:1.9rem}
+.casa .ano{font:700 1rem var(--chalk);color:var(--celeste)}
+.casa ul{margin:0;padding-left:18px;color:var(--giz2);font-size:.92rem}
+.casa .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.casa .bt .btn{padding:9px 14px;font-size:.88rem}
+.regras{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--giz2);font-size:.88rem;margin-top:22px}
 
-footer{background:var(--marinho);color:#cfdcec;padding:36px 0;font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-footer b{color:#fff;font-family:var(--display);font-size:1.1rem}
+.mapa{margin-top:44px}
+.mapa .sel{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.mapa .sel button{font:700 1.2rem var(--chalk);background:none;border:2px solid var(--giz2);color:var(--giz);padding:6px 16px;border-radius:6px 10px 7px 12px;cursor:pointer}
+.mapa .sel button[aria-pressed="true"]{background:var(--celeste);border-color:var(--celeste);color:var(--ink)}
+.mapa .moldura{border:10px solid #6b4a2f;border-radius:4px;box-shadow:0 0 0 2px #4b3220,0 24px 40px -20px rgba(0,0,0,.8)}
+.mapa iframe{width:100%;height:420px;border:0;display:block}
 
+footer{border-top:3px solid rgba(241,238,228,.2);padding:28px 0;color:var(--giz2);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:900px){
-  .menu{display:none}
-  .cortes,.lenha .wrap,.exec{grid-template-columns:minmax(0,1fr)}
-  .ficha{position:static}
+  .topo nav{display:none}
+  .hero .wrap,.lousa,.exec{grid-template-columns:minmax(0,1fr)}
   .casas{grid-template-columns:minmax(0,1fr)}
-  .itens{grid-template-columns:minmax(0,1fr)}
+  .mural{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ficha{position:static}
+  .mapa iframe{height:340px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="aviso">Prévia criada por Pedro para mostrar como o site da Parrillada Fuego Celeste poderia ficar. Cardápio e preços tirados do menu publicado pela casa; fotos do Instagram @fuegocelesteoficial.</div>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Parrillada Fuego Celeste poderia ficar. Cardápio e preços tirados do menu publicado pela casa; horário e fotos do Instagram @fuegocelesteoficial.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="giz"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>
+<symbol id="sol" viewBox="0 0 200 200"><g fill="#f4b81c"><circle cx="100" cy="100" r="34"/><g id="raios"><path d="M100 8l7 46h-14z"/><path d="M100 8q16 22 4 46q-2-24-4-46z" opacity=".8"/></g><use href="#raios" transform="rotate(22.5 100 100)"/><use href="#raios" transform="rotate(45 100 100)"/><use href="#raios" transform="rotate(67.5 100 100)"/><use href="#raios" transform="rotate(90 100 100)"/><use href="#raios" transform="rotate(112.5 100 100)"/><use href="#raios" transform="rotate(135 100 100)"/><use href="#raios" transform="rotate(157.5 100 100)"/><use href="#raios" transform="rotate(180 100 100)"/><use href="#raios" transform="rotate(202.5 100 100)"/><use href="#raios" transform="rotate(225 100 100)"/><use href="#raios" transform="rotate(247.5 100 100)"/><use href="#raios" transform="rotate(270 100 100)"/><use href="#raios" transform="rotate(292.5 100 100)"/><use href="#raios" transform="rotate(315 100 100)"/><use href="#raios" transform="rotate(337.5 100 100)"/></g></symbol></svg>
 
 <header class="topo"><div class="wrap">
-  <a class="marca" href="#inicio" aria-label="Fuego Celeste, início">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#f2b705"><circle cx="20" cy="20" r="8"/><g id="r"><path d="M20 2l2 8h-4z"/><path d="M20 38l-2-8h4z"/><path d="M2 20l8-2v4z"/><path d="M38 20l-8 2v-4z"/></g><use href="#r" transform="rotate(45 20 20)"/></g></svg>
-    <span><b>Fuego Celeste</b><small>Parrillada uruguaya</small></span>
-  </a>
-  <nav class="menu" aria-label="Seções"><a href="#cortes">Cortes</a><a href="#cardapio">Cardápio</a><a href="#executivo">Executivo</a><a href="#casas">Casas e reservas</a></nav>
+  <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#sol"/></svg>Fuego Celeste</a>
+  <nav aria-label="Seções"><a href="#cortes">Cortes</a><a href="#cardapio">Cardápio</a><a href="#executivo">Executivo</a><a href="#casas">Casas e reservas</a></nav>
 </div></header>
+<div class="risco"></div>
 
 <main id="inicio">
 <section class="hero">
-  <img src="img/parrilla-lenha.webp" width="960" height="720" alt="A parrilla a lenha do Fuego Celeste, com carnes na grelha e o letreiro Uruguay nomá">
+  <div class="sol" aria-hidden="true"><svg><use href="#sol"/></svg></div>
   <div class="wrap">
-    <p class="desde">Desde 2017 em São Paulo</p>
-    <h1>Parrilla uruguaia na lenha, à vista do salão</h1>
-    <p>Carnes Black Angus, morcilla, chinchulines, chivito e doce de leite uruguaio. Feito e servido por uruguaios, em Vila Mariana, Moema e Pinheiros. Travellers’ Choice 2026 do Tripadvisor.</p>
-    <div class="acoes">
-      <a class="btn btn-sol" href="#casas">Reservar uma mesa</a>
-      <a class="btn btn-linha" href="#cortes">Ver os cortes</a>
+    <div>
+      <p class="desde">Parrillada uruguaya, desde 2017</p>
+      <h1>Uruguay <span>nomá</span>, na lenha</h1>
+      <p>Black Angus, morcilla, chinchulines, chivito e doce de leite uruguaio. Feito e servido por uruguaios em Vila Mariana, Moema e Pinheiros.</p>
+      <div class="acoes"><a class="btn btn-sol" href="#casas">Reservar uma mesa</a><a class="btn" href="#cortes">Escolher o corte</a></div>
     </div>
+    <figure class="polaroid"><img src="img/parrilla-lenha.webp" width="960" height="720" alt="A parrilla a lenha do Fuego Celeste com carnes na grelha"><figcaption>A parrilla, acesa desde o almoço</figcaption></figure>
   </div>
 </section>
-<div class="listras" aria-hidden="true"></div>
+<div class="risco"></div>
 
 <section class="bloco" id="cortes"><div class="wrap">
-  <h2>Escolha o seu corte</h2>
-  <p class="intro">Todos vão para a parrilla a lenha. Toque num corte para ver o peso, o preço e o ponto que a casa recomenda.</p>
-  <div class="cortes">
-    <ul class="lista-cortes" id="lista-cortes"></ul>
-    <article class="ficha" aria-live="polite">
-      <img src="img/bife.webp" width="960" height="720" alt="Bife alto grelhado na lenha, cortado ao meio e rosado por dentro">
-      <div class="corpo" id="ficha"></div>
-    </article>
+  <h2>De onde vem o seu corte</h2>
+  <p class="intro">Toque numa parte do boi para ver os cortes que saem dela, com peso, preço e o ponto que a casa recomenda.</p>
+  <div class="lousa">
+    <div>
+      <svg class="boi" viewBox="0 0 600 340" role="group" aria-label="Desenho de um boi dividido pelos cortes">
+        <path class="contorno" d="M150,95 C200,75 300,80 400,78 C460,76 500,80 515,95 C530,110 528,150 520,190 L512,235 L495,320 L472,320 L470,250 L450,245 L445,320 L422,320 L420,240 C360,248 280,248 240,240 L236,320 L213,320 L210,245 L196,240 L192,320 L170,320 L168,225 C150,210 140,190 135,175 L100,180 C75,182 58,168 60,150 C62,130 80,112 105,108 L125,100 Z M118,103 L106,78 L130,99 M520,100 C540,120 545,160 538,205"/>
+        <g tabindex="0" role="button" data-z="ancho" aria-label="Bife ancho"><path class="zona" d="M250,83 L330,80 L330,150 L250,152 Z"/><text x="262" y="122">Ancho</text></g>
+        <g tabindex="0" role="button" data-z="chorizo" aria-label="Bife de chorizo"><path class="zona" d="M330,80 L425,78 L425,148 L330,150 Z"/><text x="345" y="122">Chorizo</text></g>
+        <g tabindex="0" role="button" data-z="tira" aria-label="Asado de tira"><path class="zona" d="M232,154 L358,151 L358,242 L238,240 Z"/><text x="250" y="202">Asado de tira</text></g>
+        <g tabindex="0" role="button" data-z="entrana" aria-label="Entraña"><ellipse class="zona" cx="380" cy="196" rx="19" ry="38"/><text x="356" y="268" style="font-size:15px">Entraña</text></g>
+        <g tabindex="0" role="button" data-z="vacio" aria-label="Vacío"><path class="zona" d="M402,150 L470,148 L468,240 L404,244 Z"/><text x="410" y="202">Vacío</text></g>
+      </svg>
+      <div class="fora"><span>Fora do boi:</span><button type="button" data-z="cordero">Cordeiro</button><button type="button" data-z="frango">Frango</button><button type="button" data-z="milanesa">Milanesa</button></div>
+    </div>
+    <article class="ficha" aria-live="polite"><div class="zona-lista" id="zona-lista"></div><div id="ficha"></div></article>
   </div>
 </div></section>
 
-<section class="bloco lenha"><div class="wrap">
-  <div>
-    <h2>Uruguay nomá</h2>
-    <p>A parrilla fica no meio do salão, com lenha e fogo à vista. Na mesa chegam cerveja Patricia e Norteña, Pomelo Paso de los Toros e a panqueca de doce de leite que a casa chama de rainha das sobremesas.</p>
-    <p>Para levar, tem o chimichurri da casa. Delivery pelo iFood em cada unidade.</p>
-  </div>
-  <div class="fotos">
-    <img src="img/chivito-brasa.webp" width="960" height="720" loading="lazy" alt="Sanduíche com bandeirinha do Uruguai na frente do fogo da parrilla">
-    <img src="img/panqueca-doce-leite.webp" width="960" height="720" loading="lazy" alt="Panqueca caramelizada com doce de leite e sorvete de nata">
-    <img src="img/linguica-pao.webp" width="960" height="720" loading="lazy" alt="Linguiça uruguaia com pão, chimichurri e taça de vinho">
-    <img src="img/carnes-mesa.webp" width="960" height="720" loading="lazy" alt="Pratos com cortes grelhados na mesa">
+<section class="bloco" style="padding-top:0"><div class="wrap">
+  <div class="mural">
+    <figure><img src="img/chivito-brasa.webp" width="960" height="720" loading="lazy" alt="Sanduíche com bandeirinha do Uruguai na frente do fogo"><figcaption>Chivito</figcaption></figure>
+    <figure><img src="img/linguica-pao.webp" width="960" height="720" loading="lazy" alt="Linguiça uruguaia no pão com chimichurri"><figcaption>Choripan</figcaption></figure>
+    <figure><img src="img/carnes-mesa.webp" width="960" height="720" loading="lazy" alt="Cortes grelhados servidos na mesa"><figcaption>Na mesa</figcaption></figure>
+    <figure><img src="img/panqueca-doce-leite.webp" width="960" height="720" loading="lazy" alt="Panqueca caramelizada com doce de leite e sorvete de nata"><figcaption>A rainha das sobremesas</figcaption></figure>
   </div>
 </div></section>
+<div class="risco"></div>
 
 <section class="bloco" id="cardapio"><div class="wrap">
-  <h2>Cardápio</h2>
-  <p class="intro">O mesmo nas três casas. As sugestões da casa estão marcadas.</p>
+  <h2>O quadro do dia</h2>
+  <p class="intro">O mesmo cardápio nas três casas. As sugestões da casa estão marcadas.</p>
   <div class="abas" role="tablist" id="abas"></div>
   <div class="itens" id="itens" role="tabpanel"></div>
   <p class="nota">Taxa de serviço opcional. Não aceitamos cheque, vale nem cartão-refeição. Embalagem para viagem: R$ 5.</p>
 </div></section>
+<div class="risco"></div>
 
-<div class="listras" aria-hidden="true"></div>
 <section class="bloco" id="executivo"><div class="wrap">
   <h2>Menu executivo</h2>
-  <p class="intro">Entrada, prato, acompanhamentos e sobremesa por um preço fechado.</p>
-  <span class="quando">De terça a sexta, só no almoço (exceto feriados)</span>
+  <p class="intro">Entrada, prato, dois acompanhamentos e sobremesa por um preço fechado.</p>
+  <span class="quando">Terça a sexta, só no almoço (exceto feriados)</span>
   <div class="exec">
-    <article>
-      <h3>Padrão <span>R$ 89,90</span></h3>
-      <p class="sub">Não inclui bebida.</p>
-      <dl>
-        <dt>Entrada</dt><dd>Linguiça com pão e chimichurri, ou salada individual.</dd>
-        <dt>Prato</dt><dd>Picaña de cordeiro (220 g), ojo de bife Black Angus (200 g), coxa e sobrecoxa com chimichurri, ou nhoque de batata artesanal com molho caruso ou sugo.</dd>
-        <dt>Acompanhamentos (2)</dt><dd>Batata frita, salada, arroz, farofa ou cebola caramelizada. Extra: R$ 5,50 cada.</dd>
-        <dt>Sobremesa</dt><dd>Sorvete de nata artesanal com doce de leite.</dd>
-      </dl>
-    </article>
-    <article class="plus">
-      <h3>Plus <span>R$ 129,90</span></h3>
-      <p class="sub">Inclui uma bebida e mais opções.</p>
-      <dl>
-        <dt>Bebida</dt><dd>Água ou refrigerante.</dd>
-        <dt>Entrada</dt><dd>As do Padrão, ou morcilla levemente apimentada, ou matambrito suíno.</dd>
-        <dt>Prato</dt><dd>Os do Padrão, ou bife ancho Black Angus (200 g), asado de tira (300 g) ou milanesa de filé mignon.</dd>
-        <dt>Acompanhamentos (2)</dt><dd>Os do Padrão, ou batata noisette, noisette ao molho caruso, ou papa al plomo com caruso ou gorgonzola.</dd>
-        <dt>Sobremesa</dt><dd>Copa Don Bladimir (sorvete de nata, Jack Daniel’s Honey e nozes pecan caramelizadas) ou sorvete de nata com doce de leite.</dd>
-      </dl>
-    </article>
+    <article><h3>Padrão <span>R$ 89,90</span></h3><p class="sub">Não inclui bebida.</p><dl>
+      <dt>Entrada</dt><dd>Linguiça com pão e chimichurri, ou salada individual.</dd>
+      <dt>Prato</dt><dd>Picaña de cordeiro (220 g), ojo de bife Black Angus (200 g), coxa e sobrecoxa com chimichurri, ou nhoque de batata com molho caruso ou sugo.</dd>
+      <dt>Acompanhamentos (2)</dt><dd>Batata frita, salada, arroz, farofa ou cebola caramelizada. Extra: R$ 5,50 cada.</dd>
+      <dt>Sobremesa</dt><dd>Sorvete de nata artesanal com doce de leite.</dd></dl></article>
+    <article class="plus"><h3>Plus <span>R$ 129,90</span></h3><p class="sub">Inclui uma bebida e mais opções.</p><dl>
+      <dt>Bebida</dt><dd>Água ou refrigerante.</dd>
+      <dt>Entrada</dt><dd>As do Padrão, morcilla levemente apimentada ou matambrito suíno.</dd>
+      <dt>Prato</dt><dd>Os do Padrão, bife ancho Black Angus (200 g), asado de tira (300 g) ou milanesa de filé mignon.</dd>
+      <dt>Acompanhamentos (2)</dt><dd>Os do Padrão, batata noisette, noisette ao caruso ou papa al plomo com caruso ou gorgonzola.</dd>
+      <dt>Sobremesa</dt><dd>Copa Don Bladimir (sorvete de nata, Jack Daniel’s Honey e nozes pecan caramelizadas) ou sorvete de nata com doce de leite.</dd></dl></article>
   </div>
 </div></section>
+<div class="risco"></div>
 
-<section class="bloco" id="casas" style="background:var(--celeste-claro)"><div class="wrap">
-  <h2>Três casas, reserva pelo WhatsApp</h2>
-  <p class="intro">As reservas são feitas direto com cada casa, por WhatsApp ou ligação. Não fazemos reservas pelo Instagram.</p>
-  <div class="horario">
-    <div><h3>Horário</h3><p class="status" id="status"></p><p class="mesmo">O mesmo nas três casas.</p></div>
-    <dl id="horas"></dl>
-  </div>
+<section class="bloco" id="casas"><div class="wrap">
+  <h2>Três casas</h2>
+  <p class="intro">A reserva é feita direto com cada casa, por WhatsApp ou ligação. Não fazemos reservas pelo Instagram.</p>
+  <div class="horario"><h3>Horário</h3><span class="status" id="status"></span><dl id="horas"></dl><span style="color:var(--giz2);font-size:.9rem">O mesmo nas três casas.</span></div>
   <div class="casas" id="casas-lista"></div>
   <div class="regras"><span>Cartões: Visa, Mastercard, Amex, Diners, Hipercard e Elo</span><span>Embalagem para viagem: R$ 5</span><span>Taxa de serviço opcional</span></div>
+
+  <div class="mapa" id="mapa">
+    <h2 style="font-size:clamp(2rem,5vw,3rem)">Como chegar</h2>
+    <div class="sel" id="mapa-sel"></div>
+    <div class="moldura"><iframe id="mapa-frame" title="Mapa da unidade Fuego Celeste" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">
-  <span><b>Parrillada Fuego Celeste</b><br>Familia Fuego Celeste, desde 2017.</span>
-  <span>Prévia de site feita por Pedro</span>
-</div></footer>
+<footer><div class="wrap"><span>Parrillada Fuego Celeste · Familia Fuego Celeste, desde 2017</span><span>Prévia de site feita por Pedro</span></div></footer>
 
 <script>
+const ZONAS = {
+  ancho:["Bife Fuego Celeste","Bife Ancho","Ojo de Bife"], chorizo:["Bife de Chorizo Premium"], tira:["Asado de tira"],
+  entrana:["Entraña Black Angus"], vacio:["Vacío especial"], cordero:["Picaña de Cordero"], frango:["Coxa e sobrecoxa desossada"], milanesa:["Milanesa Napolitana"]
+};
 const CORTES = [
   {n:"Bife Fuego Celeste", p:"R$ 184,90", g:"350 g", d:"O campeão de vendas da casa: corte especial do bife ancho, muito macio e com marmoreio excelente.", r:1},
   {n:"Bife de Chorizo Premium", p:"R$ 134,90", g:"350 g", d:"Corte macio, com ótimo marmoreio e a gordura lateral no ponto.", r:1},
@@ -282,7 +281,6 @@ const CORTES = [
   {n:"Milanesa Napolitana", p:"R$ 96,90", g:"com fritas", d:"Filé mignon empanado, muita mozzarella gratinada e molho de tomate italiano caseiro.", r:-1}
 ];
 const PONTOS = ["Mal passado","Ao ponto","Ponto mais","Bem passado"];
-
 const CARDAPIO = {
   "Entradas":[
     ["Empanadas artesanais","R$ 24,90 cada","Carne, queijo e cebola, ou panceta defumada e mozzarella. Frita ou de forno.",1],
@@ -344,7 +342,6 @@ const CARDAPIO = {
     ["Água mineral","R$ 10,90",""]
   ]
 };
-
 const CASAS = [
   {n:"Vila Mariana", ano:"A primeira casa, de 2017", end:"Rua Joaquim Távora, 1068, Vila Mariana", whats:"5511966274747", whatsTxt:"(11) 96627-4747",
    foto:"img/vila-mariana.webp", alt:"Salão da unidade Vila Mariana sob o toldo listrado em azul e branco",
@@ -359,81 +356,76 @@ const CASAS = [
    ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-pinheiros-pinheiros/fca22144-bafb-44cc-8892-d2ce671104ae",
    extras:["150 lugares e teto de vidro retrátil","Parrilla no meio do salão","Deck com área pet","Noites de tango ao vivo","Confraternizações a partir de 10 pessoas"]}
 ];
-
 const icoWhats = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const porNome = Object.fromEntries(CORTES.map(c => [c.n, c]));
 
-// cortes
-const lista = document.getElementById("lista-cortes");
-lista.innerHTML = CORTES.map((c,i) => `<li><button type="button" aria-pressed="${i===0}" data-i="${i}"><span>${esc(c.n)}</span><span>${c.p}</span></button></li>`).join("");
-function mostrarCorte(i){
-  const c = CORTES[i];
-  lista.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
-  const rec = c.r === 1;
-  document.getElementById("ficha").innerHTML = `
-    <h3>${esc(c.n)}</h3>
-    <p class="peso">${esc(c.g)}</p>
-    <p class="desc">${esc(c.d)}</p>
-    <p class="preco">${c.p}</p>
-    ${rec ? `<div class="ponto"><p>A casa recomenda pedir ao ponto.</p>
-      <div class="escala">${PONTOS.map((p,k) => `<div class="${k===1?"rec":""}"><span>${p}</span></div>`).join("")}</div></div>`
-      : `<div class="ponto"><p>Peça no ponto que preferir.</p>
-      <div class="escala">${PONTOS.map(p => `<div class="rec"><span>${p}</span></div>`).join("")}</div></div>`}
+// boi
+let zonaAtual = "ancho";
+function mostrarCorte(n){
+  const c = porNome[n], rec = c.r === 1;
+  document.querySelectorAll("#zona-lista button").forEach(b => b.setAttribute("aria-pressed", b.dataset.n === n));
+  document.getElementById("ficha").innerHTML = `<h3>${esc(c.n)}</h3><p class="peso">${esc(c.g)}</p><p>${esc(c.d)}</p><p class="preco">${c.p}</p>
+    <div class="ponto"><p>${rec ? "A casa recomenda ao ponto." : "Peça no ponto que preferir."}</p>
+    <div class="escala">${PONTOS.map((p,k) => `<div class="${!rec || k===1 ? "rec" : ""}">${p}</div>`).join("")}</div></div>
     ${c.m ? `<p class="molho">${esc(c.m)}</p>` : ""}`;
 }
-lista.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  mostrarCorte(+b.dataset.i);
-  if (matchMedia("(max-width:900px)").matches) {
-    const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    document.querySelector(".ficha").scrollIntoView({behavior: calmo ? "auto" : "smooth", block: "start"});
-  }
-});
-mostrarCorte(0);
-
-// cardápio em abas
-const abas = document.getElementById("abas"), itens = document.getElementById("itens");
-const nomes = Object.keys(CARDAPIO);
-abas.innerHTML = nomes.map((n,i) => `<button type="button" role="tab" aria-selected="${i===0}" data-n="${esc(n)}">${esc(n)}</button>`).join("");
-function mostrarAba(n){
-  abas.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.n === n));
-  itens.innerHTML = CARDAPIO[n].map(([t,p,d,s]) => `<div class="item"><b>${esc(t)}${s?'<span class="sug">sugestão da casa</span>':""}</b><span class="p">${p}</span>${d?`<small>${esc(d)}</small>`:""}</div>`).join("");
+function mostrarZona(z, rolar){
+  zonaAtual = z;
+  document.querySelectorAll(".boi g[data-z]").forEach(g => { const on = g.dataset.z === z; g.querySelector(".zona").classList.toggle("on", on); g.setAttribute("aria-pressed", on); });
+  document.querySelectorAll(".fora button").forEach(b => b.setAttribute("aria-pressed", b.dataset.z === z));
+  const nomes = ZONAS[z];
+  document.getElementById("zona-lista").innerHTML = nomes.length > 1 ? nomes.map(n => `<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("") : "";
+  mostrarCorte(nomes[0]);
+  if (rolar && matchMedia("(max-width:900px)").matches) document.querySelector(".ficha").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block:"start"});
 }
-abas.addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostrarAba(b.dataset.n); });
-abas.addEventListener("keydown", e => {
-  if (!["ArrowRight","ArrowLeft"].includes(e.key)) return;
-  const bs = [...abas.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
-  const j = (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length; bs[j].focus(); mostrarAba(bs[j].dataset.n);
+document.querySelectorAll(".boi g[data-z]").forEach(g => {
+  g.addEventListener("click", () => mostrarZona(g.dataset.z, true));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mostrarZona(g.dataset.z, true); } });
 });
-mostrarAba(nomes[0]);
+document.querySelector(".fora").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostrarZona(b.dataset.z, true); });
+document.getElementById("zona-lista").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostrarCorte(b.dataset.n); });
+mostrarZona("ancho", false);
+
+// cardápio
+const abas = document.getElementById("abas");
+abas.innerHTML = Object.keys(CARDAPIO).map((n,i) => `<button type="button" role="tab" aria-selected="${i===0}">${n}</button>`).join("");
+function aba(n){
+  abas.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.textContent === n));
+  document.getElementById("itens").innerHTML = CARDAPIO[n].map(([t,p,d,s]) => `<div class="item"><div class="linha"><b>${esc(t)}${s ? '<span class="sug">sugestão da casa</span>' : ""}</b><span class="pontos"></span><span class="p">${esc(p)}</span></div>${d ? `<p class="d">${esc(d)}</p>` : ""}</div>`).join("");
+}
+abas.addEventListener("click", e => { const b = e.target.closest("button"); if (b) aba(b.textContent); });
+aba("Entradas");
 
 // horário (igual nas três casas). Faixas em minutos; dia 0 = domingo.
 const HORAS = {0:[[720,960]],1:[],2:[[720,900],[1110,1320]],3:[[720,900],[1110,1320]],4:[[720,900],[1110,1320]],5:[[720,900],[1110,1320]],6:[[720,1320]]};
-const LINHAS = [["Segunda","Fechado",[1]],["Terça a sexta","12h às 15h e 18h30 às 22h",[2,3,4,5]],["Sábado e feriados","12h às 22h, sem intervalo",[6]],["Domingo","12h às 16h",[0]]];
-function horaSP(){ const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
-  const g = t => p.find(x => x.type === t).value; return {dia:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), min:+g("hour")*60 + +g("minute")}; }
-const agora = horaSP(), aberto = HORAS[agora.dia].some(([a,b]) => agora.min >= a && agora.min < b);
+const LINHAS = [["Seg.","fechado",[1]],["Ter. a sex.","12h–15h e 18h30–22h",[2,3,4,5]],["Sáb. e feriados","12h–22h",[6]],["Dom.","12h–16h",[0]]];
+const pp = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const gg = t => pp.find(x => x.type === t).value;
+const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(gg("weekday")), min = +gg("hour")*60 + +gg("minute");
+const aberto = HORAS[dia].some(([a,b]) => min >= a && min < b);
 const st = document.getElementById("status"); st.textContent = aberto ? "Aberto agora" : "Fechado agora"; st.classList.toggle("on", aberto);
-document.getElementById("horas").innerHTML = LINHAS.map(([d,h,dias]) => { const c = dias.includes(agora.dia) ? ' class="hoje"' : ""; return `<dt${c}>${d}</dt><dd${c}>${h}</dd>`; }).join("");
+document.getElementById("horas").innerHTML = LINHAS.map(([d,h,ds]) => `<span><dt${ds.includes(dia) ? ' class="hoje"' : ""}>${d}</dt><dd>${h}</dd></span>`).join("");
 
 // casas
-document.getElementById("casas-lista").innerHTML = CASAS.map(c => {
-  const msg = encodeURIComponent(`Olá, gostaria de reservar uma mesa no Fuego Celeste ${c.n}`);
-  return `<article class="casa">
-    <img${c.cls ? ` class="${c.cls}"` : ""} src="${c.foto}" width="960" height="720" loading="lazy" alt="${esc(c.alt)}">
-    <div class="corpo">
-      <h3>${c.n}</h3>
-      <span class="ano">${c.ano}</span>
-      <address>${esc(c.end)}</address>
-      <ul>${c.extras.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      <div class="acoes">
-        <a class="btn btn-marinho" href="https://wa.me/${c.whats}?text=${msg}" target="_blank" rel="noopener">${icoWhats}Reservar ${c.whatsTxt}</a>
-        <a class="btn btn-borda" href="${c.ifood}" target="_blank" rel="noopener">Pedir no iFood</a>
-        <a class="btn btn-borda" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Fuego Celeste " + c.end + ", São Paulo")}" target="_blank" rel="noopener">Como chegar</a>
-      </div>
-    </div>
-  </article>`;
-}).join("");
+document.getElementById("casas-lista").innerHTML = CASAS.map(c => `<article class="casa">
+  <img src="${c.foto}" width="960" height="720" loading="lazy" alt="${esc(c.alt)}">
+  <div class="c"><h3>${c.n}</h3><span class="ano">${esc(c.ano)}</span><span>${esc(c.end)}</span>
+  <ul>${c.extras.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+  <div class="bt"><a class="btn btn-sol" target="_blank" rel="noopener" href="https://wa.me/${c.whats}?text=${encodeURIComponent("Olá, gostaria de reservar uma mesa no Fuego Celeste " + c.n)}">${icoWhats}Reservar ${c.whatsTxt}</a>
+  <a class="btn" target="_blank" rel="noopener" href="${c.ifood}">iFood</a></div></div></article>`).join("");
+
+// mapa com seletor de casa
+const sel = document.getElementById("mapa-sel"), frame = document.getElementById("mapa-frame");
+sel.innerHTML = CASAS.map((c,i) => `<button type="button" aria-pressed="${i===0}" data-i="${i}">${c.n}</button>`).join("");
+function mapa(i){
+  const c = CASAS[i];
+  sel.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+  frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent("Parrillada Fuego Celeste, " + c.end + ", São Paulo - SP") + "&z=16&output=embed";
+  frame.title = "Mapa da unidade " + c.n;
+}
+sel.addEventListener("click", e => { const b = e.target.closest("button"); if (b) mapa(+b.dataset.i); });
+mapa(0);
 </script>
 </body>
 </html>

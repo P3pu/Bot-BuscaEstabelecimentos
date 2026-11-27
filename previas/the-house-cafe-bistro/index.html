@@ -6,87 +6,95 @@
 <meta name="robots" content="noindex,nofollow">
 <title>The House Café e Bistrô</title>
 <meta name="description" content="Café da manhã, almoço caseiro e doces em Santana, de segunda a sexta, das 7h às 16h. Pedidos pelo WhatsApp e iFood.">
-<meta name="theme-color" content="#3a2a1f">
+<meta name="theme-color" content="#f6d9b8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --cafe:#3a2a1f; --cafe2:#5b4232; --folha:#55703f; --latte:#ead9c4; --papel:#fffdf9;
-  --ink:#2b211b; --muted:#6c5d52; --linha:#e6dbcd;
-  --display:"Young Serif",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --manha:#f9e3c7; --meio:#fff6e3; --tarde:#f1c99a; --cafe:#3b2618; --cafe2:#6b4a34; --sol:#f29f05; --folha:#4f6b3a;
+  --muted:#6f5847; --linha:rgba(59,38,24,.18);
+  --display:"Instrument Serif",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--papel);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--meio);color:var(--cafe);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-:focus-visible{outline:2px solid var(--folha);outline-offset:3px}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}
-h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--cafe);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1;margin:0}
 .aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
 
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
-.logo{text-decoration:none;display:flex;align-items:baseline;gap:8px}
-.logo b{font:400 1.7rem/1 var(--display);color:var(--cafe)}
-.logo small{color:var(--muted);font-size:.85rem}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;font-size:.98rem}
+.topo{background:var(--manha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px;font:400 1.9rem/1 var(--display)}
+.logo svg{width:30px;height:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--cafe);font-size:.96rem}
 .btn svg{width:18px;height:18px}
-.btn-folha{background:var(--folha);color:#fff}
-.btn-folha:hover{background:#465d33}
-.btn-borda{border-color:var(--cafe);color:var(--cafe)}
-.btn-borda:hover{background:var(--latte)}
+.btn-cafe{background:var(--cafe);color:#fff6e3}
+.btn-cafe:hover{background:#56392a}
+.btn:not(.btn-cafe):hover{background:rgba(59,38,24,.07)}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) 0}
-.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);color:var(--cafe)}
-.hero p{font-size:1.12rem;color:var(--muted);max-width:42ch;margin:18px 0 26px}
-.acoes{display:flex;flex-wrap:wrap;gap:12px}
-.mosaico{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:1/0.85}
-.mosaico img{width:100%;height:100%;object-fit:cover;border-radius:12px}
-.mosaico img:first-child{grid-row:1/3}
+/* abertura: o sol no arco do dia */
+.abre{background:linear-gradient(180deg,var(--manha),var(--meio))}
+.abre .wrap{padding-top:clamp(28px,4vw,50px);padding-bottom:clamp(40px,5vw,64px);text-align:center}
+.arco{position:relative;max-width:760px;margin:0 auto}
+.arco svg{width:100%;height:auto;overflow:visible}
+.arco .trilha{fill:none;stroke:var(--cafe2);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round}
+.arco .marca{font:600 15px var(--body);fill:var(--muted)}
+.arco .astro{transition:transform .8s}
+.arco .agora{font:400 22px var(--display);fill:var(--cafe)}
+.abre h1{font-size:clamp(3rem,9vw,6.6rem);margin-top:8px;position:relative}
+.estado{display:inline-block;margin:0 0 14px;font-weight:700;background:#fff;border-radius:999px;padding:5px 14px;font-size:.92rem}
+.estado.on{background:var(--sol)}
+.abre h1 em{color:var(--folha)}
+.abre p{max-width:46ch;margin:16px auto 24px;font-size:1.1rem;color:var(--muted)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.novo{display:inline-block;margin-top:22px;background:#fff;border:1.5px dashed var(--cafe2);border-radius:10px;padding:8px 14px;font-size:.94rem}
 
-/* faixa do dia */
-.hoje{background:var(--cafe);color:#f3e7d8}
-.hoje .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:18px;padding-bottom:18px}
-.hoje b{color:#fff}
-.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
-.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#b9a796}
-.status.on::before{background:#8fd16a}
-.novo{background:#f3e7d8;color:var(--cafe);border-radius:8px;padding:6px 12px;font-size:.92rem}
-.novo a{font-weight:700}
-
-.bloco{padding:clamp(56px,8vw,92px) 0}
-.intro{color:var(--muted);max-width:58ch;margin:10px 0 28px}
-
-/* cardápio por momento */
-.momentos{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.momentos button{font:600 1rem var(--body);padding:10px 18px;border-radius:10px;border:2px solid var(--cafe);background:var(--papel);color:var(--cafe);cursor:pointer}
-.momentos button[aria-selected="true"]{background:var(--cafe);color:#fff}
-.painel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.painel ul{list-style:none;margin:0;padding:0}
-.painel li{padding:14px 0;border-bottom:1px solid var(--linha)}
-.painel li b{display:block;font-weight:600}
-.painel li span{color:var(--muted);font-size:.94rem}
+/* o dia em três horas */
+.hora{padding:clamp(60px,8vw,100px) 0}
+.hora .wrap{display:grid;grid-template-columns:180px minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.relogio{position:sticky;top:24px}
+.relogio .n{font:400 clamp(4rem,9vw,6.5rem)/.85 var(--display);display:block}
+.relogio .q{font-weight:700;color:var(--muted);text-transform:none}
+.relogio .ja{display:none;margin-top:12px;background:var(--sol);color:var(--cafe);font-weight:700;font-size:.82rem;padding:4px 10px;border-radius:999px}
+.hora.atual .relogio .ja{display:inline-block}
+.hora h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:14px}
+.hora ul{list-style:none;margin:0;padding:0}
+.hora li{padding:12px 0;border-bottom:1px solid var(--linha)}
+.hora li b{display:block;font-weight:600}
+.hora li span{color:var(--muted);font-size:.93rem}
 .fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fotos img{border-radius:12px;aspect-ratio:4/3;object-fit:cover}
-.fotos img:first-child{grid-column:1/-1}
+.fotos img{border-radius:16px;aspect-ratio:1/1;object-fit:cover}
+.fotos img:first-child{grid-column:1/-1;aspect-ratio:4/3}
+.h-manha{background:var(--manha)}
+.h-meio{background:var(--meio)}
+.h-tarde{background:var(--tarde)}
 .nota{color:var(--muted);font-size:.9rem;margin-top:16px}
 
-/* casa */
-.casa{background:var(--latte)}
-.casa .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.casa img{border-radius:14px}
-.casa p{max-width:46ch}
-.dados{display:grid;gap:18px;margin-top:22px}
-.dados h3{font-size:1.25rem;color:var(--cafe)}
-.dados p{margin:4px 0 0}
+/* casa + mapa */
+.casa{background:var(--cafe);color:#f6e8d6}
+.casa .wrap{padding-top:clamp(60px,8vw,96px);padding-bottom:clamp(60px,8vw,96px)}
+.casa .topo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.casa img{border-radius:18px}
+.casa h2{font-size:clamp(2.4rem,5vw,3.6rem)}
+.casa dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:22px 0 26px}
+.casa dt{font-weight:700}
+.casa dd{margin:0}
+.casa .btn{border-color:#f6e8d6}
+.casa .btn-cafe{background:#f6e8d6;color:var(--cafe)}
+.mapa{margin-top:48px;border-radius:22px;overflow:hidden;border:6px solid #f6e8d6}
+.mapa iframe{width:100%;height:400px;border:0;display:block}
 
-footer{background:var(--cafe);color:#d9c9b6;padding:30px 0;font-size:.9rem}
+footer{background:#26180f;color:#d8c4ad;padding:26px 0;font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 @media (max-width:860px){
-  .hero,.painel,.casa .wrap{grid-template-columns:minmax(0,1fr)}
+  .hora .wrap{grid-template-columns:minmax(0,1fr)}
+  .relogio{position:static;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .casa .topo2{grid-template-columns:minmax(0,1fr)}
   .topo .btn{display:none}
+  .mapa iframe{height:320px}
 }
 </style>
 </head>
@@ -94,53 +102,102 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <div class="aviso">Prévia criada por Pedro para mostrar como o site do The House poderia ficar. Horário e WhatsApp conforme o comunicado no Instagram @thehousecafebistro; fotos da casa.</div>
 
 <header class="topo"><div class="wrap">
-  <a class="logo" href="#"><b>The House</b><small>café e bistrô</small></a>
-  <a class="btn btn-folha" data-whats href="#">Pedir pelo WhatsApp</a>
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v13H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 28v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>The House</a>
+  <a class="btn btn-cafe" data-whats href="#">Pedir pelo WhatsApp</a>
 </div></header>
 
 <main>
-<div class="wrap">
-  <section class="hero">
-    <div>
-      <h1>Café da manhã e almoço caseiro em Santana</h1>
-      <p>Café coado na hora, ovos com bacon, massas, feijoada e bolo de laranja para acompanhar. De segunda a sexta, a partir das 7h.</p>
-      <div class="acoes">
-        <a class="btn btn-folha" data-whats href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Pedir pelo WhatsApp</a>
-        <a class="btn btn-borda" href="#cardapio">Ver o cardápio</a>
-      </div>
-    </div>
-    <div class="mosaico">
-      <img src="img/cafe-coado.webp" width="960" height="720" alt="Café sendo coado no filtro de papel">
-      <img src="img/ovos-bacon.webp" width="960" height="720" alt="Ovos mexidos com bacon e torradas">
-      <img src="img/bolo-laranja.webp" width="960" height="720" alt="Bolo de laranja caseiro com gomos por cima">
-    </div>
-  </section>
-</div>
-
-<div class="hoje"><div class="wrap">
-  <span><span class="status" id="status">Aberto agora</span> · Segunda a sexta, das <b>7h às 16h</b></span>
-  <span class="novo">Nosso WhatsApp mudou: <a data-whats href="#">(11) 92554-6700</a></span>
-</div></div>
-
-<section class="bloco" id="cardapio"><div class="wrap">
-  <h2>O que tem hoje</h2>
-  <p class="intro">Tudo feito na casa. Escolha a hora do dia para ver o que servimos.</p>
-  <div class="momentos" role="tablist" id="momentos"></div>
-  <div class="painel" role="tabpanel"><ul id="lista"></ul><div class="fotos" id="fotos"></div></div>
-  <p class="nota">Os preços entram na versão final do site. Para saber o prato do dia, chame no WhatsApp.</p>
+<section class="abre"><div class="wrap">
+  <div class="arco" aria-hidden="true">
+    <svg viewBox="0 0 760 300">
+      <path class="trilha" d="M40 280 Q380 -60 720 280"/>
+      <text class="marca" x="22" y="298">7h</text><text class="marca" x="350" y="40">almoço</text><text class="marca" x="702" y="298">16h</text>
+      <g class="astro" id="astro"><circle r="26" fill="#f29f05"/><circle r="40" fill="#f29f05" opacity=".2"/></g>
+    </svg>
+  </div>
+  <p class="estado" id="estado"></p>
+  <h1>Um dia inteiro <em>em casa</em></h1>
+  <p>Do café coado de manhã cedo ao bolo de laranja da tarde, em Santana. De segunda a sexta, até as 16h.</p>
+  <div class="acoes">
+    <a class="btn btn-cafe" data-whats href="#">Pedir pelo WhatsApp</a>
+    <a class="btn" href="#agora" id="ir-agora">O que sai agora</a>
+  </div>
+  <span class="novo">Nosso WhatsApp mudou: <b>(11) 92554-6700</b></span>
 </div></section>
 
-<section class="bloco casa"><div class="wrap">
-  <img src="img/salao.webp" width="960" height="720" loading="lazy" alt="Salão do The House com mesas de madeira, plantas e luzinhas">
+<section class="hora h-manha" id="h-manha" data-ini="420" data-fim="660"><div class="wrap">
+  <div class="relogio"><span class="n">7h</span><span class="q">a porta abre</span><span class="ja">É agora</span></div>
   <div>
-    <h2>Um café com cara de casa</h2>
-    <p>Mesas de madeira, plantas e luzinhas, na zona norte de São Paulo. Dá para tomar o café com calma ou passar no almoço.</p>
-    <div class="dados">
-      <div><h3>Endereço</h3><p>Rua Darzan, 235, Santana, São Paulo</p><p><a href="https://www.google.com/maps/search/?api=1&query=The%20House%20Caf%C3%A9%20e%20Bistr%C3%B4%20Rua%20Darzan%20235%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Abrir no mapa</a></p></div>
-      <div><h3>Horário</h3><p>Segunda a sexta, das 7h às 16h</p></div>
-      <div><h3>Pedidos</h3><p>WhatsApp <a data-whats href="#">(11) 92554-6700</a> ou iFood</p></div>
+    <h2>Café da manhã</h2>
+    <ul>
+      <li><b>Café coado</b><span>Coado na hora, no filtro de papel</span></li>
+      <li><b>Espresso</b></li>
+      <li><b>Chai latte</b><span>Bem cremoso</span></li>
+      <li><b>Sucos naturais</b><span>Seis cores, do verde ao vermelho</span></li>
+      <li><b>Ovos mexidos com bacon</b><span>Com torradas</span></li>
+      <li><b>Toast com ovo</b></li>
+      <li><b>Waffle</b></li>
+    </ul>
+  </div>
+  <div class="fotos">
+    <img src="img/cafe-coado.webp" width="960" height="720" alt="Café sendo coado no filtro de papel">
+    <img src="img/sucos.webp" width="960" height="720" loading="lazy" alt="Seis copos de suco natural coloridos">
+    <img src="img/ovos-bacon.webp" width="960" height="720" loading="lazy" alt="Ovos mexidos com bacon e torradas">
+  </div>
+</div></section>
+
+<section class="hora h-meio" id="h-meio" data-ini="660" data-fim="840"><div class="wrap">
+  <div class="relogio"><span class="n">12h</span><span class="q">por volta do meio-dia</span><span class="ja">É agora</span></div>
+  <div>
+    <h2>Almoço caseiro</h2>
+    <ul>
+      <li><b>Prato do dia</b><span>Pergunte no WhatsApp o que tem hoje</span></li>
+      <li><b>Feijoada</b><span>Com couve, arroz, farofa e laranja</span></li>
+      <li><b>Massas</b><span>Ravioli ao sugo com manjericão e outras</span></li>
+      <li><b>Carne ao molho madeira</b><span>Com purê</span></li>
+    </ul>
+  </div>
+  <div class="fotos">
+    <img src="img/feijoada.webp" width="960" height="720" loading="lazy" alt="Feijoada completa com couve e farofa">
+    <img src="img/massa-tomate.webp" width="960" height="720" loading="lazy" alt="Ravioli ao molho de tomate com manjericão">
+    <img src="img/massa.webp" width="960" height="720" loading="lazy" alt="Massa ao sugo com queijo ralado">
+  </div>
+</div></section>
+
+<section class="hora h-tarde" id="h-tarde" data-ini="840" data-fim="960"><div class="wrap">
+  <div class="relogio"><span class="n">16h</span><span class="q">até a porta fechar</span><span class="ja">É agora</span></div>
+  <div>
+    <h2>Café da tarde</h2>
+    <ul>
+      <li><b>Bolo de laranja caseiro</b><span>Para acompanhar o café</span></li>
+      <li><b>Pudim</b></li>
+      <li><b>Brigadeiros</b></li>
+      <li><b>Torta com sorvete</b><span>Com calda</span></li>
+      <li><b>Chocolate quente</b><span>Com chantilly</span></li>
+    </ul>
+    <p class="nota">Os preços entram na versão final do site.</p>
+  </div>
+  <div class="fotos">
+    <img src="img/bolo-laranja.webp" width="960" height="720" loading="lazy" alt="Bolo de laranja caseiro com gomos por cima">
+    <img src="img/brigadeiros.webp" width="960" height="720" loading="lazy" alt="Brigadeiros de chocolate">
+    <img src="img/chocolate-quente.webp" width="960" height="720" loading="lazy" alt="Chocolate quente com chantilly">
+  </div>
+</div></section>
+
+<section class="casa" id="visite"><div class="wrap">
+  <div class="topo2">
+    <img src="img/salao.webp" width="960" height="720" loading="lazy" alt="Salão do The House com mesas de madeira, plantas e luzinhas">
+    <div>
+      <h2>A porta está aberta</h2>
+      <dl>
+        <dt>Endereço</dt><dd>Rua Darzan, 235, Santana, São Paulo</dd>
+        <dt>Horário</dt><dd>Segunda a sexta, das 7h às 16h</dd>
+        <dt>Pedidos</dt><dd>WhatsApp (11) 92554-6700 ou iFood</dd>
+      </dl>
+      <div class="acoes" style="justify-content:flex-start"><a class="btn btn-cafe" data-whats href="#">Chamar no WhatsApp</a></div>
     </div>
   </div>
+  <div class="mapa"><iframe title="Mapa do The House Café e Bistrô" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=The%20House%20Caf%C3%A9%20e%20Bistr%C3%B4%2C%20Rua%20Darzan%2C%20235%20-%20Santana%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe></div>
 </div></section>
 </main>
 
@@ -150,31 +207,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 const WHATS = "5511925546700";
 document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Vim pelo site do The House."); a.target = "_blank"; a.rel = "noopener"; });
 
-const MOMENTOS = {
-  "Café da manhã": {itens:[["Café coado","Coado na hora, no filtro de papel"],["Espresso",""],["Chai latte","Bem cremoso"],["Sucos naturais","Seis cores, do verde ao vermelho"],["Ovos mexidos com bacon","Com torradas"],["Toast com ovo","Ovo frito sobre o pão"],["Waffle",""]],
-    fotos:[["sucos","Seis copos de suco natural coloridos"],["toast-ovo","Toast com ovo frito"],["waffle","Waffle dourado no prato"]]},
-  "Almoço": {itens:[["Massas","Ravioli ao sugo com manjericão e outras massas"],["Feijoada","Com couve, arroz, farofa e laranja"],["Carne ao molho madeira","Com purê"],["Prato do dia","Pergunte no WhatsApp"]],
-    fotos:[["massa-tomate","Ravioli ao molho de tomate com manjericão"],["feijoada","Feijoada completa com couve e farofa"],["massa","Massa ao sugo com queijo ralado"]]},
-  "Doces e café da tarde": {itens:[["Bolo de laranja caseiro","Para acompanhar o café"],["Pudim","Cremoso, de leite condensado"],["Brigadeiros",""],["Torta com sorvete","Com calda"],["Chocolate quente","Com chantilly"]],
-    fotos:[["bolo-laranja","Bolo de laranja caseiro"],["brigadeiros","Brigadeiros de chocolate"],["chocolate-quente","Chocolate quente com chantilly"]]}
-};
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const tabs = document.getElementById("momentos");
-tabs.innerHTML = Object.keys(MOMENTOS).map((n,i) => `<button type="button" role="tab" aria-selected="${i===0}">${n}</button>`).join("");
-function mostrar(n){
-  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.textContent === n));
-  const m = MOMENTOS[n];
-  document.getElementById("lista").innerHTML = m.itens.map(([t,d]) => `<li><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ""}</li>`).join("");
-  document.getElementById("fotos").innerHTML = m.fotos.map(([f,a]) => `<img src="img/${f}.webp" width="960" height="720" loading="lazy" alt="${esc(a)}">`).join("");
-}
-tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) mostrar(b.textContent); });
-
-// hora de São Paulo: abre o momento certo e mostra se está aberto
-const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date());
-const dia = p.find(x => x.type === "weekday").value, hora = +p.find(x => x.type === "hour").value;
-const util = !["Sat","Sun"].includes(dia), aberto = util && hora >= 7 && hora < 16;
-const st = document.getElementById("status"); st.textContent = aberto ? "Aberto agora" : "Fechado agora"; st.classList.toggle("on", aberto);
-mostrar(hora >= 11 && hora < 14 ? "Almoço" : hora >= 14 && hora < 18 ? "Doces e café da tarde" : "Café da manhã");
+// hora de São Paulo: posiciona o sol no arco e marca o momento do dia
+const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const g = t => p.find(x => x.type === t).value;
+const util = !["Sat","Sun"].includes(g("weekday")), min = +g("hour")*60 + +g("minute");
+const aberto = util && min >= 420 && min < 960;
+// ponto na curva Q (40,280) (380,-60) (720,280); fora do horário o sol fica baixo no começo do arco
+const t = aberto ? (min - 420) / 540 : 0, u = 1 - t;
+const x = u*u*40 + 2*u*t*380 + t*t*720, y = u*u*280 + 2*u*t*(-60) + t*t*280;
+document.getElementById("astro").setAttribute("transform", `translate(${x} ${y})`);
+const est = document.getElementById("estado"); est.classList.toggle("on", aberto);
+est.textContent = aberto ? `Aberto agora, ${g("hour")}h${g("minute")}` : (util && min < 420 ? "Ainda fechado: abrimos às 7h" : "Fechado agora: abrimos às 7h, de segunda a sexta");
+const atual = aberto ? [...document.querySelectorAll(".hora")].find(s => min >= +s.dataset.ini && min < +s.dataset.fim) : null;
+const alvo = atual || document.getElementById("h-manha");
+if (atual) atual.classList.add("atual");
+document.getElementById("ir-agora").href = "#" + alvo.id;
+document.getElementById("ir-agora").textContent = atual ? "O que sai agora" : "Ver o cardápio";
 </script>
 </body>
 </html>
