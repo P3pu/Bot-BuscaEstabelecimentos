@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stuppendo Vila Leopoldina</title>
+<meta name="description" content="Gelato artesanal e confeitaria na Vila Leopoldina, desde 1996. Todos os dias, das 12h às 20h. Pet-friendly, com delivery pelo iFood.">
+<meta name="theme-color" content="#6b1a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Mulish:wght@400;600;800&display=swap">
+<style>
+:root{
+  --bordo:#6b1a2c; --bordo2:#8a2a3e; --turquesa:#3aa5a0; --kraft:#eadcc3; --creme:#fbf6ec; --rosa:#f3c9cf; --ouro:#c3a15a;
+  --ink:#2d1a1e; --muted:#6d5a55; --linha:#e3d3ba;
+  --display:"Gloock",Didot,Georgia,serif; --body:"Mulish",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--ink);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:2px solid var(--turquesa);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(2rem,5vw,3.2rem);color:var(--bordo)}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+.intro{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+
+.topo{background:var(--bordo)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px}
+.oval{display:inline-grid;place-items:center;text-decoration:none;background:var(--creme);border:3px solid var(--ouro);border-radius:50%;padding:10px 26px;font:400 1.45rem/1 var(--display);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;font-size:.95rem}
+.btn-turq{background:var(--turquesa);color:#fff}
+.btn-turq:hover{background:#2f8f8a}
+.btn-creme{border-color:var(--creme);color:var(--creme)}
+.btn-bordo{border-color:var(--bordo);color:var(--bordo)}
+.btn-bordo:hover{background:var(--kraft)}
+
+.hero{background:var(--bordo);color:var(--creme)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(44px,6vw,76px)}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.8rem)}
+.hero p{font-size:1.1rem;max-width:42ch;margin:18px 0 24px;color:#f1dfe2}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;list-style:none;padding:0}
+.selos li{background:var(--rosa);color:var(--bordo);border-radius:999px;padding:5px 14px;font-weight:800;font-size:.86rem}
+.hero img{border-radius:18px;aspect-ratio:4/3;object-fit:cover}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.status{margin-top:22px;font-weight:800;display:flex;gap:8px;align-items:center}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:#c9a9ae}
+.status.on::before{background:#8de0a0}
+
+.bloco{padding:clamp(60px,8vw,100px) 0}
+
+/* vitrine de cubas: elemento principal */
+.balcao{background:#cfd8d6;border-radius:18px 18px 6px 6px;padding:18px;border-bottom:14px solid var(--bordo)}
+.cubas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.cuba{position:relative;border-radius:6px;padding:46px 10px 12px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.cuba::before{content:"";position:absolute;left:10%;right:10%;top:14px;height:26px;border-radius:50% 50% 40% 40%;background:inherit;filter:brightness(1.08);box-shadow:0 -2px 0 rgba(255,255,255,.4) inset}
+.cuba b{font:400 1.05rem/1.15 var(--display);position:relative}
+.cuba small{font-size:.75rem;position:relative;font-weight:600;opacity:.85}
+.cuba.fixo::after{content:"sempre na vitrine";position:absolute;top:6px;right:6px;background:var(--bordo);color:#fff;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px}
+.nota{color:var(--muted);font-size:.9rem;margin-top:16px}
+
+/* feito aqui */
+.feito{background:var(--kraft)}
+.itens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.item img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
+.item h3{font-size:1.45rem;color:var(--bordo)}
+.item p{margin:6px 0 0;color:var(--muted)}
+
+/* confeitaria */
+.conf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.conf ul{list-style:none;padding:0;margin:20px 0}
+.conf li{padding:12px 0;border-bottom:1px solid var(--linha)}
+.conf li b{font:400 1.2rem var(--display)}
+.natal{background:var(--bordo);color:#fff;border-radius:12px;padding:16px 20px;margin-top:20px}
+.natal b{font:400 1.25rem var(--display)}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trio img{border-radius:14px;aspect-ratio:1/1;object-fit:cover}
+.trio img:first-child{grid-column:1/-1;aspect-ratio:2/1}
+
+/* varanda */
+.varanda{background:var(--turquesa);color:#fff}
+.varanda .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.varanda h2{color:#fff}
+.varanda img{border-radius:16px;aspect-ratio:4/3;object-fit:cover}
+.varanda dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:20px 0 26px}
+.varanda dt{font-weight:800}
+.varanda dd{margin:0}
+
+footer{background:var(--ink);color:#e7d6d9;padding:28px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media (max-width:900px){
+  .hero .wrap,.conf .wrap,.varanda .wrap{grid-template-columns:minmax(0,1fr)}
+  .cubas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .itens{grid-template-columns:minmax(0,1fr)}
+  .topo .btn{display:none}
+}
+@media (max-width:480px){.cubas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Stuppendo Vila Leopoldina poderia ficar. Sabores e horário conforme o Instagram @stuppendovilaleopoldina; fotos da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="oval" href="#">Stuppendo</a>
+  <a class="btn btn-turq" href="https://www.ifood.com.br/delivery/sao-paulo-sp/stuppendo---vila-leopoldina-bela-alianca/c4123a1e-269b-4add-92cc-82a4b1c6e11c" target="_blank" rel="noopener">Pedir no iFood</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Gelato artesanal na Vila Leopoldina, desde 1996</h1>
+    <p>Batido devagar, com menos ar e menos gordura, e feito com fruta de verdade. Para tomar na varanda ou levar para casa.</p>
+    <ul class="selos"><li>Feito com fruta</li><li>Pet-friendly</li><li>Todo dia, 12h às 20h</li></ul>
+    <div class="acoes">
+      <a class="btn btn-turq" href="https://www.ifood.com.br/delivery/sao-paulo-sp/stuppendo---vila-leopoldina-bela-alianca/c4123a1e-269b-4add-92cc-82a4b1c6e11c" target="_blank" rel="noopener">Pedir no iFood</a>
+      <a class="btn btn-creme" href="#visite">Como chegar</a>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+  <img src="img/casquinha.webp" width="960" height="720" alt="Casquinha com duas bolas de gelato, morango e doce de leite, contra folhagem">
+</div></section>
+
+<section class="bloco" id="sabores"><div class="wrap">
+  <h2>Na vitrine</h2>
+  <p class="intro">Dois sabores nunca saem. Os outros mudam com a estação e com a fruta que chega.</p>
+  <div class="balcao">
+    <div class="cubas">
+      <div class="cuba fixo" style="background:#f2ead8"><b>Bem-casado</b><small>O primeiro a acabar</small></div>
+      <div class="cuba fixo" style="background:#b9cf8e"><b>Pistache</b><small>O queridinho</small></div>
+      <div class="cuba" style="background:#e78a95"><b>Morango orgânico</b><small>Da Terra Frutas</small></div>
+      <div class="cuba" style="background:#6d4232;color:#fff"><b>Chocolate belga</b></div>
+      <div class="cuba" style="background:#efe6d6"><b>Flocos</b></div>
+      <div class="cuba" style="background:#e2c79c"><b>Macadâmia</b></div>
+      <div class="cuba" style="background:#c8455e;color:#fff"><b>Framboesa</b></div>
+      <div class="cuba" style="background:#f2c94c"><b>Maracujá</b></div>
+      <div class="cuba" style="background:#f0b35a"><b>Cajá</b></div>
+      <div class="cuba" style="background:#e0559a;color:#fff"><b>Pitaya com laranja</b><small>Sem açúcar</small></div>
+      <div class="cuba" style="background:#f3dde3"><b>Iogurte com frutas vermelhas</b></div>
+      <div class="cuba" style="background:#7fb6e0"><b>Nuvola Azul</b></div>
+    </div>
+  </div>
+  <p class="nota">Os sabores do dia podem variar. Preços na versão final do site; por enquanto, veja no iFood.</p>
+</div></section>
+
+<section class="bloco feito"><div class="wrap">
+  <h2>Feito aqui</h2>
+  <p class="intro">Do gelato à casquinha, quase tudo sai da nossa cozinha.</p>
+  <div class="itens">
+    <div class="item"><img src="img/maquina-gelato.webp" width="960" height="720" loading="lazy" alt="Gelato saindo da máquina"><h3>Gelato batido devagar</h3><p>Menos ar e menos gordura, com frutas orgânicas.</p></div>
+    <div class="item"><img src="img/casquinhas-beterraba.webp" width="960" height="720" loading="lazy" alt="Casquinhas vermelhas feitas com beterraba"><h3>Casquinha de beterraba</h3><p>Feitas uma a uma. O vermelho vem da beterraba.</p></div>
+    <div class="item"><img src="img/cafe-illy.webp" width="960" height="720" loading="lazy" alt="Espresso saindo da máquina"><h3>Café illy e affogato</h3><p>Espresso puro ou derramado sobre o gelato.</p></div>
+  </div>
+</div></section>
+
+<section class="bloco conf"><div class="wrap">
+  <div>
+    <h2>Confeitaria sob encomenda</h2>
+    <ul>
+      <li><b>Bolo de nozes</b></li>
+      <li><b>Bolo bem-casado</b>, com doce de leite</li>
+      <li><b>Bolo de chocolate</b> com ganache</li>
+      <li><b>Bolo de coco</b></li>
+    </ul>
+    <p>Na vitrine também tem cannoli (de tempos em tempos), suspiro com gelato e calda e sundae.</p>
+    <div class="natal"><b>Natal</b><br>Panetone, chocotone e rabanada.</div>
+  </div>
+  <div class="trio">
+    <img src="img/bolo-nozes.webp" width="960" height="720" loading="lazy" alt="Bolo de nozes">
+    <img src="img/cannoli.webp" width="960" height="720" loading="lazy" alt="Cannoli com raspas de limão">
+    <img src="img/sundae.webp" width="960" height="720" loading="lazy" alt="Sundae com calda de chocolate">
+  </div>
+</div></section>
+
+<section class="bloco varanda" id="visite"><div class="wrap">
+  <img src="img/fachada.webp" width="960" height="720" loading="lazy" alt="Fachada da Stuppendo com toldo e varanda numa rua arborizada">
+  <div>
+    <h2>A varanda mais charmosa do bairro</h2>
+    <p>Numa rua arborizada, com espaço para o seu cachorro.</p>
+    <dl>
+      <dt>Endereço</dt><dd>Rua Passo da Pátria, 790, Vila Leopoldina</dd>
+      <dt>Horário</dt><dd>Todos os dias, das 12h às 20h</dd>
+      <dt>Delivery</dt><dd>iFood</dd>
+    </dl>
+    <a class="btn btn-creme" href="https://www.google.com/maps/search/?api=1&query=Stuppendo%20Rua%20Passo%20da%20P%C3%A1tria%20790%20S%C3%A3o%20Paulo" target="_blank" rel="noopener">Como chegar</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Stuppendo · Gelatos e doces artesanais · Vila Leopoldina</span><span>Prévia de site feita por Pedro</span></div></footer>
+
+<script>
+const h = +new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",hour:"numeric",hourCycle:"h23"}).format(new Date());
+const aberto = h >= 12 && h < 20, st = document.getElementById("status");
+st.textContent = aberto ? "Aberto agora, até 20h" : "Fechado agora. Abrimos às 12h"; st.classList.toggle("on", aberto);
+</script>
+</body>
+</html>
