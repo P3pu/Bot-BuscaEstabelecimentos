@@ -125,7 +125,6 @@ h2{font-size:clamp(2rem,4.5vw,3rem)}
 .casas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .casa{border-top:6px solid var(--celeste);background:var(--papel);box-shadow:0 1px 0 var(--linha);display:flex;flex-direction:column}
 .casa img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.casa img.baixo{object-position:50% 90%}
 .ficha{scroll-margin-top:76px}
 .casa .corpo{padding:20px 4px 4px;display:flex;flex-direction:column;gap:8px;flex:1}
 .casa h3{font-size:1.8rem}
@@ -136,6 +135,16 @@ h2{font-size:clamp(2rem,4.5vw,3rem)}
 .casa .btn{padding:10px 16px;font-size:.9rem}
 .casa .btn-borda{border-color:var(--marinho);color:var(--marinho)}
 .casa .btn-borda:hover{background:var(--celeste-claro)}
+.horario{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;background:var(--papel);border:2px solid var(--marinho);border-radius:4px;padding:24px 26px;margin-bottom:28px}
+.horario h3{font-size:1.8rem}
+.horario .mesmo{color:var(--muted);margin:4px 0 0;font-size:.92rem}
+.status{display:inline-block;margin:10px 0 0;font-weight:600;padding:4px 12px;border-radius:999px;background:#eef1f4;color:var(--muted)}
+.status.on{background:var(--sol);color:var(--marinho)}
+.horario dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:0;align-self:center}
+.horario dt{font-weight:600}
+.horario dd{margin:0}
+.horario .hoje{color:var(--marinho);background:var(--celeste-claro);border-radius:3px;padding:0 6px;margin:0 -6px}
+@media (max-width:900px){.horario{grid-template-columns:minmax(0,1fr)}}
 .regras{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--muted);font-size:.92rem}
 
 footer{background:var(--marinho);color:#cfdcec;padding:36px 0;font-size:.9rem}
@@ -169,7 +178,7 @@ footer b{color:#fff;font-family:var(--display);font-size:1.1rem}
   <div class="wrap">
     <p class="desde">Desde 2017 em São Paulo</p>
     <h1>Parrilla uruguaia na lenha, à vista do salão</h1>
-    <p>Carnes Black Angus, morcilla, chinchulines, chivito e doce de leite uruguaio. Feito e servido por uruguaios, em Vila Mariana, Moema e Pinheiros.</p>
+    <p>Carnes Black Angus, morcilla, chinchulines, chivito e doce de leite uruguaio. Feito e servido por uruguaios, em Vila Mariana, Moema e Pinheiros. Travellers’ Choice 2026 do Tripadvisor.</p>
     <div class="acoes">
       <a class="btn btn-sol" href="#casas">Reservar uma mesa</a>
       <a class="btn btn-linha" href="#cortes">Ver os cortes</a>
@@ -244,7 +253,11 @@ footer b{color:#fff;font-family:var(--display);font-size:1.1rem}
 
 <section class="bloco" id="casas" style="background:var(--celeste-claro)"><div class="wrap">
   <h2>Três casas, reserva pelo WhatsApp</h2>
-  <p class="intro">Cada casa tem o seu WhatsApp para reservas e para pedir para viagem. Não fazemos reservas pelo Instagram.</p>
+  <p class="intro">As reservas são feitas direto com cada casa, por WhatsApp ou ligação. Não fazemos reservas pelo Instagram.</p>
+  <div class="horario">
+    <div><h3>Horário</h3><p class="status" id="status"></p><p class="mesmo">O mesmo nas três casas.</p></div>
+    <dl id="horas"></dl>
+  </div>
   <div class="casas" id="casas-lista"></div>
   <div class="regras"><span>Cartões: Visa, Mastercard, Amex, Diners, Hipercard e Elo</span><span>Embalagem para viagem: R$ 5</span><span>Taxa de serviço opcional</span></div>
 </div></section>
@@ -334,17 +347,17 @@ const CARDAPIO = {
 
 const CASAS = [
   {n:"Vila Mariana", ano:"A primeira casa, de 2017", end:"Rua Joaquim Távora, 1068, Vila Mariana", whats:"5511966274747", whatsTxt:"(11) 96627-4747",
-   foto:"img/fachada-noite.webp", alt:"Fachada de uma casa Fuego Celeste iluminada à noite",
+   foto:"img/vila-mariana.webp", alt:"Salão da unidade Vila Mariana sob o toldo listrado em azul e branco",
    ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-vila-mariana-vila-mariana/fa08513e-f5ec-44ff-864f-bf9f8e29ebfa",
-   extras:["Parrilla a lenha à vista"]},
+   extras:["Parrilla a lenha à vista","Travellers’ Choice 2026 do Tripadvisor"]},
   {n:"Moema", ano:"Desde 2021", end:"Avenida Jacutinga, 365, Moema", whats:"5511937211427", whatsTxt:"(11) 93721-1427",
-   foto:"img/salao.webp", alt:"Clientes à mesa no salão do Fuego Celeste", cls:"baixo",
+   foto:"img/moema.webp", alt:"Salão da unidade Moema, com arcos, lustres e o balcão",
    ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-moema-indianopolis/49ba2063-98d1-434c-9040-71615fcabc30",
-   extras:["Decoração que lembra o Uruguai antigo"]},
+   extras:["Decoração que lembra o Uruguai antigo","Confraternizações a partir de 10 pessoas"]},
   {n:"Pinheiros", ano:"A casa nova, de 2025", end:"Rua Dr. Roberto Kikawa, 157, Pinheiros", whats:"5511975530722", whatsTxt:"(11) 97553-0722",
-   foto:"img/varanda.webp", alt:"Varanda com mesas ao ar livre",
+   foto:"img/pinheiros.webp", alt:"Salão da unidade Pinheiros com teto de vidro e o sol do Fuego Celeste na parede",
    ifood:"https://www.ifood.com.br/delivery/sao-paulo-sp/parrillada-fuego-celeste-pinheiros-pinheiros/fca22144-bafb-44cc-8892-d2ce671104ae",
-   extras:["150 lugares e teto de vidro retrátil","Parrilla no meio do salão","Deck com área pet","Noites de tango ao vivo"]}
+   extras:["150 lugares e teto de vidro retrátil","Parrilla no meio do salão","Deck com área pet","Noites de tango ao vivo","Confraternizações a partir de 10 pessoas"]}
 ];
 
 const icoWhats = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>';
@@ -393,6 +406,15 @@ abas.addEventListener("keydown", e => {
   const j = (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length; bs[j].focus(); mostrarAba(bs[j].dataset.n);
 });
 mostrarAba(nomes[0]);
+
+// horário (igual nas três casas). Faixas em minutos; dia 0 = domingo.
+const HORAS = {0:[[720,960]],1:[],2:[[720,900],[1110,1320]],3:[[720,900],[1110,1320]],4:[[720,900],[1110,1320]],5:[[720,900],[1110,1320]],6:[[720,1320]]};
+const LINHAS = [["Segunda","Fechado",[1]],["Terça a sexta","12h às 15h e 18h30 às 22h",[2,3,4,5]],["Sábado e feriados","12h às 22h, sem intervalo",[6]],["Domingo","12h às 16h",[0]]];
+function horaSP(){ const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value; return {dia:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), min:+g("hour")*60 + +g("minute")}; }
+const agora = horaSP(), aberto = HORAS[agora.dia].some(([a,b]) => agora.min >= a && agora.min < b);
+const st = document.getElementById("status"); st.textContent = aberto ? "Aberto agora" : "Fechado agora"; st.classList.toggle("on", aberto);
+document.getElementById("horas").innerHTML = LINHAS.map(([d,h,dias]) => { const c = dias.includes(agora.dia) ? ' class="hoje"' : ""; return `<dt${c}>${d}</dt><dd${c}>${h}</dd>`; }).join("");
 
 // casas
 document.getElementById("casas-lista").innerHTML = CASAS.map(c => {
