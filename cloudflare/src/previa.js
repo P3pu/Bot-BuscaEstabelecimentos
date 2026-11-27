@@ -89,6 +89,8 @@ export const PREVIAS_PROPRIAS = {
   "2294218446948535499": { pasta: "kenichi-sushi-mooca" },                   // Kenichi Sushi Mooca
   "10525285452006430930": { pasta: "manden-baoba" },                         // Manden Baobá (Vila Mariana)
   "17937253988009452052": { pasta: "la-dolce-vita-mooca" },                  // La Dolce Vita Mooca
+  "14523920013893158595": { pasta: "fuego-celeste" },                        // Fuego Celeste Vila Mariana
+  "13139081881647326766": { pasta: "fuego-celeste" },                        // Fuego Celeste Pinheiros
 };
 
 export function linkPrevia(base, lead) {
