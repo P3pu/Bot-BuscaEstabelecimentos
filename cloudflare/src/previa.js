@@ -84,6 +84,11 @@ export const PREVIAS_PROPRIAS = {
   "17526257169363603809": { pasta: "poncho-verde" },                            // Poncho Verde (Shopping Butantã e Max), feita do Instagram
   "18269423644066878546": { pasta: "la-crosta-forneria", cardapioPdf: true },   // La Crosta Forneria (Pompeia e Água Fria)
   "essencial-sp": { pasta: "grupo-essencial", jaTemSite: true },                // Grupo Essencial (Embu das Artes), lead manual, sem cid do Google
+  "5183899672853442813": { pasta: "the-house-cafe-bistro" },                 // The House Café e Bistrô (Santana)
+  "13441217287299080094": { pasta: "carolis-confeitaria" },                  // Carolis Confeitaria (Sumarezinho)
+  "2294218446948535499": { pasta: "kenichi-sushi-mooca" },                   // Kenichi Sushi Mooca
+  "10525285452006430930": { pasta: "manden-baoba" },                         // Manden Baobá (Vila Mariana)
+  "17937253988009452052": { pasta: "la-dolce-vita-mooca" },                  // La Dolce Vita Mooca
   "14523920013893158595": { pasta: "fuego-celeste" },                        // Fuego Celeste Vila Mariana
   "13139081881647326766": { pasta: "fuego-celeste" },                        // Fuego Celeste Pinheiros
 };
