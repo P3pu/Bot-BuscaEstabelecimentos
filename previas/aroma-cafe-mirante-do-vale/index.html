@@ -40,8 +40,9 @@ body.noite .chave{background:#2a2420}
 .chave button{border:0;background:none;font:600 .85rem Archivo,sans-serif;color:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .chave button[aria-pressed=true]{background:var(--creme);color:var(--cafe)}
 body.noite .chave button[aria-pressed=true]{background:var(--ouro);color:var(--preto)}
-.zap-topo{display:none}
-@media(min-width:760px){.zap-topo{display:inline-flex}}
+.topo .zap-topo{display:none}
+@media(min-width:760px){.topo .zap-topo{display:inline-flex}}
+@media(max-width:400px){.marca b{font-size:1.2rem}.chave button{padding:7px 9px;font-size:.8rem}.wrap{padding:0 16px}}
 
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px;border:2px solid currentColor;font-size:.95rem}
 .btn.cheio{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
