@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aroma Café e Aroma Burguer</title>
+<meta name="description" content="Cafés especiais de dia e hambúrguer artesanal com chopp à noite, no Mirante do Vale (Praça Pedro Lessa, 110). Aberto de terça a sábado até as 3h da manhã.">
+<meta name="theme-color" content="#f2b705">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Permanent+Marker&display=swap">
+<style>
+:root{
+  --amarelo:#f2b705;--creme:#fff6dc;--cafe:#3a2416;--cafe2:#6b4429;
+  --preto:#121010;--palco:#1c1816;--ouro:#e3b866;--giz:#efe7d8;
+  --fundo:var(--creme);--tinta:var(--cafe);--destaque:var(--amarelo);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;color:var(--tinta);background:var(--fundo);line-height:1.5;transition:background .5s,color .5s}
+body.noite{--fundo:var(--preto);--tinta:var(--giz);--destaque:var(--ouro)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* ---------- topo ---------- */
+.topo{position:sticky;top:0;z-index:20;background:var(--amarelo);color:var(--preto);transition:background .5s,color .5s}
+body.noite .topo{background:var(--preto);color:var(--ouro);border-bottom:1px solid #3a322b}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca svg{width:34px;height:34px;flex:none}
+.marca b{font-family:Fraunces,serif;font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1}
+body.noite .marca b{font-family:Anton,sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase}
+.marca .n-noite{display:none}
+body.noite .marca .n-dia{display:none}
+body.noite .marca .n-noite{display:inline}
+.chave{display:flex;background:rgba(0,0,0,.12);border-radius:999px;padding:4px;gap:2px}
+body.noite .chave{background:#2a2420}
+.chave button{border:0;background:none;font:600 .85rem Archivo,sans-serif;color:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chave button[aria-pressed=true]{background:var(--creme);color:var(--cafe)}
+body.noite .chave button[aria-pressed=true]{background:var(--ouro);color:var(--preto)}
+.zap-topo{display:none}
+@media(min-width:760px){.zap-topo{display:inline-flex}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 20px;border:2px solid currentColor;font-size:.95rem}
+.btn.cheio{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
+body.noite .btn.cheio{background:var(--ouro);color:var(--preto);border-color:var(--ouro)}
+.btn svg{width:18px;height:18px}
+.zap-topo.btn{padding:8px 14px;font-size:.85rem}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:28px;padding-top:40px;padding-bottom:56px;align-items:center}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.05fr .95fr;padding-top:64px;padding-bottom:80px}}
+.cena{display:none}
+body:not(.noite) .cena.dia,body.noite .cena.noite{display:contents}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;background:rgba(58,36,22,.08);padding:6px 12px;border-radius:999px}
+body.noite .status{background:#2a2420}
+.status i{width:9px;height:9px;border-radius:50%;background:#9a8b7c}
+.status.aberto i{background:#2fa84f;box-shadow:0 0 0 4px rgba(47,168,79,.2)}
+.hero h1{margin:16px 0 12px;line-height:.98}
+.dia h1{font-family:Fraunces,serif;font-weight:700;font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:-.02em}
+.dia h1 em{font-style:italic;font-weight:500;color:var(--cafe2)}
+.noite h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.8rem,8vw,5.4rem);color:var(--giz);letter-spacing:.01em}
+.noite h1 span{color:var(--ouro)}
+.hero p.sub{font-size:1.08rem;max-width:34em;margin:0 0 24px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+
+/* foto do dia: xícara num pires amarelo */
+.pires{position:relative;justify-self:center;width:min(440px,92%)}
+.pires::before{content:"";position:absolute;inset:-6% -6% -6% -6%;border-radius:50%;background:var(--amarelo);z-index:0}
+.pires img{position:relative;z-index:1;border-radius:50%;aspect-ratio:1;object-fit:cover;border:10px solid #fff}
+.pires .selo{position:absolute;z-index:2;right:-4%;bottom:6%;background:var(--cafe);color:var(--creme);font-family:Fraunces,serif;font-style:italic;padding:12px 16px;border-radius:14px;transform:rotate(-6deg);font-size:1.05rem;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+
+/* foto da noite: pôster de show colado */
+.poster{position:relative;justify-self:center;width:min(460px,94%);background:#efe4cc;padding:12px 12px 18px;transform:rotate(2deg);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.poster img{filter:contrast(1.05) saturate(1.05)}
+.poster .faixa{font-family:Anton,sans-serif;text-transform:uppercase;color:var(--preto);display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:1.05rem;letter-spacing:.03em}
+.poster::before,.poster::after{content:"";position:absolute;top:-12px;width:80px;height:26px;background:rgba(240,225,180,.75);}
+.poster::before{left:18px;transform:rotate(-8deg)}
+.poster::after{right:18px;transform:rotate(7deg)}
+
+/* ---------- faixa de transição ---------- */
+.letreiro{background:var(--cafe);color:var(--amarelo);overflow:hidden;white-space:nowrap;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;padding:10px 0}
+body.noite .letreiro{background:var(--ouro);color:var(--preto)}
+.letreiro div{display:inline-block;animation:corre 38s linear infinite}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.letreiro div{animation:none}}
+
+main{display:flex;flex-direction:column}
+section{padding:64px 0}
+h2{margin:0 0 6px;line-height:1.05}
+.rotulo{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+
+/* ---------- cafés (dia) ---------- */
+#cafe{background:var(--creme);color:var(--cafe);order:1}
+body.noite #cafe{order:3}
+#cafe h2{font-family:Fraunces,serif;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.01em}
+.cafe-grade{display:grid;gap:28px;margin-top:28px}
+@media(min-width:860px){.cafe-grade{grid-template-columns:1fr 1fr;gap:40px}}
+.xicaras{list-style:none;margin:0;padding:0}
+.xicaras li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px dashed rgba(58,36,22,.3)}
+.xicaras b{font-family:Fraunces,serif;font-size:1.2rem;font-weight:700}
+.xicaras small{grid-column:1/-1;opacity:.8}
+.xicaras .preco{font-weight:700;white-space:nowrap;text-align:right}
+.xicaras .preco span{font-weight:500;opacity:.7;font-size:.85em}
+.nota{font-size:.85rem;opacity:.75;margin-top:14px}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mosaico figure{margin:0;position:relative}
+.mosaico img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.mosaico figcaption{position:absolute;left:8px;bottom:8px;background:var(--creme);font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px}
+.mosaico .alto{grid-row:span 2}
+.mosaico .alto img{aspect-ratio:auto;height:100%}
+
+/* bolos da Gita: etiqueta de vitrine */
+.bolos{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;align-items:center;background:var(--amarelo);border-radius:24px;padding:24px;color:var(--preto)}
+@media(min-width:760px){.bolos{grid-template-columns:1fr 1fr 1.1fr}}
+.bolos img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.bolos>div{grid-column:1/-1}
+@media(min-width:760px){.bolos>div{grid-column:auto}}
+.bolos h3{font-family:Fraunces,serif;font-size:1.7rem;margin:0 0 6px}
+.bolos p{margin:0 0 8px}
+
+/* ---------- setlist (noite) ---------- */
+#burguer{background:var(--palco);color:var(--giz);order:2;position:relative}
+body.noite #burguer{order:1}
+#burguer::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 0,rgba(227,184,102,.18),transparent 70%);pointer-events:none}
+#burguer h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,7vw,4.2rem);letter-spacing:.02em;color:var(--ouro)}
+#burguer .intro{max-width:40em;margin:6px 0 0;opacity:.85}
+.turne{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:Anton,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin-top:14px;color:var(--giz)}
+.turne span::before{content:"★ ";color:var(--ouro)}
+.setlist{display:grid;gap:36px;margin-top:36px}
+@media(min-width:860px){.setlist{grid-template-columns:1.25fr 1fr;gap:48px}}
+.bloco h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:var(--preto);background:var(--ouro);display:inline-block;padding:2px 12px;margin:0 0 6px;font-size:1.05rem;transform:rotate(-1deg)}
+.bloco + .bloco{margin-top:30px}
+.faixas{list-style:none;margin:0;padding:0;counter-reset:faixa var(--inicio,0)}
+.faixas li{counter-increment:faixa;display:grid;grid-template-columns:2.2em 1fr auto;gap:0 12px;align-items:start;padding:12px 0;border-bottom:1px solid #3a322b}
+.faixas li::before{content:counter(faixa,decimal-leading-zero);font-family:Anton,sans-serif;color:#7d6c58;font-size:1.1rem;padding-top:2px}
+.faixas b{font-family:Anton,sans-serif;font-weight:400;font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+.faixas small{display:block;color:#bfb2a0;font-size:.88rem;margin-top:3px}
+.faixas .fav{font-family:"Permanent Marker",cursive;color:var(--ouro);font-size:.85rem;margin-left:6px;white-space:nowrap}
+/* preço numa palheta de guitarra */
+.palheta{width:62px;height:66px;display:grid;place-items:center;background:var(--ouro);color:var(--preto);font-family:Anton,sans-serif;font-size:1.05rem;line-height:1;text-align:center;clip-path:path("M31 0C48 0 62 6 62 20C62 38 44 58 31 66C18 58 0 38 0 20C0 6 14 0 31 0Z");padding-bottom:8px}
+.palheta small{display:block;font-size:.62rem;color:var(--preto);margin:0 0 2px;letter-spacing:.06em}
+.bis .palheta{background:#d0472f;color:#fff}
+.bis .palheta small{color:#fff}
+.ladob{list-style:none;padding:0;margin:0}
+.ladob li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #3a322b}
+.ladob li span:last-child{font-family:Anton,sans-serif;color:var(--ouro);white-space:nowrap}
+.ladob small{display:block;color:#bfb2a0}
+.fotos-noite{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.fotos-noite img{aspect-ratio:4/3;object-fit:cover;width:100%;filter:grayscale(.15) contrast(1.05)}
+.fotos-noite img:first-child{grid-column:1/-1}
+.chopp{margin-top:20px;font-family:"Permanent Marker",cursive;font-size:1.25rem;color:var(--ouro);transform:rotate(-2deg)}
+
+/* ---------- a casa ---------- */
+#casa{background:var(--fundo);order:4}
+#casa h2{font-family:Fraunces,serif;font-size:clamp(2rem,5vw,3rem)}
+body.noite #casa h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;color:var(--ouro)}
+.parede{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.parede{grid-template-columns:repeat(4,1fr)}}
+.parede figure{margin:0;background:#fff;padding:8px 8px 12px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.parede figure:nth-child(odd){transform:rotate(-1.5deg)}
+.parede figure:nth-child(even){transform:rotate(1.5deg)}
+.parede img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.parede figcaption{font-family:"Permanent Marker",cursive;color:#2b2522;font-size:.9rem;margin-top:6px;text-align:center}
+.conexoes{margin-top:30px;max-width:44em}
+
+/* ---------- horário: ingresso ---------- */
+#horario{background:var(--fundo);order:5;padding-top:0}
+.ingresso{display:grid;background:var(--amarelo);color:var(--preto);border-radius:18px;overflow:hidden;position:relative}
+body.noite .ingresso{background:var(--ouro)}
+@media(min-width:760px){.ingresso{grid-template-columns:1fr 2fr}}
+.ingresso .canhoto{padding:26px;border-bottom:3px dashed rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center}
+@media(min-width:760px){.ingresso .canhoto{border-bottom:0;border-right:3px dashed rgba(0,0,0,.35)}}
+.ingresso .canhoto b{font-family:Anton,sans-serif;font-size:2.4rem;font-weight:400;text-transform:uppercase;line-height:1}
+.ingresso .canhoto span{font-weight:600}
+.dias{list-style:none;margin:0;padding:18px 26px}
+.dias li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.15);font-weight:600}
+.dias li:last-child{border-bottom:0}
+.dias li.hoje{font-weight:800}
+.dias li.hoje::after{content:"hoje";font-size:.7rem;background:var(--preto);color:var(--creme);padding:2px 8px;border-radius:999px;align-self:center;order:3}
+.dias li span:nth-child(2){font-family:Anton,sans-serif;font-weight:400;font-size:1.1rem;margin-left:auto}
+.dias .fechado{opacity:.55}
+
+/* ---------- mapa ---------- */
+#onde{order:6;background:var(--fundo)}
+#onde h2{font-family:Fraunces,serif;font-size:clamp(2rem,5vw,3rem)}
+body.noite #onde h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;color:var(--ouro)}
+.onde{display:grid;gap:24px;margin-top:20px}
+@media(min-width:860px){.onde{grid-template-columns:1fr 1.5fr;align-items:start}}
+.onde img{border-radius:16px}
+.endereco{font-size:1.1rem;margin:0 0 16px}
+.mapa{border-radius:18px;overflow:hidden;border:3px solid var(--destaque);aspect-ratio:4/3;background:#ddd}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+
+footer{background:var(--preto);color:#cfc3b2;padding:26px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+<div class="aviso">Prévia criada por Pedro para mostrar como o site do Aroma Café poderia ficar. Cardápio, preços e horário tirados do Instagram @aromacafe_mirantedovale; fotos da casa.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#topo" aria-label="Aroma Café e Aroma Burguer">
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 18h20v6a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M28 20h3a3 3 0 0 1 0 6h-3"/><path d="M16 13c-2-2 2-4 0-7M21 13c-2-2 2-4 0-7"/></svg>
+    <b><span class="n-dia">Aroma Café</span><span class="n-noite">Aroma Burguer</span></b>
+  </a>
+  <div class="chave" role="group" aria-label="Escolher o turno">
+    <button type="button" data-modo="dia" aria-pressed="true">☀ Café</button>
+    <button type="button" data-modo="noite" aria-pressed="false">🎸 Burguer</button>
+  </div>
+  <a class="btn cheio zap-topo" data-whats href="#">WhatsApp</a>
+</div></header>
+
+<section class="hero" id="topo"><div class="wrap">
+  <div class="cena dia">
+    <div>
+      <span class="status"><i></i><span class="status-txt">Horário</span></span>
+      <h1>Uma pausa<br>no seu <em>dia.</em></h1>
+      <p class="sub">Café coado, espresso, cappuccino e chocolate quente cremoso, com bolos caseiros, no Mirante do Vale, no Centro. De terça a sábado, a casa abre às 8h e só fecha às 3h da manhã.</p>
+      <div class="acoes">
+        <a class="btn cheio" data-whats href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
+        <a class="btn" href="#onde">Como chegar</a>
+      </div>
+    </div>
+    <figure class="pires" style="margin:0">
+      <img src="img/latte-art.webp" width="960" height="720" alt="Cappuccino com desenho de folha na espuma, em xícara branca">
+      <figcaption class="selo">feito na hora ☕</figcaption>
+    </figure>
+  </div>
+  <div class="cena noite">
+    <div>
+      <span class="status"><i></i><span class="status-txt">Horário</span></span>
+      <h1>Hambúrguer,<br>chopp e rock<br><span>até as 3h.</span></h1>
+      <p class="sub">Quando o café sai de cena, entra o Aroma Burguer: blends de 150 g com nome de banda, onion rings e chopp gelado, no balcão com guitarras na parede.</p>
+      <div class="acoes">
+        <a class="btn cheio" data-whats href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Chamar no WhatsApp</a>
+        <a class="btn" href="#burguer">Ver o setlist</a>
+      </div>
+    </div>
+    <figure class="poster" style="margin:0">
+      <img src="img/salao-burgers.webp" width="960" height="720" alt="Dois hambúrgueres servidos em tábua em forma de guitarra, com quadros dos Beatles na parede">
+      <figcaption class="faixa"><span>Aroma Burguer</span><span>Ao vivo · ter a sáb</span></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<div class="letreiro" aria-hidden="true"><div>
+  ☕ Uma pausa no seu dia &nbsp;·&nbsp; 🎸 Rock'n'fries &nbsp;·&nbsp; Aberto até as 3h &nbsp;·&nbsp; Praça Pedro Lessa, 110 &nbsp;·&nbsp; Chopp gelado &nbsp;·&nbsp; Bolos caseiros &nbsp;·&nbsp; Mirante do Vale &nbsp;·&nbsp;
+  ☕ Uma pausa no seu dia &nbsp;·&nbsp; 🎸 Rock'n'fries &nbsp;·&nbsp; Aberto até as 3h &nbsp;·&nbsp; Praça Pedro Lessa, 110 &nbsp;·&nbsp; Chopp gelado &nbsp;·&nbsp; Bolos caseiros &nbsp;·&nbsp; Mirante do Vale &nbsp;·&nbsp;
+</div></div>
+
+<main>
+<section id="cafe"><div class="wrap">
+  <span class="rotulo">De dia · Aroma Café</span>
+  <h2>Cafés da casa</h2>
+  <div class="cafe-grade">
+    <div>
+      <ul class="xicaras">
+        <li><b>Expresso longo / duplo</b><span class="preco">R$ 8,30 <span>P</span> · R$ 14,60 <span>G</span></span><small>O longo é uma dose em xícara pequena, suave e equilibrado; o duplo traz duas doses, para quem quer mais intensidade.</small></li>
+        <li><b>Café coado</b><span class="preco">R$ 9,90</span><small>O clássico brasileiro, coado no filtro. Sabor de café feito em casa.</small></li>
+        <li><b>Café com leite</b><span class="preco">R$ 9,90 <span>P</span> · R$ 12,75 <span>G</span></span><small>Uma dose de expresso com leite vaporizado.</small></li>
+        <li><b>Cappuccino</b><span class="preco"></span><small>Clássico, cremoso e cheio de sabor.</small></li>
+        <li><b>Café com mel</b><span class="preco"></span><small>Doçura natural na xícara.</small></li>
+        <li><b>Café com whisky</b><span class="preco"></span><small>Café forte, whisky e suavidade, servido na taça.</small></li>
+        <li><b>Chai latte · Café indiano · Macchiato</b><span class="preco"></span><small>Da página de cafés especiais.</small></li>
+        <li><b>Chocolate quente</b><span class="preco"></span><small>Cremoso, com chantilly. O pedido certo nos dias frios.</small></li>
+      </ul>
+      <p class="nota">Os preços dos cafés especiais entram na versão final do site.</p>
+    </div>
+    <div class="mosaico">
+      <figure class="alto"><img src="img/espresso-saindo.webp" width="960" height="720" loading="lazy" alt="Espresso saindo da máquina direto na xícara"><figcaption>direto da máquina</figcaption></figure>
+      <figure><img src="img/cafe-canela.webp" width="960" height="720" loading="lazy" alt="Café com canela e anis-estrelado no pires"><figcaption>com canela</figcaption></figure>
+      <figure><img src="img/cafe-whisky.webp" width="960" height="720" loading="lazy" alt="Café em camadas servido em taça"><figcaption>na taça</figcaption></figure>
+      <figure><img src="img/chocolate-quente.webp" width="960" height="720" loading="lazy" alt="Chocolate quente com chantilly e um pedaço de bolo de chocolate"><figcaption>chocolate quente</figcaption></figure>
+      <figure><img src="img/misto-latte.webp" width="960" height="720" loading="lazy" alt="Misto quente na chapa e latte no copo"><figcaption>misto + latte</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="bolos">
+    <img src="img/bolo-chocolate.webp" width="960" height="720" loading="lazy" alt="Bolo de chocolate com cobertura e granulado">
+    <img src="img/bolo-cafe.webp" width="960" height="720" loading="lazy" alt="Fatia de bolo amarelo com café">
+    <div>
+      <h3>Bolo com café</h3>
+      <p>Os bolos da vitrine são feitos pela confeitaria caseira da Gita (<a href="https://www.instagram.com/gitaconfeitariacaseira/" target="_blank" rel="noopener">@gitaconfeitariacaseira</a>): cenoura com chocolate, formigueiro, chocolate com granulado e mais.</p>
+      <a class="btn" data-whats href="#">Perguntar o bolo do dia</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="burguer"><div class="wrap" style="position:relative">
+  <span class="rotulo">De noite · Aroma Burguer</span>
+  <h2>O setlist da casa</h2>
+  <p class="intro">Todo hambúrguer leva o nome de uma banda. Pão brioche, blend de 150 g (ou frango empanado crocante) e o molho especial da casa.</p>
+  <div class="turne"><span>Ter a sex até 3h</span><span>Sábado até 3h</span><span>Chopp gelado</span></div>
+
+  <div class="setlist">
+    <div>
+      <div class="bloco">
+        <h3>Lado A · Carne</h3>
+        <ol class="faixas">
+          <li><div><b>The Beatles</b><small>Queijo prato, 150 g de carne, molho especial da casa</small></div><span class="palheta"><span><small>R$</small>25</span></span></li>
+          <li><div><b>Foo Fighters</b><small>Queijo prato, cheddar, 150 g de carne, alface, baconese</small></div><span class="palheta"><span><small>R$</small>28</span></span></li>
+          <li><div><b>Green Day</b><span class="fav">queridinho da casa ♥</span><small>Queijo prato, 150 g de carne, molho especial, cebola roxa, alface e tomate</small></div><span class="palheta"><span><small>R$</small>32</span></span></li>
+          <li><div><b>Nirvana</b><small>150 g de carne, Doritos, cheddar, cebola caramelizada</small></div><span class="palheta"><span><small>R$</small>35</span></span></li>
+          <li><div><b>The Doors</b><small>150 g de carne, molho caipira, queijo prato, cebola crispy</small></div><span class="palheta"><span><small>R$</small>35</span></span></li>
+          <li><div><b>AC/DC</b><small>150 g de carne, queijo prato, baconese, cebola crispy, picles</small></div><span class="palheta"><span><small>R$</small>35</span></span></li>
+          <li><div><b>Linkin Park</b><small>150 g de carne, molho caipira, requeijão cremoso, picles, batata Lay's</small></div><span class="palheta"><span><small>R$</small>39</span></span></li>
+          <li><div><b>Black Sabbath</b><small>Pão australiano, 150 g de carne, cheddar, molho caipira, cebola caramelizada</small></div><span class="palheta"><span><small>R$</small>40</span></span></li>
+          <li><div><b>The Rolling Stones</b><small>2 carnes de 100 g, cheddar, molho especial, onion rings, bacon</small></div><span class="palheta"><span><small>R$</small>45</span></span></li>
+        </ol>
+      </div>
+      <div class="bloco">
+        <h3>Lado B · Frango</h3>
+        <ol class="faixas" style="--inicio:9">
+          <li><div><b>The Police</b><small>100 g de frango empanado crocante, alface americana, maionese</small></div><span class="palheta"><span><small>R$</small>30</span></span></li>
+          <li><div><b>The Doors</b><small>Frango empanado, molho caipira, queijo prato, cebola crispy</small></div><span class="palheta"><span><small>R$</small>35</span></span></li>
+          <li><div><b>Linkin Park</b><small>Frango empanado, molho caipira, requeijão cremoso, picles, batata Lay's</small></div><span class="palheta"><span><small>R$</small>39</span></span></li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <div class="bloco bis">
+        <h3>Bis · Especiais</h3>
+        <ol class="faixas" style="--inicio:12">
+          <li><div><b>Red Hot Chili Peppers</b><small>150 g de carne, queijo brie, geleia de pimenta, molho especial</small></div><span class="palheta"><span><small>R$</small>40</span></span></li>
+          <li><div><b>Queen</b><small>150 g de carne, queijo prato, bacon, gorgonzola, molho especial, cebola roxa ou caramelizada</small></div><span class="palheta"><span><small>R$</small>40</span></span></li>
+          <li><div><b>Kiss</b><small>150 g de carne, queijo prato, queijo coalho grelhado, baconese, fio de mel, batata palha extrafina</small></div><span class="palheta"><span><small>R$</small>42</span></span></li>
+        </ol>
+      </div>
+      <div class="bloco">
+        <h3>Acompanhamentos</h3>
+        <ul class="ladob">
+          <li><span>Fries<small>Batata frita, 350 g</small></span><span>R$ 20</span></li>
+          <li><span>Rock'n'onion<small>10 onion rings</small></span><span>R$ 25</span></li>
+          <li><span>Rock'n'fries<small>Batata frita com cheddar e bacon</small></span><span>R$ 28</span></li>
+          <li><span>Combo<small>Batata + refrigerante</small></span><span>+ R$ 15</span></li>
+          <li><span>Adicionais<small>Molho R$ 2 · cheddar R$ 5 · carne ou frango R$ 10</small></span><span></span></li>
+        </ul>
+      </div>
+      <div class="fotos-noite">
+        <img src="img/burger-fritas.webp" width="960" height="720" loading="lazy" alt="Hambúrguer com batata frita numa tábua em forma de guitarra">
+        <img src="img/burger-torre.webp" width="960" height="720" loading="lazy" alt="Hambúrguer alto com duas carnes e onion rings">
+        <img src="img/burger-chopp.webp" width="960" height="720" loading="lazy" alt="Hambúrguer cortado ao meio com uma caneca de chopp">
+      </div>
+      <p class="chopp">+ chopp gelado 🍺</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="casa"><div class="wrap">
+  <span class="rotulo">A casa</span>
+  <h2>Guitarra na parede, café no balcão</h2>
+  <div class="parede">
+    <figure><img src="img/balcao-guitarra.webp" width="960" height="720" loading="lazy" alt="Balcão com potes de café e guitarras penduradas na parede"><figcaption>o balcão</figcaption></figure>
+    <figure><img src="img/balcao.webp" width="960" height="720" loading="lazy" alt="Balcão de granito com a placa amarela do Aroma Café e potes de grãos"><figcaption>grãos à vista</figcaption></figure>
+    <figure><img src="img/dois-burgers.webp" width="960" height="720" loading="lazy" alt="Dois hambúrgueres em tábuas de cerâmica"><figcaption>dupla da noite</figcaption></figure>
+    <figure><img src="img/caneca-ceu.webp" width="960" height="720" loading="lazy" alt="Caneca amarela do Aroma Café contra o céu azul"><figcaption>a caneca amarela</figcaption></figure>
+  </div>
+  <p class="conexoes">Ambiente acolhedor e bom café para tirar ideias do papel: o Aroma também recebe reuniões durante o dia. À noite, o mesmo balcão vira bar, com hambúrguer e chopp até tarde. E na lousa da entrada, a novidade: gelato.</p>
+</div></section>
+
+<section id="horario"><div class="wrap">
+  <div class="ingresso">
+    <div class="canhoto"><b>Admite 1</b><span>Aroma Café · Aroma Burguer</span><span class="status-txt" style="margin-top:8px;font-weight:700"></span></div>
+    <ul class="dias">
+      <li data-d="1" class="fechado"><span>Segunda</span><span>fechado</span></li>
+      <li data-d="2"><span>Terça</span><span>8h às 3h</span></li>
+      <li data-d="3"><span>Quarta</span><span>8h às 3h</span></li>
+      <li data-d="4"><span>Quinta</span><span>8h às 3h</span></li>
+      <li data-d="5"><span>Sexta</span><span>8h às 3h</span></li>
+      <li data-d="6"><span>Sábado</span><span>8h às 3h</span></li>
+      <li data-d="0"><span>Domingo</span><span>8h às 13h</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="onde"><div class="wrap">
+  <span class="rotulo">Onde fica</span>
+  <h2>No Mirante do Vale</h2>
+  <div class="onde">
+    <div>
+      <p class="endereco"><strong>Praça Pedro Lessa, 110 · Loja 222</strong><br>Edifício Mirante do Vale, Centro, São Paulo – SP<br>01031-000</p>
+      <img src="img/entrada-galeria.webp" width="960" height="720" loading="lazy" alt="Entrada da loja na galeria, com a lousa anunciando gelato e hambúrgueres artesanais">
+      <div class="acoes" style="margin-top:16px">
+        <a class="btn cheio" data-whats href="#">Chamar no WhatsApp</a>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pra%C3%A7a%20Pedro%20Lessa%2C%20110%2C%20S%C3%A3o%20Paulo%20-%20SP" target="_blank" rel="noopener">Abrir rota</a>
+      </div>
+    </div>
+    <div class="mapa"><iframe title="Mapa do Aroma Café no Mirante do Vale" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pra%C3%A7a%20Pedro%20Lessa%2C%20110%20-%20Centro%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001031-000&z=17&output=embed"></iframe></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Aroma Café · Aroma Burguer · Mirante do Vale, São Paulo</span><a href="https://www.instagram.com/aromacafe_mirantedovale/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@aromacafe_mirantedovale</a><span>Prévia de site feita por Pedro</span></div></footer>
+
+<script>
+const WHATS = "5511940812790";
+document.querySelectorAll("[data-whats]").forEach(a => { a.href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Vim pelo site do Aroma Café."); a.target = "_blank"; a.rel = "noopener"; });
+
+// hora de São Paulo
+const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
+const g = t => p.find(x => x.type === t).value;
+const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+const min = +g("hour")*60 + +g("minute");
+// ter–sáb 8h–3h (a madrugada conta para o dia anterior); dom 8h–13h
+const madrugada = min < 180 && [3,4,5,6,0].includes(dia);  // qua..dom de madrugada = noite de ter..sáb
+const aberto = madrugada || ([2,3,4,5,6].includes(dia) && min >= 480) || (dia === 0 && min >= 480 && min < 780);
+let txt;
+if (aberto) txt = (dia === 0 && !madrugada) ? "Aberto agora · fecha às 13h" : "Aberto agora · fecha às 3h";
+else if (dia === 1 || (dia === 0 && min >= 780)) txt = "Fechado hoje · abre terça às 8h";
+else txt = "Fechado agora · abre às 8h";
+document.querySelectorAll(".status").forEach(s => s.classList.toggle("aberto", aberto));
+document.querySelectorAll(".status-txt").forEach(s => s.textContent = txt);
+// destaca no ingresso o dia de funcionamento atual (de madrugada, ainda é a noite anterior)
+const diaTurno = madrugada ? (dia + 6) % 7 : dia;
+document.querySelector(`.dias li[data-d="${diaTurno}"]`)?.classList.add("hoje");
+
+// turno: de dia o Aroma Café, a partir das 18h o Aroma Burguer
+function modo(m){
+  document.body.classList.toggle("noite", m === "noite");
+  document.querySelectorAll(".chave button").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === m));
+  document.querySelector('meta[name="theme-color"]').content = m === "noite" ? "#121010" : "#f2b705";
+}
+const pedido = new URLSearchParams(location.search).get("modo");
+modo(pedido === "noite" || pedido === "dia" ? pedido : (min >= 1080 || min < 300 ? "noite" : "dia"));
+document.querySelectorAll(".chave button").forEach(b => b.addEventListener("click", () => modo(b.dataset.modo)));
+</script>
+</body>
+</html>

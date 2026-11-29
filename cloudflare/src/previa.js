@@ -91,6 +91,7 @@ export const PREVIAS_PROPRIAS = {
   "17937253988009452052": { pasta: "la-dolce-vita-mooca" },                  // La Dolce Vita Mooca
   "14523920013893158595": { pasta: "fuego-celeste" },                        // Fuego Celeste Vila Mariana
   "13139081881647326766": { pasta: "fuego-celeste" },                        // Fuego Celeste Pinheiros
+  "aroma-cafe-centro": { pasta: "aroma-cafe-mirante-do-vale" },             // Aroma Café / Aroma Burguer (Mirante do Vale), lead manual
 };
 
 export function linkPrevia(base, lead) {
