@@ -55,8 +55,8 @@ As tabelas do D1 são criadas pelo próprio Worker na primeira execução.
 Configure no painel do Worker (Settings → Variables and Secrets) os secrets
 `GOOGLE_API_KEY` e `PAINEL_SENHA` (senha da página de login do painel, `/login`; a sessão vale 30 dias,
 e trocar a senha encerra todas as sessões. Scripts como o `curl` abaixo continuam usando `-u x:SENHA`).
-O secret opcional `DEMO_SENHA` liga o acesso de demonstração somente leitura (ver no topo);
-ele precisa ser diferente de `PAINEL_SENHA`, e apagá-lo encerra as sessões de demonstração.
+O acesso de demonstração somente leitura (ver no topo) já vem ligado com a senha `senha-temporaria`,
+definida no código. Para trocá-la, crie o secret opcional `DEMO_SENHA`; ele precisa ser diferente de `PAINEL_SENHA`.
 
 Para levar os leads já coletados para o D1 (não duplica nem apaga status):
 

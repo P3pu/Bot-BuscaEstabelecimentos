@@ -39,4 +39,4 @@ DIAS_ACOMPANHAMENTO = "3"
 # Segredos (não ficam neste arquivo):
 #   npx wrangler secret put GOOGLE_API_KEY
 #   npx wrangler secret put PAINEL_SENHA
-#   npx wrangler secret put DEMO_SENHA   (opcional: acesso de demonstração somente leitura)
+#   npx wrangler secret put DEMO_SENHA   (opcional: troca a senha de demonstração, que por padrão é senha-temporaria)

@@ -268,12 +268,15 @@ async function sessaoValida(req, env) {
   if (partes.length !== (demo ? 3 : 2)) return null;
   const exp = partes[0], sig = partes[partes.length - 1];
   if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now()) return null;
-  if (demo && !demoAtiva(env)) return null; // apagar DEMO_SENHA derruba as sessões de demonstração
+  if (demo && !demoAtiva(env)) return null;
   if (!igual(sig, await assinar(env, demo ? `${exp}.demo` : exp))) return null;
   return demo ? "demo" : "dono";
 }
-// Acesso de demonstração: vê o mesmo painel, mas não altera nada. Só vale se DEMO_SENHA existir e for diferente.
-const demoAtiva = (env) => !!env.DEMO_SENHA && env.DEMO_SENHA !== env.PAINEL_SENHA;
+// Acesso de demonstração: vê o mesmo painel, mas não altera nada. A senha é pública (está no README);
+// o secret DEMO_SENHA, se existir, troca a senha. Nunca vale se for igual à PAINEL_SENHA.
+const DEMO_SENHA_PADRAO = "senha-temporaria";
+const senhaDemo = (env) => env.DEMO_SENHA || DEMO_SENHA_PADRAO;
+const demoAtiva = (env) => senhaDemo(env) !== env.PAINEL_SENHA;
 const COOKIE = (valor, idade) =>
   `sessao=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${idade}`;
 
@@ -322,7 +325,7 @@ async function login(req, env) {
   let senha = "";
   try { senha = String((await req.formData()).get("senha") || ""); } catch {}
   const dono = senha && igual(senha, env.PAINEL_SENHA);
-  const demo = !dono && senha && demoAtiva(env) && igual(senha, env.DEMO_SENHA);
+  const demo = !dono && senha && demoAtiva(env) && igual(senha, senhaDemo(env));
   if (dono || demo) {
     await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
     return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, demo), SESSAO_DIAS * 86400) });

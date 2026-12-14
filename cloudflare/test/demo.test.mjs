@@ -65,16 +65,20 @@ test("cookie de demonstração adulterado para parecer do dono não vale", async
   assert.equal(r.status, 401);
 });
 
-test("sem DEMO_SENHA (ou igual à do dono) a demonstração não existe", async () => {
+test("sem DEMO_SENHA vale a senha padrão do README; igual à do dono, a demonstração não existe", async () => {
   const sem = { ...env, DEMO_SENHA: undefined };
-  const r = await worker.fetch(new Request(`${B}/api/leads`, { headers: { Cookie: demo.cookie } }), sem);
-  assert.equal(r.status, 401, "apagar DEMO_SENHA derruba as sessões de demonstração");
-  const igual = { ...env, DEMO_SENHA: SENHA };
   const l = await worker.fetch(new Request(`${B}/login`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": "198.51.100.8" },
+    body: new URLSearchParams({ senha: "senha-temporaria" }),
+  }), sem);
+  assert.equal(l.headers.get("Location"), "/");
+  assert.match(l.headers.get("Set-Cookie"), /\.demo\./);
+  const igual = { ...env, DEMO_SENHA: SENHA };
+  const l2 = await worker.fetch(new Request(`${B}/login`, {
     method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": "198.51.100.9" },
     body: new URLSearchParams({ senha: SENHA }),
   }), igual);
-  assert.doesNotMatch(l.headers.get("Set-Cookie"), /\.demo\./);
+  assert.doesNotMatch(l2.headers.get("Set-Cookie"), /\.demo\./);
 });
 
 test("Basic Auth com a senha de demonstração não entra", async () => {
