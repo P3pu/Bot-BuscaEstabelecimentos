@@ -2,6 +2,27 @@
 
 Bot de prospecção que encontra empresas **sem site** (ou só com rede social) em São Paulo usando a Google Places API (New) e gera uma planilha com mensagem pronta e link de WhatsApp.
 
+## Acesso de demonstração
+
+Painel: https://websites.pedrocxz.com.br/
+
+Senha de demonstração: `senha-temporaria`
+
+A tela de login só pede a senha. Com a senha de demonstração você entra no **mesmo painel** que o dono
+vê, com os mesmos leads, gráficos, mensagens e a exportação em `/leads.csv`.
+
+O acesso de demonstração é **somente leitura**. Com ele **não** é possível:
+
+- ligar ou pausar a busca diária na API do Google (nenhuma chamada ao Google sai desse acesso);
+- mudar o status de um lead (A contatar, Contatado, Respondeu etc.);
+- escrever, editar ou apagar observações;
+- registrar o envio da mensagem de acompanhamento;
+- importar leads (`/api/importar`) ou alterar qualquer outro dado do banco;
+- usar a senha de demonstração em scripts com Basic Auth (`curl -u`).
+
+Se tentar alguma dessas ações, o painel avisa "Acesso de demonstração: só leitura. Nada foi alterado."
+e o servidor responde 403 sem gravar nada.
+
 ## Como rodar
 
 ```bash
@@ -34,6 +55,8 @@ As tabelas do D1 são criadas pelo próprio Worker na primeira execução.
 Configure no painel do Worker (Settings → Variables and Secrets) os secrets
 `GOOGLE_API_KEY` e `PAINEL_SENHA` (senha da página de login do painel, `/login`; a sessão vale 30 dias,
 e trocar a senha encerra todas as sessões. Scripts como o `curl` abaixo continuam usando `-u x:SENHA`).
+O secret opcional `DEMO_SENHA` liga o acesso de demonstração somente leitura (ver no topo);
+ele precisa ser diferente de `PAINEL_SENHA`, e apagá-lo encerra as sessões de demonstração.
 
 Para levar os leads já coletados para o D1 (não duplica nem apaga status):
 

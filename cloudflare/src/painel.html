@@ -339,6 +339,7 @@ h2{font-stretch:82%;font-weight:800;font-size:1.3rem;letter-spacing:0}
     <div class="top-side">
       <p>Empresas bem avaliadas no Google sem site próprio. Comece pelas que têm WhatsApp e registre cada contato.</p>
       <div class="top-acoes">
+        <span class="sync" id="demoAviso" hidden>Demonstração · só leitura</span>
         <div class="sync" id="sync"><span class="dot" id="syncDot"></span><span id="syncText">Carregando…</span></div>
         <form method="post" action="sair"><button class="btn sair" type="submit">Sair</button></form>
       </div>
@@ -468,7 +469,8 @@ function fuEstado(l){
 }
 const $=id=>document.getElementById(id);
 // Sessão expirou (cookie vencido ou senha trocada): qualquer chamada 401 leva para a página de login.
-{const f0=window.fetch.bind(window);window.fetch=async(...a)=>{const r=await f0(...a);if(r.status===401)location.href="login?erro=sessao";return r}}
+// Acesso de demonstração: o servidor recusa gravações com 403 + X-Demo; o aviso troca a mensagem de erro.
+{const f0=window.fetch.bind(window);window.fetch=async(...a)=>{const r=await f0(...a);if(r.status===401)location.href="login?erro=sessao";if(r.status===403&&r.headers.get("X-Demo"))toast.demo=true;return r}}
 const fmt=n=>n.toLocaleString("pt-BR");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // busca: ignora acentos/maiúsculas, procura em nome, endereço, nicho, bairro e telefone; todos os termos precisam bater
@@ -489,7 +491,7 @@ function hl(s,ts){
 }
 const stOf=id=>(STATE[id]&&SL[STATE[id].status])?STATE[id].status:"novo";
 
-function toast(t,tipo=""){const el=$("toast");el.textContent=t;el.className="toast"+(tipo?" "+tipo:"");el.hidden=true;void el.offsetWidth;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
+function toast(t,tipo=""){if(toast.demo){toast.demo=false;t="Acesso de demonstração: só leitura. Nada foi alterado.";tipo=""}const el=$("toast");el.textContent=t;el.className="toast"+(tipo?" "+tipo:"");el.hidden=true;void el.offsetWidth;el.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>el.hidden=true,2200)}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("Não foi possível copiar. Selecione o texto e copie manualmente.")}}
 
 /* ---------- resumo e gráficos ---------- */
@@ -870,7 +872,7 @@ async function carregarUso(){
   }catch(e){$("usoNota").textContent="Uso da API indisponível no momento."}
 }
 (async()=>{
-  try{const c=await (await fetch("api/config",{cache:"no-store"})).json();VARIANTES=c.variantes||{};DIAS_FU=c.dias_acompanhamento||3}catch(e){}
+  try{const c=await (await fetch("api/config",{cache:"no-store"})).json();VARIANTES=c.variantes||{};DIAS_FU=c.dias_acompanhamento||3;if(c.demo)$("demoAviso").hidden=false}catch(e){}
   $("fuVer").onclick=()=>{F.fu=!F.fu;if(F.fu){F.st="";$("fStatus").value=""}shown=40;refresh();if(F.fu)$("list").scrollIntoView({behavior:"smooth",block:"start"})};
   await carregar(true);carregarUso();
   // recarrega só uma vez por dia: quando já passou das 06:15 (São Paulo, depois do cron do bot)
