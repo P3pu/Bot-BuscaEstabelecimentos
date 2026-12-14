@@ -244,38 +244,50 @@ function igual(x, y) {
 const SESSAO_DIAS = 30;
 const FALHAS_MAX = 10, FALHAS_JANELA_MIN = 15;
 
-// Sessão = "<expira em ms>.<HMAC>". A chave vem da senha: trocar PAINEL_SENHA derruba todas as sessões.
+// Sessão = "<expira em ms>.<HMAC>" (dono) ou "<expira em ms>.demo.<HMAC>" (demonstração, só leitura).
+// A chave vem da senha: trocar PAINEL_SENHA derruba todas as sessões.
 async function assinar(env, dados) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode("sessao:" + env.PAINEL_SENHA),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(dados)));
   return btoa(String.fromCharCode(...sig)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-async function criarSessao(env) {
+async function criarSessao(env, demo = false) {
   const exp = String(Date.now() + SESSAO_DIAS * 864e5);
-  return `${exp}.${await assinar(env, exp)}`;
+  const dados = demo ? `${exp}.demo` : exp;
+  return `${dados}.${await assinar(env, dados)}`;
 }
 function cookieSessao(req) {
   const m = /(?:^|;\s*)sessao=([^;]+)/.exec(req.headers.get("Cookie") || "");
   return m ? m[1] : "";
 }
+// Devolve "dono", "demo" ou null.
 async function sessaoValida(req, env) {
-  const [exp, sig] = cookieSessao(req).split(".");
-  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now()) return false;
-  return igual(sig, await assinar(env, exp));
+  const partes = cookieSessao(req).split(".");
+  const demo = partes.length === 3 && partes[1] === "demo";
+  if (partes.length !== (demo ? 3 : 2)) return null;
+  const exp = partes[0], sig = partes[partes.length - 1];
+  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now()) return null;
+  if (demo && !demoAtiva(env)) return null; // apagar DEMO_SENHA derruba as sessões de demonstração
+  if (!igual(sig, await assinar(env, demo ? `${exp}.demo` : exp))) return null;
+  return demo ? "demo" : "dono";
 }
+// Acesso de demonstração: vê o mesmo painel, mas não altera nada. Só vale se DEMO_SENHA existir e for diferente.
+const demoAtiva = (env) => !!env.DEMO_SENHA && env.DEMO_SENHA !== env.PAINEL_SENHA;
 const COOKIE = (valor, idade) =>
   `sessao=${valor}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${idade}`;
 
-// Sessão do navegador (cookie) ou, para scripts e curl, Basic Auth com a mesma senha.
+// Sessão do navegador (cookie) ou, para scripts e curl, Basic Auth com a senha do dono.
+// Devolve "dono", "demo" ou null.
 async function autorizado(req, env) {
-  if (!env.PAINEL_SENHA) return false;
-  if (await sessaoValida(req, env)) return true;
+  if (!env.PAINEL_SENHA) return null;
+  const s = await sessaoValida(req, env);
+  if (s) return s;
   const h = req.headers.get("Authorization") || "";
-  if (!h.startsWith("Basic ")) return false;
+  if (!h.startsWith("Basic ")) return null;
   let senha = "";
-  try { senha = atob(h.slice(6)).split(":").slice(1).join(":"); } catch { return false; }
-  return igual(senha, env.PAINEL_SENHA);
+  try { senha = atob(h.slice(6)).split(":").slice(1).join(":"); } catch { return null; }
+  return igual(senha, env.PAINEL_SENHA) ? "dono" : null;
 }
 
 const redirecionar = (para, extra = {}) => new Response(null, { status: 303, headers: { Location: para, ...extra } });
@@ -309,9 +321,11 @@ async function login(req, env) {
   if (!t || t.n > FALHAS_MAX) return redirecionar("/login?erro=bloqueado");
   let senha = "";
   try { senha = String((await req.formData()).get("senha") || ""); } catch {}
-  if (senha && igual(senha, env.PAINEL_SENHA)) {
+  const dono = senha && igual(senha, env.PAINEL_SENHA);
+  const demo = !dono && senha && demoAtiva(env) && igual(senha, env.DEMO_SENHA);
+  if (dono || demo) {
     await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
-    return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env), SESSAO_DIAS * 86400) });
+    return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, demo), SESSAO_DIAS * 86400) });
   }
   return redirecionar("/login?erro=senha");
 }
@@ -348,7 +362,7 @@ function csv(env, rows, base) {
   return "﻿" + cols.join(";") + "\n" + linhas.join("\n");
 }
 
-async function api(req, env, url) {
+async function api(req, env, url, acesso = "dono") {
   if (url.pathname === "/api/leads" && req.method === "GET") {
     const { results } = await env.DB.prepare(
       "SELECT * FROM leads ORDER BY avaliacoes DESC").all();
@@ -390,7 +404,7 @@ async function api(req, env, url) {
     return json({ ok: true, fu: ts });
   }
   if (url.pathname === "/api/config" && req.method === "GET") {
-    return json({ variantes: VARIANTES, dias_acompanhamento: Number(env.DIAS_ACOMPANHAMENTO || 3) });
+    return json({ variantes: VARIANTES, dias_acompanhamento: Number(env.DIAS_ACOMPANHAMENTO || 3), demo: acesso === "demo" });
   }
   if (url.pathname === "/api/variantes" && req.method === "GET") {
     return json(VARIANTES);
@@ -496,7 +510,8 @@ export default {
     if (u.pathname === "/sair" && req.method === "POST") {
       return redirecionar("/login", { "Set-Cookie": COOKIE("", 0) });
     }
-    if (!(await autorizado(req, env))) {
+    const acesso = await autorizado(req, env);
+    if (!acesso) {
       // Página do painel vai para o login; chamadas da API recebem 401 (o painel redireciona sozinho).
       if (req.method === "GET" && (u.pathname === "/" || u.pathname === "/leads.csv")) {
         return redirecionar(cookieSessao(req) ? "/login?erro=sessao" : "/login");
@@ -511,7 +526,13 @@ export default {
         "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:",
       } });
     }
-    const r = await api(req, env, url);
+    // Demonstração é só leitura: nada que grave no banco ou religue a busca no Google.
+    if (acesso === "demo" && req.method !== "GET" && req.method !== "HEAD") {
+      return new Response(JSON.stringify({ erro: "Acesso de demonstração: somente leitura." }), {
+        status: 403, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Demo": "1" },
+      });
+    }
+    const r = await api(req, env, url, acesso);
     return r || new Response("Não encontrado", { status: 404 });
   },
 
