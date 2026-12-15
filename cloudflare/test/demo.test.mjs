@@ -96,13 +96,14 @@ test("muitos logins de demonstração no mesmo IP não bloqueiam o dono", async 
   assert.equal(await tentar(SENHA), "/");
 });
 
-// Segura as gravações (UPDATE/DELETE) no contador de tentativas até soltar, para encaixar
-// outro pedido no meio de um login: é assim que dois pedidos de verdade se cruzam no D1.
+// Segura no contador de tentativas tudo que não seja a contagem (INSERT ... ON CONFLICT) até soltar,
+// para encaixar outro pedido no meio de um login: é assim que dois pedidos de verdade se cruzam no D1.
+// A leitura do login de demonstração também fica presa, então ele está mesmo no meio do caminho.
 function comPortao(db) {
   let chegou, soltar;
   const chegada = new Promise((r) => { chegou = r; });
   const liberado = new Promise((r) => { soltar = r; });
-  const segurar = (sql) => /login_falhas/.test(sql) && /^\s*(UPDATE|DELETE)/i.test(sql);
+  const segurar = (sql) => /login_falhas/.test(sql) && !/^\s*INSERT/i.test(sql);
   const embrulhar = (st) => ({
     bind: (...a) => embrulhar(st.bind(...a)),
     first: async () => { if (segurar(st.sql)) { chegou(); await liberado; } return st.first(); },
@@ -121,7 +122,7 @@ test("login de demonstração no meio do login do dono não bloqueia a senha cer
   for (let i = 0; i < 9; i++) assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
   const p = comPortao(DB);
   const demoP = tentarEm({ ...env, DB: p.DB }, ip, DEMO);
-  await Promise.race([p.chegada, demoP]);
+  await p.chegada; // a demonstração está parada no meio do login
   // Sem o conserto, a demonstração já tinha somado 1 (10) e o dono via 11: bloqueado.
   assert.equal(await tentarEm(env, ip, SENHA), "/");
   p.soltar();
@@ -133,7 +134,7 @@ test("login de demonstração não apaga a tentativa errada que abriu uma janela
   for (let i = 0; i < 5; i++) assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
   const p = comPortao(DB);
   const demoP = tentarEm({ ...env, DB: p.DB }, ip, DEMO);
-  await Promise.race([p.chegada, demoP]);
+  await p.chegada; // a demonstração está parada no meio do login
   // A janela de 15 minutos vence e um chute errado abre uma janela nova com 1 tentativa.
   DB.db.prepare("UPDATE login_falhas SET desde = '2000-01-01T00:00:00.000Z' WHERE ip = ?").run(ip);
   assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
