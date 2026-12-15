@@ -311,6 +311,16 @@ async function login(req, env) {
   await garantirSchema(env);
   const ip = req.headers.get("CF-Connecting-IP") || "local";
   const corte = new Date(Date.now() - FALHAS_JANELA_MIN * 6e4).toISOString();
+  let senha = "";
+  try { senha = String((await req.formData()).get("senha") || ""); } catch {}
+  // A senha de demonstração é pública, então pode ser conferida antes de contar: o login de demonstração
+  // só lê o contador (bloqueado continua bloqueado) e nunca soma nem desconta tentativas do IP.
+  // Assim não gasta o limite do dono, nem abre chutes extras na senha dele.
+  if (senha && demoAtiva(env) && igual(senha, senhaDemo(env))) {
+    const f = await env.DB.prepare("SELECT n FROM login_falhas WHERE ip = ?1 AND desde >= ?2").bind(ip, corte).first();
+    if (f && f.n >= FALHAS_MAX) return redirecionar("/login?erro=bloqueado");
+    return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, true), SESSAO_DIAS * 86400) });
+  }
   // Conta a tentativa ANTES de conferir a senha, num comando só (atômico no D1): pedidos em paralelo
   // recebem contagens diferentes e só os 10 primeiros da janela chegam a conferir a senha.
   // A contagem recomeça quando a janela de 15 minutos passa.
@@ -322,17 +332,10 @@ async function login(req, env) {
      RETURNING n`
   ).bind(ip, agora(), corte).first();
   if (!t || t.n > FALHAS_MAX) return redirecionar("/login?erro=bloqueado");
-  let senha = "";
-  try { senha = String((await req.formData()).get("senha") || ""); } catch {}
-  const dono = senha && igual(senha, env.PAINEL_SENHA);
-  const demo = !dono && senha && demoAtiva(env) && igual(senha, senhaDemo(env));
-  if (dono || demo) {
-    // Só o login do dono zera as tentativas: a senha de demonstração é pública, e zerar com ela
-    // deixaria alguém intercalar logins de demonstração para chutar a senha do dono sem limite.
-    // O login de demonstração só desconta a própria tentativa, para não gastar o limite do IP.
-    if (dono) await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
-    else await env.DB.prepare("UPDATE login_falhas SET n = MAX(n - 1, 0) WHERE ip = ?1").bind(ip).run();
-    return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, demo), SESSAO_DIAS * 86400) });
+  if (senha && igual(senha, env.PAINEL_SENHA)) {
+    // Só o login do dono zera as tentativas.
+    await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
+    return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, false), SESSAO_DIAS * 86400) });
   }
   return redirecionar("/login?erro=senha");
 }

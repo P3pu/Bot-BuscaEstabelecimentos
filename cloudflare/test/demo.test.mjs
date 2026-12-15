@@ -96,6 +96,53 @@ test("muitos logins de demonstração no mesmo IP não bloqueiam o dono", async 
   assert.equal(await tentar(SENHA), "/");
 });
 
+// Segura as gravações (UPDATE/DELETE) no contador de tentativas até soltar, para encaixar
+// outro pedido no meio de um login: é assim que dois pedidos de verdade se cruzam no D1.
+function comPortao(db) {
+  let chegou, soltar;
+  const chegada = new Promise((r) => { chegou = r; });
+  const liberado = new Promise((r) => { soltar = r; });
+  const segurar = (sql) => /login_falhas/.test(sql) && /^\s*(UPDATE|DELETE)/i.test(sql);
+  const embrulhar = (st) => ({
+    bind: (...a) => embrulhar(st.bind(...a)),
+    first: async () => { if (segurar(st.sql)) { chegou(); await liberado; } return st.first(); },
+    all: () => st.all(),
+    run: async () => { if (segurar(st.sql)) { chegou(); await liberado; } return st.run(); },
+  });
+  return { DB: { ...db, prepare: (sql) => embrulhar(db.prepare(sql)) }, chegada, soltar };
+}
+const tentarEm = (e, ip, senha) => worker.fetch(new Request(`${B}/login`, {
+  method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip },
+  body: new URLSearchParams({ senha }),
+}), e).then((r) => r.headers.get("Location"));
+
+test("login de demonstração no meio do login do dono não bloqueia a senha certa", async () => {
+  const ip = "203.0.113.70";
+  for (let i = 0; i < 9; i++) assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
+  const p = comPortao(DB);
+  const demoP = tentarEm({ ...env, DB: p.DB }, ip, DEMO);
+  await Promise.race([p.chegada, demoP]);
+  // Sem o conserto, a demonstração já tinha somado 1 (10) e o dono via 11: bloqueado.
+  assert.equal(await tentarEm(env, ip, SENHA), "/");
+  p.soltar();
+  assert.equal(await demoP, "/");
+});
+
+test("login de demonstração não apaga a tentativa errada que abriu uma janela nova", async () => {
+  const ip = "203.0.113.80";
+  for (let i = 0; i < 5; i++) assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
+  const p = comPortao(DB);
+  const demoP = tentarEm({ ...env, DB: p.DB }, ip, DEMO);
+  await Promise.race([p.chegada, demoP]);
+  // A janela de 15 minutos vence e um chute errado abre uma janela nova com 1 tentativa.
+  DB.db.prepare("UPDATE login_falhas SET desde = '2000-01-01T00:00:00.000Z' WHERE ip = ?").run(ip);
+  assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
+  p.soltar();
+  assert.equal(await demoP, "/");
+  // Sem o conserto, o desconto da demonstração caía na janela nova e zerava esse chute.
+  assert.equal(DB.db.prepare("SELECT n FROM login_falhas WHERE ip = ?").get(ip).n, 1);
+});
+
 test("sem DEMO_SENHA vale a senha padrão do README; igual à do dono, a demonstração não existe", async () => {
   const sem = { ...env, DEMO_SENHA: undefined };
   const l = await worker.fetch(new Request(`${B}/login`, {
