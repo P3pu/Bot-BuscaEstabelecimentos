@@ -329,7 +329,9 @@ async function login(req, env) {
   if (dono || demo) {
     // Só o login do dono zera as tentativas: a senha de demonstração é pública, e zerar com ela
     // deixaria alguém intercalar logins de demonstração para chutar a senha do dono sem limite.
+    // O login de demonstração só desconta a própria tentativa, para não gastar o limite do IP.
     if (dono) await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
+    else await env.DB.prepare("UPDATE login_falhas SET n = MAX(n - 1, 0) WHERE ip = ?1").bind(ip).run();
     return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, demo), SESSAO_DIAS * 86400) });
   }
   return redirecionar("/login?erro=senha");

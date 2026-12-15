@@ -78,10 +78,22 @@ test("login de demonstração não zera as tentativas erradas da senha do dono",
     body: new URLSearchParams({ senha }),
   }), env).then((r) => r.headers.get("Location"));
   for (let i = 0; i < 9; i++) assert.equal(await tentar("chute"), "/login?erro=senha");
-  assert.equal(await tentar(DEMO), "/"); // 10ª tentativa: entra como demonstração
-  // Sem o conserto, o login acima zerava a contagem e os chutes recomeçavam do zero.
+  assert.equal(await tentar(DEMO), "/"); // entra como demonstração e não gasta tentativa
+  assert.equal(await tentar("chute"), "/login?erro=senha"); // 10º chute ainda é conferido
+  // Sem o conserto, o login de demonstração zerava a contagem e os chutes recomeçavam do zero.
   assert.equal(await tentar("chute"), "/login?erro=bloqueado");
+  assert.equal(await tentar(DEMO), "/login?erro=bloqueado");
   assert.equal(await tentar(SENHA), "/login?erro=bloqueado");
+});
+
+test("muitos logins de demonstração no mesmo IP não bloqueiam o dono", async () => {
+  const ip = "203.0.113.60";
+  const tentar = (senha) => worker.fetch(new Request(`${B}/login`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip },
+    body: new URLSearchParams({ senha }),
+  }), env).then((r) => r.headers.get("Location"));
+  for (let i = 0; i < 25; i++) assert.equal(await tentar(DEMO), "/");
+  assert.equal(await tentar(SENHA), "/");
 });
 
 test("sem DEMO_SENHA vale a senha padrão do README; igual à do dono, a demonstração não existe", async () => {
