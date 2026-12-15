@@ -58,11 +58,30 @@ test("a demonstração não grava nada nem religa a busca", async () => {
   assert.equal((await pedir(dono.cookie, "/api/status", { method: "POST", body: JSON.stringify({ id: "x1", status: "contatado" }) })).status, 200);
 });
 
-test("cookie de demonstração adulterado para parecer do dono não vale", async () => {
+test("cookie de demonstração adulterado não vale", async () => {
   const [, valor] = demo.cookie.split("=");
   const [exp, , sig] = valor.split(".");
-  const r = await pedir(`sessao=${exp}.${sig}`, "/api/status", { method: "POST", body: JSON.stringify({ id: "x1", obs: "x" }) });
-  assert.equal(r.status, 401);
+  const post = (cookie) => pedir(cookie, "/api/status", { method: "POST", body: JSON.stringify({ id: "x1", obs: "x" }) });
+  // Tirar o ".demo" deixa o cookie no formato do dono: a assinatura de demonstração não pode valer como do dono.
+  assert.equal((await post(`sessao=${exp}.${sig}`)).status, 401);
+  // Mantendo o ".demo." e trocando um caractere da assinatura, o cookie também não vale.
+  const outra = (sig[0] === "A" ? "B" : "A") + sig.slice(1);
+  assert.equal((await pedir(`sessao=${exp}.demo.${outra}`, "/api/leads")).status, 401);
+  // Esticar a validade sem assinar de novo também não vale.
+  assert.equal((await pedir(`sessao=${Number(exp) + 864e5}.demo.${sig}`, "/api/leads")).status, 401);
+});
+
+test("login de demonstração não zera as tentativas erradas da senha do dono", async () => {
+  const ip = "203.0.113.50";
+  const tentar = (senha) => worker.fetch(new Request(`${B}/login`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip },
+    body: new URLSearchParams({ senha }),
+  }), env).then((r) => r.headers.get("Location"));
+  for (let i = 0; i < 9; i++) assert.equal(await tentar("chute"), "/login?erro=senha");
+  assert.equal(await tentar(DEMO), "/"); // 10ª tentativa: entra como demonstração
+  // Sem o conserto, o login acima zerava a contagem e os chutes recomeçavam do zero.
+  assert.equal(await tentar("chute"), "/login?erro=bloqueado");
+  assert.equal(await tentar(SENHA), "/login?erro=bloqueado");
 });
 
 test("sem DEMO_SENHA vale a senha padrão do README; igual à do dono, a demonstração não existe", async () => {

@@ -327,7 +327,9 @@ async function login(req, env) {
   const dono = senha && igual(senha, env.PAINEL_SENHA);
   const demo = !dono && senha && demoAtiva(env) && igual(senha, senhaDemo(env));
   if (dono || demo) {
-    await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
+    // Só o login do dono zera as tentativas: a senha de demonstração é pública, e zerar com ela
+    // deixaria alguém intercalar logins de demonstração para chutar a senha do dono sem limite.
+    if (dono) await env.DB.prepare("DELETE FROM login_falhas WHERE ip = ?1").bind(ip).run();
     return redirecionar("/", { "Set-Cookie": COOKIE(await criarSessao(env, demo), SESSAO_DIAS * 86400) });
   }
   return redirecionar("/login?erro=senha");
