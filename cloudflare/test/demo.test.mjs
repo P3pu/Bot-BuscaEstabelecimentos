@@ -58,11 +58,90 @@ test("a demonstração não grava nada nem religa a busca", async () => {
   assert.equal((await pedir(dono.cookie, "/api/status", { method: "POST", body: JSON.stringify({ id: "x1", status: "contatado" }) })).status, 200);
 });
 
-test("cookie de demonstração adulterado para parecer do dono não vale", async () => {
+test("cookie de demonstração adulterado não vale", async () => {
   const [, valor] = demo.cookie.split("=");
   const [exp, , sig] = valor.split(".");
-  const r = await pedir(`sessao=${exp}.${sig}`, "/api/status", { method: "POST", body: JSON.stringify({ id: "x1", obs: "x" }) });
-  assert.equal(r.status, 401);
+  const post = (cookie) => pedir(cookie, "/api/status", { method: "POST", body: JSON.stringify({ id: "x1", obs: "x" }) });
+  // Tirar o ".demo" deixa o cookie no formato do dono: a assinatura de demonstração não pode valer como do dono.
+  assert.equal((await post(`sessao=${exp}.${sig}`)).status, 401);
+  // Mantendo o ".demo." e trocando um caractere da assinatura, o cookie também não vale.
+  const outra = (sig[0] === "A" ? "B" : "A") + sig.slice(1);
+  assert.equal((await pedir(`sessao=${exp}.demo.${outra}`, "/api/leads")).status, 401);
+  // Esticar a validade sem assinar de novo também não vale.
+  assert.equal((await pedir(`sessao=${Number(exp) + 864e5}.demo.${sig}`, "/api/leads")).status, 401);
+});
+
+test("login de demonstração não zera as tentativas erradas da senha do dono", async () => {
+  const ip = "203.0.113.50";
+  const tentar = (senha) => worker.fetch(new Request(`${B}/login`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip },
+    body: new URLSearchParams({ senha }),
+  }), env).then((r) => r.headers.get("Location"));
+  for (let i = 0; i < 9; i++) assert.equal(await tentar("chute"), "/login?erro=senha");
+  assert.equal(await tentar(DEMO), "/"); // entra como demonstração e não gasta tentativa
+  assert.equal(await tentar("chute"), "/login?erro=senha"); // 10º chute ainda é conferido
+  // Sem o conserto, o login de demonstração zerava a contagem e os chutes recomeçavam do zero.
+  assert.equal(await tentar("chute"), "/login?erro=bloqueado");
+  assert.equal(await tentar(DEMO), "/login?erro=bloqueado");
+  assert.equal(await tentar(SENHA), "/login?erro=bloqueado");
+});
+
+test("muitos logins de demonstração no mesmo IP não bloqueiam o dono", async () => {
+  const ip = "203.0.113.60";
+  const tentar = (senha) => worker.fetch(new Request(`${B}/login`, {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip },
+    body: new URLSearchParams({ senha }),
+  }), env).then((r) => r.headers.get("Location"));
+  for (let i = 0; i < 25; i++) assert.equal(await tentar(DEMO), "/");
+  assert.equal(await tentar(SENHA), "/");
+});
+
+// Segura no contador de tentativas tudo que não seja a contagem (INSERT ... ON CONFLICT) até soltar,
+// para encaixar outro pedido no meio de um login: é assim que dois pedidos de verdade se cruzam no D1.
+// A leitura do login de demonstração também fica presa, então ele está mesmo no meio do caminho.
+function comPortao(db) {
+  let chegou, soltar;
+  const chegada = new Promise((r) => { chegou = r; });
+  const liberado = new Promise((r) => { soltar = r; });
+  const segurar = (sql) => /login_falhas/.test(sql) && !/^\s*INSERT/i.test(sql);
+  const embrulhar = (st) => ({
+    bind: (...a) => embrulhar(st.bind(...a)),
+    first: async () => { if (segurar(st.sql)) { chegou(); await liberado; } return st.first(); },
+    all: () => st.all(),
+    run: async () => { if (segurar(st.sql)) { chegou(); await liberado; } return st.run(); },
+  });
+  return { DB: { ...db, prepare: (sql) => embrulhar(db.prepare(sql)) }, chegada, soltar };
+}
+const tentarEm = (e, ip, senha) => worker.fetch(new Request(`${B}/login`, {
+  method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "CF-Connecting-IP": ip },
+  body: new URLSearchParams({ senha }),
+}), e).then((r) => r.headers.get("Location"));
+
+test("login de demonstração no meio do login do dono não bloqueia a senha certa", async () => {
+  const ip = "203.0.113.70";
+  for (let i = 0; i < 9; i++) assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
+  const p = comPortao(DB);
+  const demoP = tentarEm({ ...env, DB: p.DB }, ip, DEMO);
+  await p.chegada; // a demonstração está parada no meio do login
+  // Sem o conserto, a demonstração já tinha somado 1 (10) e o dono via 11: bloqueado.
+  assert.equal(await tentarEm(env, ip, SENHA), "/");
+  p.soltar();
+  assert.equal(await demoP, "/");
+});
+
+test("login de demonstração não apaga a tentativa errada que abriu uma janela nova", async () => {
+  const ip = "203.0.113.80";
+  for (let i = 0; i < 5; i++) assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
+  const p = comPortao(DB);
+  const demoP = tentarEm({ ...env, DB: p.DB }, ip, DEMO);
+  await p.chegada; // a demonstração está parada no meio do login
+  // A janela de 15 minutos vence e um chute errado abre uma janela nova com 1 tentativa.
+  DB.db.prepare("UPDATE login_falhas SET desde = '2000-01-01T00:00:00.000Z' WHERE ip = ?").run(ip);
+  assert.equal(await tentarEm(env, ip, "chute"), "/login?erro=senha");
+  p.soltar();
+  assert.equal(await demoP, "/");
+  // Sem o conserto, o desconto da demonstração caía na janela nova e zerava esse chute.
+  assert.equal(DB.db.prepare("SELECT n FROM login_falhas WHERE ip = ?").get(ip).n, 1);
 });
 
 test("sem DEMO_SENHA vale a senha padrão do README; igual à do dono, a demonstração não existe", async () => {
