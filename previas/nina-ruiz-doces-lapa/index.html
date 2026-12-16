@@ -246,7 +246,7 @@ footer a{text-decoration:none}
 </div></footer>
 
 <div class="barra">
-  <a class="btn btn-rosa" href="#doces">Doces</a>
+  <a class="btn btn-rosa" href="#" data-whats>WhatsApp</a>
   <a class="btn btn-escuro" href="#pedido">Pedir</a>
 </div>
 
@@ -271,7 +271,15 @@ document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
 
 const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Nina Ruiz Doces! Vim pelo site.');a.target='_blank';a.rel='noopener';});
-const data=document.getElementById('f-data'); data.min=agora.toISOString().slice(0,10);
+// Data mínima = hoje no relógio de São Paulo (sem passar por UTC, que muda o dia à noite).
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const data=document.getElementById('f-data'); data.min=ymd(agora);
+// A loja fecha aos domingos: não deixa escolher um dia fechado.
+data.addEventListener('input',()=>{
+  const [a,m,d]=data.value.split('-').map(Number);
+  const fechado = data.value && !HORARIO[new Date(a,m-1,d).getDay()];
+  data.setCustomValidity(fechado ? 'A loja não abre neste dia. Escolha de segunda a sábado.' : '');
+});
 document.getElementById('form-pedido').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();

@@ -253,7 +253,7 @@ footer a{text-decoration:none}
 </div></footer>
 
 <div class="barra">
-  <a class="btn btn-manga" href="#sabores">Sabores</a>
+  <a class="btn btn-manga" href="#" data-whats>WhatsApp</a>
   <a class="btn btn-verde" href="#eventos">Eventos</a>
 </div>
 
@@ -278,7 +278,9 @@ document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
 
 const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Dezato! Vim pelo site.');a.target='_blank';a.rel='noopener';});
-const data=document.getElementById('f-data'); data.min=new Date(agora.getTime()+864e5).toISOString().slice(0,10);
+// Data mínima = amanhã no relógio de São Paulo (sem passar por UTC, que muda o dia à noite).
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const data=document.getElementById('f-data'); data.min=ymd(new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()+1));
 document.getElementById('form-evento').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
