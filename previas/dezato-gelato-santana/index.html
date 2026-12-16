@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dezato Gelato · Gelato artesanal em Santana</title>
+<meta name="description" content="Gelato artesanal na Rua Augusto Tolle, em Santana. Sorvetes, bolos e doces, área externa pet friendly, delivery e carrinho de gelato para casamentos e eventos.">
+<meta name="theme-color" content="#3E6B3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{
+  --pistache:#3E6B3A; --pistache-esc:#2A4C27; --pistache-claro:#B9D48A; --morango:#E86A7A; --manga:#F6B33D;
+  --creme:#FFF8EC; --casquinha:#D9A066; --choco:#4A2C20; --cinza:#6B6259; --branco:#fff;
+  --display:"Baloo 2",system-ui,sans-serif; --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--choco);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--manga);outline-offset:3px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.topo{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:2px solid #EADCC4}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo{width:44px;height:44px;border-radius:50%;background:var(--pistache);display:grid;place-items:center;color:var(--creme);font:800 1.5rem/1 var(--display);flex:none}
+.logo b{font:800 1.3rem/1 var(--display);color:var(--pistache-esc)}
+.logo small{display:block;font:800 .66rem/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--casquinha);margin-top:2px}
+.menu{display:flex;gap:24px;font-weight:800;font-size:.95rem}
+.menu a{text-decoration:none}.menu a:hover{color:var(--pistache)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:800 1rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-verde{background:var(--pistache);color:var(--branco)}
+.btn-manga{background:var(--manga);color:var(--choco)}
+.btn-linha{background:transparent;color:var(--pistache-esc);box-shadow:inset 0 0 0 2px var(--pistache)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:10px 16px;font-size:.9rem}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:72px}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--branco);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.88rem;box-shadow:0 4px 14px rgba(74,44,32,.08)}
+.status i{width:9px;height:9px;border-radius:50%;background:#22A55A;box-shadow:0 0 0 4px rgba(34,165,90,.2)}
+.status.fechado i{background:#E0524F;box-shadow:0 0 0 4px rgba(224,82,79,.2)}
+h1{font:800 clamp(2.4rem,6vw,4rem)/1 var(--display);letter-spacing:-.02em;margin:20px 0 14px;color:var(--pistache-esc)}
+h1 em{font-style:normal;color:var(--morango)}
+.sub{font-size:1.12rem;max-width:44ch;margin:0 0 26px;color:var(--cinza)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:800}
+.nota b{font:800 2rem/1 var(--display);color:var(--pistache)}
+.nota span{color:var(--cinza);font-weight:600;font-size:.92rem;line-height:1.3}
+
+/* casquinha em CSS */
+.arte{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;width:100%}
+.arte::before{content:"";position:absolute;inset:6% 4% 10%;border-radius:50%;background:var(--pistache-claro);opacity:.55}
+.bola{position:absolute;border-radius:50%;box-shadow:inset -14px -18px 0 rgba(0,0,0,.08)}
+.b1{width:44%;aspect-ratio:1;left:28%;top:8%;background:var(--pistache-claro)}
+.b2{width:40%;aspect-ratio:1;left:14%;top:28%;background:var(--morango)}
+.b3{width:40%;aspect-ratio:1;left:46%;top:28%;background:var(--manga)}
+.cone{position:absolute;left:24%;top:50%;width:52%;height:46%;background:
+  repeating-linear-gradient(45deg,transparent 0 14px,rgba(74,44,32,.18) 14px 17px),
+  repeating-linear-gradient(-45deg,transparent 0 14px,rgba(74,44,32,.18) 14px 17px),var(--casquinha);
+  clip-path:polygon(0 0,100% 0,50% 100%)}
+.arte .etq{position:absolute;right:0;bottom:12%;background:var(--branco);border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 12px 28px rgba(74,44,32,.15);transform:rotate(3deg)}
+.arte .etq small{display:block;color:var(--cinza);font-weight:600;font-size:.8rem}
+
+.bloco{padding:80px 0}
+.olho{font:800 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--morango);margin:0 0 10px}
+.tit{font:800 clamp(1.9rem,4vw,2.7rem)/1.05 var(--display);margin:0 0 12px;color:var(--pistache-esc)}
+.intro{max-width:58ch;color:var(--cinza);margin:0 0 32px}
+
+.sabores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sabor{background:var(--branco);border-radius:22px;padding:22px 20px 24px;box-shadow:0 10px 30px rgba(74,44,32,.07)}
+.sabor .pinta{width:64px;height:64px;border-radius:50%;margin-bottom:14px;box-shadow:inset -8px -10px 0 rgba(0,0,0,.08)}
+.sabor b{display:block;font:800 1.25rem/1.15 var(--display)}
+.sabor span{color:var(--cinza);font-size:.93rem}
+.obs{font-size:.88rem;color:var(--cinza);margin:20px 0 0}
+
+.doces{background:var(--pistache);color:var(--creme)}
+.doces .tit{color:var(--branco)}.doces .olho{color:var(--manga)}.doces .intro{color:#E3EED3}
+.lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
+.lista li{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.25);border-radius:18px;padding:20px}
+.lista b{display:block;font:800 1.2rem/1.2 var(--display);color:var(--branco)}
+.lista span{font-size:.93rem;color:#E3EED3}
+
+.casa .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--branco);border-radius:22px;padding:26px;border-top:6px solid var(--manga)}
+.card:nth-child(2){border-color:var(--morango)}.card:nth-child(3){border-color:var(--pistache)}
+.card b{display:block;font:800 1.3rem/1.2 var(--display);color:var(--pistache-esc);margin-bottom:6px}
+.card p{margin:0;color:var(--cinza)}
+
+.eventos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.passos{list-style:none;margin:0;padding:0;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:14px;margin-bottom:18px}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--morango);color:var(--branco);font:800 1.2rem/1 var(--display)}
+.passos b{display:block;font:800 1.1rem/1.3 var(--display)}
+.passos span{color:var(--cinza);font-size:.95rem}
+.form{background:var(--branco);border-radius:22px;padding:28px;box-shadow:0 14px 40px rgba(62,107,58,.14);border-top:6px solid var(--pistache)}
+.form label{display:block;font-weight:800;font-size:.9rem;margin:0 0 6px;color:var(--pistache-esc)}
+.form .campo{margin-bottom:16px}
+.form select,.form input,.form textarea{width:100%;font:inherit;border:2px solid #E6DAC6;border-radius:12px;padding:11px 13px;background:var(--creme);color:var(--choco)}
+.form select:focus,.form input:focus,.form textarea:focus{border-color:var(--pistache);outline:none}
+.form .duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .btn{width:100%;margin-top:6px}
+
+.local{background:#F5EBD9}
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.horario{width:100%;border-collapse:collapse;margin:6px 0 24px}
+.horario td{padding:9px 0;border-bottom:1px solid #E1D1B5}
+.horario td:last-child{text-align:right;font-weight:800}
+.horario tr.hoje td{color:var(--pistache);font-weight:800}
+.mapa{border-radius:22px;overflow:hidden;min-height:340px;box-shadow:0 14px 40px rgba(0,0,0,.1)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+footer{background:var(--pistache-esc);color:var(--creme);padding:28px 0 32px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+footer .logo b{color:var(--branco)}
+footer a{text-decoration:none}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+@media (max-width:860px){
+  .menu{display:none}
+  .hero .wrap,.eventos .wrap,.local .wrap,.casa .wrap{grid-template-columns:1fr}
+  .sabores{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lista{grid-template-columns:1fr}
+  .bloco{padding:60px 0}
+  .barra{display:flex}
+  body{padding-bottom:84px}
+  .arte{max-width:300px}
+}
+@media (max-width:420px){ .topo .btn{display:none} .form .duas{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+</style>
+</head>
+<body id="topo">
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Dezato Gelato poderia ficar. Informações do Google e de avaliações públicas; as fotos do Instagram, os sabores do dia e os preços entram na versão final.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#topo"><span class="selo" aria-hidden="true">D</span><span><b>Dezato Gelato</b><small>Gelato artesanal · Santana</small></span></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#sabores">Sabores</a><a href="#doces">Doces</a><a href="#eventos">Eventos</a><a href="#local">Horário</a>
+  </nav>
+  <a class="btn btn-verde" href="#" data-whats>WhatsApp</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="status" id="status"><i></i><span>Confira o horário de hoje</span></span>
+    <h1>Gelato artesanal na <em>Augusto Tolle</em></h1>
+    <p class="sub">Gelato feito na casa, bolos e doces para acompanhar e uma varanda com guarda-sol onde o seu pet também é bem-vindo.</p>
+    <div class="acoes">
+      <a class="btn btn-verde" href="#sabores">Ver os sabores</a>
+      <a class="btn btn-linha" href="https://www.rappi.com.br/restaurantes/900576434-dezato-gelato-artesanal" target="_blank" rel="noopener">Pedir no Rappi</a>
+    </div>
+    <div class="nota"><b>4,8</b><span>de 5 no Google<br>em mais de 500 avaliações</span></div>
+  </div>
+  <div class="arte" aria-hidden="true">
+    <span class="bola b2"></span><span class="bola b3"></span><span class="bola b1"></span><span class="cone"></span>
+    <div class="etq">Pet friendly<small>varanda com guarda-sol</small></div>
+  </div>
+</div></section>
+
+<section class="bloco" id="sabores"><div class="wrap">
+  <p class="olho">Na vitrine</p>
+  <h2 class="tit">Os sabores que o bairro comenta</h2>
+  <p class="intro">Alguns dos sabores que os clientes citam nas avaliações. Na versão final, a vitrine mostra o que tem hoje, com foto de cada sabor.</p>
+  <div class="sabores">
+    <div class="sabor"><div class="pinta" style="background:#A9C77A"></div><b>Pistache</b><span>Um dos mais lembrados por quem passa por lá.</span></div>
+    <div class="sabor"><div class="pinta" style="background:#F6B33D"></div><b>Manga com maracujá</b><span>Frutado e refrescante para os dias quentes.</span></div>
+    <div class="sabor"><div class="pinta" style="background:#E89A4F"></div><b>Bolo de cenoura</b><span>O sabor que aparece em dezenas de avaliações.</span></div>
+    <div class="sabor"><div class="pinta" style="background:#6B3B2A"></div><b>Chocolate belga</b><span>Para quem gosta de chocolate intenso.</span></div>
+  </div>
+  <p class="obs">Na casquinha, na casquinha crocante ou no copinho. Tamanhos e preços entram na versão final.</p>
+</div></section>
+
+<section class="bloco doces" id="doces"><div class="wrap">
+  <p class="olho">Confeitaria</p>
+  <h2 class="tit">Para acompanhar o gelato</h2>
+  <p class="intro">Além do sorvete, a vitrine tem doces de confeitaria que os clientes mencionam.</p>
+  <ul class="lista">
+    <li><b>Brownie</b><span>Puro ou com uma bola de gelato por cima.</span></li>
+    <li><b>Cookies</b><span>Para levar junto ou comer na varanda.</span></li>
+    <li><b>Torta de maçã</b><span>Uma opção de confeitaria para a tarde.</span></li>
+  </ul>
+</div></section>
+
+<section class="bloco casa"><div class="wrap">
+  <div class="card"><b>Feito na casa</b><p>Receitas próprias, sem corantes nem aromatizantes artificiais, segundo a página da Dezato no Casamentos.com.br.</p></div>
+  <div class="card"><b>Pet friendly</b><p>Varanda com guarda-sol para tomar o gelato com calma, acompanhado do seu pet.</p></div>
+  <div class="card"><b>Delivery</b><p>Pedidos pelo Rappi para quem quer o gelato em casa.</p></div>
+</div></section>
+
+<section class="bloco eventos" id="eventos"><div class="wrap">
+  <div>
+    <p class="olho">Casamentos e eventos</p>
+    <h2 class="tit">Carrinho de gelato na sua festa</h2>
+    <p class="intro">A Dezato leva o carrinho de gelato artesanal, com atendente, para casamentos e eventos: na saída da cerimônia, na pista ou como mimo no fim da festa.</p>
+    <ol class="passos">
+      <li><div><b>Conte sobre o evento</b><span>Data, local e número de convidados.</span></div></li>
+      <li><div><b>Receba a proposta</b><span>A casa sugere os sabores e manda o orçamento.</span></div></li>
+      <li><div><b>Reserve com antecedência</b><span>O ideal é falar com uns dois meses de antecedência.</span></div></li>
+    </ol>
+  </div>
+  <form class="form" id="form-evento">
+    <div class="campo">
+      <label for="f-tipo">Tipo de evento</label>
+      <select id="f-tipo" required><option>Casamento</option><option>Aniversário</option><option>Evento de empresa</option><option>Outro</option></select>
+    </div>
+    <div class="duas">
+      <div class="campo"><label for="f-data">Data</label><input id="f-data" type="date" required></div>
+      <div class="campo"><label for="f-conv">Convidados</label><input id="f-conv" type="number" min="1" placeholder="Ex.: 120"></div>
+    </div>
+    <div class="campo"><label for="f-local">Local da festa</label><input id="f-local" placeholder="Bairro ou espaço de eventos"></div>
+    <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" required></div>
+    <button class="btn btn-verde" type="submit">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Pedir orçamento pelo WhatsApp
+    </button>
+  </form>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div>
+    <p class="olho">Horário e endereço</p>
+    <h2 class="tit">Venha tomar um gelato</h2>
+    <p style="margin:0 0 18px">R. Augusto Tolle, 279 · Santana, São Paulo</p>
+    <table class="horario" aria-label="Horário de funcionamento"><tbody id="horario"></tbody></table>
+    <div class="acoes">
+      <a class="btn btn-verde" href="https://www.google.com/maps/dir//R.+Augusto+Tolle,+279+-+Santana,+S%C3%A3o+Paulo+-+SP,+02405-000" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-manga" href="tel:+5511936240252">Ligar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Dezato Gelato" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Augusto%20Tolle%2C%20279%20-%20Santana%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#topo"><span class="selo" aria-hidden="true">D</span><span><b>Dezato Gelato</b><small>Santana · São Paulo</small></span></a>
+  <span>R. Augusto Tolle, 279 · (11) 93624-0252</span>
+  <a href="https://www.instagram.com/dezatogelato/" target="_blank" rel="noopener">@dezatogelato</a>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-manga" href="#sabores">Sabores</a>
+  <a class="btn btn-verde" href="#eventos">Eventos</a>
+</div>
+
+<script>
+// WhatsApp: é o celular que aparece no Google. Confirmar com a casa que ele recebe WhatsApp antes de enviar a prévia.
+const WHATS = "5511936240252";
+// Horário do Google (minutos desde a meia-noite); null = fechado. 0 = domingo.
+const HORARIO = {0:[780,1200],1:null,2:[720,1140],3:[780,1200],4:[780,1200],5:[780,1200],6:[780,1260]};
+
+const fmt = m => { const h=Math.floor(m/60), r=m%60; return h+'h'+(r?String(r).padStart(2,'0'):''); };
+const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
+const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
+const st = document.getElementById('status');
+st.classList.toggle('fechado',!aberto);
+let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
+st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
+  : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
+const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
+  `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+
+const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
+document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Dezato! Vim pelo site.');a.target='_blank';a.rel='noopener';});
+const data=document.getElementById('f-data'); data.min=new Date(agora.getTime()+864e5).toISOString().slice(0,10);
+document.getElementById('form-evento').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const msg=`Olá, Dezato! Sou ${v('f-nome')} e quero um orçamento do carrinho de gelato:\n• Evento: ${v('f-tipo')}\n• Data: ${v('f-data').split('-').reverse().join('/')}`
+    +(v('f-conv')?`\n• Convidados: ${v('f-conv')}`:'')+(v('f-local')?`\n• Local: ${v('f-local')}`:'');
+  window.open(zap(msg),'_blank','noopener');
+});
+</script>
+</body>
+</html>

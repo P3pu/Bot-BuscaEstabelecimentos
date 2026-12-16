@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pérola dos Pães · Padaria na Vila Mariana</title>
+<meta name="description" content="Padaria na Rua Morgado de Mateus, 10, Vila Mariana. Aberta todos os dias das 6h às 22h: pães, café da manhã, buffet de almoço, doces e sopas no jantar.">
+<meta name="theme-color" content="#7A3E1D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;800&display=swap">
+<style>
+:root{
+  --casca:#7A3E1D; --casca-2:#9C5428; --miolo:#FFF6E8; --trigo:#E9B872; --trigo-claro:#F7DDB0; --perola:#FBF8F3; --tinta:#2B1A10; --cinza:#6F5E52;
+  --display:"Fraunces",Georgia,serif; --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--perola);color:var(--tinta);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--casca-2);outline-offset:3px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.topo{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.95);backdrop-filter:blur(6px);border-bottom:1px solid #EADBC6}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .gota{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#F3EEE6 40%,#D9D0C3 100%);box-shadow:0 2px 6px rgba(43,26,16,.25)}
+.logo b{font:800 1.3rem/1 var(--display);color:var(--casca)}
+.menu{display:flex;gap:24px;font-weight:700;font-size:.93rem}
+.menu a{text-decoration:none}.menu a:hover{color:var(--casca-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font:800 .98rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-casca{background:var(--casca);color:#fff}.btn-casca:hover{background:var(--casca-2)}
+.btn-linha{background:transparent;color:var(--casca);box-shadow:inset 0 0 0 2px var(--casca)}
+.topo .btn{padding:11px 16px;font-size:.9rem}
+
+.hero{background:linear-gradient(180deg,var(--miolo),var(--perola));overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:64px;padding-bottom:76px}
+.status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #EADBC6;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#2FA463;box-shadow:0 0 0 4px rgba(47,164,99,.2)}
+.status.fechado i{background:#D9534F;box-shadow:0 0 0 4px rgba(217,83,79,.2)}
+h1{font:800 clamp(2.6rem,6.4vw,4.4rem)/1.02 var(--display);color:var(--casca);margin:20px 0 16px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--tinta)}
+.sub{font-size:1.12rem;max-width:46ch;color:var(--cinza);margin:0 0 28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{display:flex;gap:28px;flex-wrap:wrap;margin-top:32px}
+.nota div b{display:block;font:800 2.1rem/1 var(--display);color:var(--casca)}
+.nota div span{font-size:.86rem;color:var(--cinza)}
+
+/* pão em CSS */
+.forno{justify-self:center;position:relative;width:320px;height:300px}
+.forno .tabua{position:absolute;left:10px;right:10px;bottom:20px;height:34px;border-radius:12px;background:linear-gradient(180deg,#C98C56,#A86C3B);box-shadow:0 18px 30px rgba(122,62,29,.25)}
+.forno .pao{position:absolute;left:40px;bottom:46px;width:240px;height:120px;border-radius:50% 50% 44% 44%/62% 62% 38% 38%;background:radial-gradient(ellipse at 40% 30%,#E2A35E,#B8682C 60%,#8E4A1C)}
+.forno .pao::before{content:"";position:absolute;top:34px;width:44px;height:10px;border-radius:6px;background:var(--trigo-claro);transform:rotate(-22deg);box-shadow:62px 0 0 var(--trigo-claro)}
+.forno .pao::before{left:50px}
+.forno .bisnaga{position:absolute;left:24px;bottom:150px;width:270px;height:54px;border-radius:40px;background:linear-gradient(180deg,#E8B373,#BF7A3C);transform:rotate(-8deg)}
+.forno .bisnaga::after{content:"";position:absolute;inset:16px 40px;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(247,221,176,.9) 26px 34px)}
+.forno .vapor{position:absolute;top:0;width:14px;height:70px;border-radius:10px;background:linear-gradient(180deg,transparent,rgba(122,62,29,.18));animation:sobe 3s ease-in-out infinite}
+.forno .vapor.v1{left:110px}.forno .vapor.v2{left:160px;animation-delay:1s}.forno .vapor.v3{left:210px;animation-delay:2s}
+@keyframes sobe{0%{opacity:0;transform:translateY(20px)}50%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+
+.bloco{padding:84px 0}
+.olho{font-weight:800;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--casca-2);margin:0 0 10px}
+.tit{font:800 clamp(2rem,4.4vw,2.9rem)/1.08 var(--display);color:var(--tinta);margin:0 0 14px}
+.intro{max-width:60ch;color:var(--cinza);margin:0 0 34px}
+
+.dia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.periodo{border-radius:18px;padding:26px 22px;background:#fff;border:1px solid #EADBC6;box-shadow:0 12px 30px rgba(122,62,29,.07);display:flex;flex-direction:column}
+.periodo .hora{display:inline-block;align-self:flex-start;font-weight:800;font-size:.8rem;letter-spacing:.06em;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.periodo b{display:block;font:800 1.35rem/1.15 var(--display);margin-bottom:10px}
+.periodo ul{margin:0;padding-left:18px;color:var(--cinza)}
+.periodo li{margin:3px 0}
+.manha .hora{background:#FFF1CF;color:#8A5A00}
+.almoco .hora{background:#FCE3D2;color:#9C4A1A}
+.tarde .hora{background:#F3E4F1;color:#7A3B6E}
+.noite .hora{background:#DFE6F5;color:#2F4C86}
+.periodo.agora{outline:3px solid var(--trigo);outline-offset:3px}
+.periodo .marca{display:none;margin-top:auto;padding-top:14px;font-weight:800;font-size:.85rem;color:var(--casca)}
+.periodo.agora .marca{display:block}
+
+.vitrine{background:var(--casca);color:#fff}
+.vitrine .olho{color:var(--trigo-claro)}
+.vitrine .tit{color:#fff}
+.vitrine .intro{color:#F2DCC7}
+.itens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px}
+.item svg{width:34px;height:34px;color:var(--trigo-claro);margin-bottom:10px}
+.item b{display:block;font:800 1.15rem/1.2 var(--display);margin-bottom:4px}
+.item span{font-size:.92rem;color:#F2DCC7}
+.obs{font-size:.88rem;color:#F2DCC7;margin:24px 0 0}
+
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.sempre{display:flex;align-items:center;gap:16px;background:var(--miolo);border:1px solid #EADBC6;border-radius:16px;padding:18px 20px;margin:0 0 22px}
+.sempre b{font:800 2rem/1 var(--display);color:var(--casca)}
+.sempre span{color:var(--cinza);font-weight:600}
+.info{list-style:none;margin:0 0 24px;padding:0}
+.info li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EADBC6}
+.info svg{width:20px;height:20px;color:var(--casca-2);flex:none;margin-top:3px}
+.mapa{border-radius:18px;overflow:hidden;min-height:360px;border:1px solid #EADBC6}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+
+footer{background:var(--tinta);color:#D8C8B8;padding:26px 0 30px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:16px 10px;box-shadow:0 8px 24px rgba(43,26,16,.3)}
+.barra .btn-linha{background:#fff}
+
+@media (max-width:960px){ .dia,.itens{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:860px){
+  .menu{display:none}
+  .hero .wrap,.local .wrap{grid-template-columns:1fr}
+  .forno{display:none}
+  .bloco{padding:64px 0}
+  .barra{display:flex}
+  body{padding-bottom:84px}
+}
+@media (max-width:560px){ .dia,.itens{grid-template-columns:1fr} }
+@media (max-width:420px){ .topo .btn{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body id="topo">
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Pérola dos Pães poderia ficar. Informações do Google e de avaliações públicas; as fotos e os preços entram na versão final.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#topo"><span class="gota" aria-hidden="true"></span><b>Pérola dos Pães</b></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#dia">O dia na padaria</a><a href="#vitrine">Vitrine</a><a href="#local">Onde fica</a>
+  </nav>
+  <a class="btn btn-casca" href="tel:+551155747776">Ligar</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="status" id="status"><i></i><span>Aberta todos os dias, das 6h às 22h</span></span>
+    <h1>Da primeira fornada <em>à sopa do jantar</em></h1>
+    <p class="sub">Padaria na Rua Morgado de Mateus, 10, na Vila Mariana. Pão quentinho e café de manhã, buffet no almoço, doces à tarde e sopas à noite.</p>
+    <div class="acoes">
+      <a class="btn btn-casca" href="#dia">O que tem agora</a>
+      <a class="btn btn-linha" href="https://www.google.com/maps/dir//R.+Morgado+de+Mateus,+10+-+Vila+Mariana,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Como chegar</a>
+    </div>
+    <div class="nota">
+      <div><b>6h–22h</b><span>todos os dias</span></div>
+      <div><b>1.700+</b><span>avaliações no Google</span></div>
+    </div>
+  </div>
+  <div class="forno" aria-hidden="true"><span class="vapor v1"></span><span class="vapor v2"></span><span class="vapor v3"></span><div class="bisnaga"></div><div class="pao"></div><div class="tabua"></div></div>
+</div></section>
+
+<section class="bloco" id="dia"><div class="wrap">
+  <p class="olho">O dia na padaria</p>
+  <h2 class="tit">Tem coisa boa a qualquer hora</h2>
+  <p class="intro">O que a Pérola serve ao longo do dia, segundo o perfil no Google e o que os clientes contam nas avaliações. O período de agora fica marcado. Os horários de cada período entram na versão final.</p>
+  <div class="dia">
+    <div class="periodo manha" data-de="360" data-ate="660">
+      <span class="hora">Manhã</span><b>Café da manhã</b>
+      <ul><li>Pães de vários tipos</li><li>Pão na chapa</li><li>Café e misto quente</li><li>Sucos naturais</li></ul>
+      <span class="marca">Servindo agora</span>
+    </div>
+    <div class="periodo almoco" data-de="660" data-ate="900">
+      <span class="hora">Almoço</span><b>Buffet e pratos executivos</b>
+      <ul><li>Buffet de almoço por quilo</li><li>Pratos executivos</li></ul>
+      <span class="marca">Servindo agora</span>
+    </div>
+    <div class="periodo tarde" data-de="900" data-ate="1080">
+      <span class="hora">Tarde</span><b>Lanche da tarde</b>
+      <ul><li>Doces e tortas</li><li>Bolo de milho</li><li>Salgados como coxinha e kibe</li><li>Lanches</li></ul>
+      <span class="marca">Servindo agora</span>
+    </div>
+    <div class="periodo noite" data-de="1080" data-ate="1320">
+      <span class="hora">Noite</span><b>Jantar</b>
+      <ul><li>Sopas no jantar</li><li>Lanches</li></ul>
+      <span class="marca">Servindo agora</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="bloco vitrine" id="vitrine"><div class="wrap">
+  <p class="olho">Vitrine</p>
+  <h2 class="tit">O que os clientes mais citam</h2>
+  <p class="intro">Itens que aparecem nas avaliações públicas. Na versão final, cada um ganha foto e preço.</p>
+  <div class="itens">
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13c0-4 3.6-7 8-7s8 3 8 7v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M9 9.5l1.5 2M13 9l1.5 2"/></svg>
+      <b>Pães</b><span>Vários tipos, da fornada do dia.</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg>
+      <b>Salgados</b><span>Coxinha, kibe e outros para o lanche.</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 18v-6h14v6M8 12V9M12 12V7M16 12V9"/></svg>
+      <b>Doces e tortas</b><span>Para a sobremesa ou para o café da tarde.</span>
+    </div>
+    <div class="item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h12v6a6 6 0 0 1-12 0Z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M9 3v2M13 3v2"/></svg>
+      <b>Café e sucos</b><span>Café, pão na chapa e sucos naturais.</span>
+    </div>
+  </div>
+  <p class="obs">Quer saber o que saiu do forno hoje? Ligue para a padaria.</p>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div>
+    <p class="olho">Onde fica</p>
+    <h2 class="tit">R. Morgado de Mateus, 10</h2>
+    <div class="sempre"><b>6h–22h</b><span>Aberta todos os dias da semana, inclusive sábado e domingo.</span></div>
+    <ul class="info">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Vila Mariana, São Paulo</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>(11) 5574-7776</span></li>
+    </ul>
+    <div class="acoes">
+      <a class="btn btn-casca" href="https://www.google.com/maps/dir//R.+Morgado+de+Mateus,+10+-+Vila+Mariana,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-linha" href="tel:+551155747776">Ligar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Pérola dos Pães" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Morgado%20de%20Mateus%2C%2010%20-%20Vila%20Mariana%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Pérola dos Pães · R. Morgado de Mateus, 10 · Vila Mariana</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-linha" href="https://www.google.com/maps/dir//R.+Morgado+de+Mateus,+10+-+Vila+Mariana,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Rota</a>
+  <a class="btn btn-casca" href="tel:+551155747776">Ligar</a>
+</div>
+
+<script>
+// Horário do Google: todos os dias, 6h às 22h (minutos desde a meia-noite).
+// O telefone é fixo, então a prévia usa "Ligar" e não WhatsApp. Confirmar se a padaria tem WhatsApp.
+const ABRE = 360, FECHA = 1320;
+const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const min = agora.getHours()*60+agora.getMinutes();
+const aberto = min>=ABRE && min<FECHA;
+const st = document.getElementById('status');
+st.classList.toggle('fechado',!aberto);
+st.querySelector('span').textContent = aberto ? 'Aberta agora · até 22h' : (min<ABRE ? 'Fechada agora · abre hoje às 6h' : 'Fechada agora · abre amanhã às 6h');
+// Marca o período do dia que está sendo servido agora (faixas aproximadas, a confirmar com a padaria).
+document.querySelectorAll('.periodo').forEach(p=>{
+  if(aberto && min>=+p.dataset.de && min<+p.dataset.ate) p.classList.add('agora');
+});
+</script>
+</body>
+</html>

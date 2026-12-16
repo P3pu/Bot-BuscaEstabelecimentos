@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Barbearia 14 de Novembro · Butantã</title>
+<meta name="description" content="Barbearia na Rua Alvarenga, 1041, no Butantã, perto da estação. Corte, barba e corte infantil.">
+<meta name="theme-color" content="#1B1714">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@400;600;700&display=swap">
+<style>
+:root{
+  --carvao:#1B1714; --madeira:#5A3A22; --madeira-2:#7A4F2C; --ambar:#D98E32; --ambar-claro:#F0B464; --couro:#3A2A20; --creme:#F3EADF; --cinza:#A39A90;
+  --display:"Bebas Neue",Impact,sans-serif; --serif:"Source Serif 4",Georgia,serif; --body:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--carvao);color:var(--creme);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.topo{position:sticky;top:0;z-index:20;background:rgba(27,23,20,.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(217,142,50,.3)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .data{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ambar);border-radius:50%;font:1.35rem/1 var(--display);color:var(--ambar)}
+.logo b{font:1.5rem/1 var(--display);letter-spacing:.08em}
+.menu{display:flex;gap:26px;font-weight:600;font-size:.92rem}
+.menu a{text-decoration:none}.menu a:hover{color:var(--ambar)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:14px 22px;font:1.15rem/1 var(--display);letter-spacing:.1em;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ambar{background:var(--ambar);color:var(--carvao)}.btn-ambar:hover{background:var(--ambar-claro)}
+.btn-linha{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 2px rgba(243,234,223,.45)}
+.topo .btn{padding:11px 16px;font-size:1rem}
+
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(ellipse at 15% 10%,rgba(217,142,50,.16),transparent 50%),
+  linear-gradient(180deg,var(--carvao) 0%,#231C17 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:72px;padding-bottom:0}
+.status{display:inline-flex;align-items:center;gap:8px;background:rgba(243,234,223,.08);border:1px solid rgba(243,234,223,.18);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#3FB06E;box-shadow:0 0 0 4px rgba(63,176,110,.2)}
+.status.fechado i{background:#D9534F;box-shadow:0 0 0 4px rgba(217,83,79,.2)}
+h1{font:clamp(3.2rem,8vw,5.8rem)/.92 var(--display);letter-spacing:.02em;margin:22px 0 16px}
+h1 span{color:var(--ambar)}
+.sub{font:400 1.15rem/1.55 var(--serif);max-width:44ch;color:#D9CFC4;margin:0 0 28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{display:flex;gap:28px;flex-wrap:wrap;margin:34px 0 72px}
+.nota div b{display:block;font:2.6rem/1 var(--display);color:var(--ambar)}
+.nota div span{font-size:.86rem;color:var(--cinza)}
+
+/* cadeira de barbeiro em CSS */
+.cadeira{justify-self:center;align-self:end;position:relative;width:240px;height:330px}
+.cadeira .encosto{position:absolute;left:46px;top:0;width:148px;height:170px;border-radius:26px 26px 10px 10px;background:linear-gradient(160deg,#4A3326,var(--couro));box-shadow:inset 0 0 0 6px rgba(0,0,0,.18)}
+.cadeira .encosto::before{content:"";position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:70px;height:46px;border-radius:20px 20px 8px 8px;background:var(--couro)}
+.cadeira .encosto::after{content:"";position:absolute;inset:22px 26px;border-radius:14px;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(0,0,0,.18) 18px 20px)}
+.cadeira .assento{position:absolute;left:28px;top:166px;width:184px;height:46px;border-radius:14px;background:linear-gradient(180deg,#4A3326,#2E2119)}
+.cadeira .braco{position:absolute;top:140px;width:26px;height:16px;border-radius:8px;background:#C9CDD2}
+.cadeira .braco.e{left:20px}.cadeira .braco.d{right:20px}
+.cadeira .coluna{position:absolute;left:50%;top:212px;transform:translateX(-50%);width:34px;height:80px;background:linear-gradient(90deg,#8E949B,#E1E4E8 45%,#8E949B)}
+.cadeira .base{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:190px;height:38px;border-radius:50%;background:radial-gradient(ellipse,#C9CDD2,#7F858C)}
+.piso{height:56px;background:repeating-linear-gradient(90deg,var(--madeira) 0 120px,var(--madeira-2) 120px 122px,#664127 122px 240px,var(--madeira-2) 240px 242px);box-shadow:inset 0 10px 20px rgba(0,0,0,.4)}
+
+.bloco{padding:84px 0}
+.olho{font:1rem/1 var(--display);letter-spacing:.22em;color:var(--ambar);margin:0 0 10px}
+.tit{font:clamp(2.4rem,5vw,3.4rem)/1 var(--display);letter-spacing:.02em;margin:0 0 14px}
+.intro{font-family:var(--serif);font-size:1.08rem;max-width:58ch;color:#CFC5BA;margin:0 0 34px}
+
+.servicos{background:var(--creme);color:var(--carvao)}
+.servicos .intro{color:#5E5247}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lista li{background:#fff;border-radius:10px;padding:26px;border-top:5px solid var(--madeira-2);box-shadow:0 10px 28px rgba(27,23,20,.08)}
+.lista b{display:block;font:1.8rem/1 var(--display);letter-spacing:.04em;margin-bottom:8px}
+.lista span{color:#5E5247;font-size:.95rem}
+.lista em{display:block;font-style:normal;font:1rem/1 var(--display);letter-spacing:.14em;color:var(--madeira-2);margin-top:14px}
+.lista li.destaque{border-top-color:var(--ambar);background:#FFF8EE}
+
+.casa .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.casa .card{border:1px solid rgba(243,234,223,.12);border-radius:12px;padding:26px;background:rgba(243,234,223,.03)}
+.casa .card svg{width:34px;height:34px;color:var(--ambar);margin-bottom:12px}
+.casa .card b{display:block;font:1.6rem/1.05 var(--display);letter-spacing:.03em;margin-bottom:8px}
+.casa .card p{margin:0;color:#CFC5BA}
+
+.familia{background:linear-gradient(135deg,var(--madeira),#3E2817);padding:76px 0}
+.familia .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:36px;align-items:center}
+.familia p{font-family:var(--serif);font-size:1.1rem;color:#EADFD3;margin:0 0 24px;max-width:52ch}
+.familia .selo{justify-self:center;width:200px;height:200px;border-radius:50%;border:3px dashed var(--ambar-claro);display:grid;place-items:center;text-align:center;font:1.7rem/1.05 var(--display);letter-spacing:.04em;color:var(--ambar-claro);transform:rotate(-8deg)}
+
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.info{list-style:none;margin:0 0 22px;padding:0}
+.info li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(243,234,223,.1)}
+.info svg{width:20px;height:20px;color:var(--ambar);flex:none;margin-top:3px}
+.horario{width:100%;border-collapse:collapse;margin:0 0 26px;font-size:.95rem}
+.horario td{padding:8px 0;border-bottom:1px dashed rgba(243,234,223,.15)}
+.horario td:last-child{text-align:right;font-weight:600}
+.horario tr.hoje td{color:var(--ambar-claro);font-weight:700}
+.mapa{border-radius:12px;overflow:hidden;min-height:360px;border:1px solid rgba(217,142,50,.3)}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block;filter:sepia(.25) grayscale(.2)}
+
+footer{border-top:1px solid rgba(217,142,50,.3);padding:26px 0 30px;font-size:.88rem;color:var(--cinza)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:16px 10px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+
+@media (max-width:860px){
+  .menu{display:none}
+  .hero .wrap,.local .wrap,.familia .wrap{grid-template-columns:1fr}
+  .cadeira,.familia .selo{display:none}
+  .lista,.casa .grade{grid-template-columns:1fr}
+  .bloco{padding:64px 0}
+  .barra{display:flex}
+  body{padding-bottom:84px}
+}
+@media (max-width:420px){ .topo .btn{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body id="topo">
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Barbearia 14 de Novembro poderia ficar. Informações do Google e de avaliações públicas; as fotos da casa e os preços entram na versão final.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#topo"><span class="data">14</span><b>Barbearia 14 de Novembro</b></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a><a href="#casa">A casa</a><a href="#local">Horário e local</a>
+  </nav>
+  <a class="btn btn-ambar" href="#" data-whats>Marcar horário</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="status" id="status"><i></i><span>Confira o horário de hoje</span></span>
+    <h1>Barbearia do <span>Butantã</span></h1>
+    <p class="sub">Na Rua Alvarenga, 1041, pertinho da estação Butantã. Corte e barba para você, e corte para os pequenos também.</p>
+    <div class="acoes">
+      <a class="btn btn-ambar" href="#" data-whats>Marcar no WhatsApp</a>
+      <a class="btn btn-linha" href="#local">Ver horários</a>
+    </div>
+    <div class="nota">
+      <div><b>4,9</b><span>de 5 no Google</span></div>
+      <div><b>160+</b><span>avaliações de clientes</span></div>
+    </div>
+  </div>
+  <div class="cadeira" aria-hidden="true"><div class="encosto"></div><div class="braco e"></div><div class="braco d"></div><div class="assento"></div><div class="coluna"></div><div class="base"></div></div>
+</div><div class="piso" aria-hidden="true"></div></section>
+
+<section class="bloco servicos" id="servicos"><div class="wrap">
+  <p class="olho">Serviços</p>
+  <h2 class="tit">Do pai ao filho</h2>
+  <p class="intro">Os serviços que aparecem nas avaliações dos clientes. Na versão final, cada um ganha preço, duração e fotos de cortes feitos na casa.</p>
+  <ul class="lista">
+    <li><b>Corte</b><span>Feito com calma, do jeito que você pede.</span><em>Preço na versão final</em></li>
+    <li><b>Barba</b><span>Barba feita e alinhada.</span><em>Preço na versão final</em></li>
+    <li class="destaque"><b>Corte infantil</b><span>Os clientes contam que a casa corta o cabelo das crianças desde bebês.</span><em>Preço na versão final</em></li>
+  </ul>
+</div></section>
+
+<section class="bloco casa" id="casa"><div class="wrap">
+  <p class="olho">A casa</p>
+  <h2 class="tit">O que os clientes elogiam</h2>
+  <p class="intro">Resumo do que aparece nas avaliações públicas no Google.</p>
+  <div class="grade">
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>
+      <b>Profissionais atenciosos</b><p>Atendimento cuidadoso, que faz o cliente voltar.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-6h6v6"/></svg>
+      <b>Ambiente agradável</b><p>Espaço organizado e confortável para esperar a sua vez.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M8 21l2-4M16 21l-2-4M5 11h14"/></svg>
+      <b>Perto do metrô</b><p>A poucos passos da estação Butantã, na Rua Alvarenga.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="familia"><div class="wrap">
+  <div>
+    <p class="olho">Para a família</p>
+    <h2 class="tit">O primeiro corte do seu filho pode ser aqui</h2>
+    <p>Pelos relatos dos clientes, a barbearia atende crianças desde bebês, com paciência. Chame no WhatsApp e combine o melhor horário.</p>
+    <a class="btn btn-ambar" href="#" data-whats-kids>Combinar corte infantil</a>
+  </div>
+  <div class="selo" aria-hidden="true">Corte<br>infantil<br>desde<br>bebê</div>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div>
+    <p class="olho">Horário e local</p>
+    <h2 class="tit">R. Alvarenga, 1041</h2>
+    <table class="horario" aria-label="Horário de funcionamento"><tbody id="horario"></tbody></table>
+    <ul class="info">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Butantã, São Paulo · perto da estação Butantã</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>(11) 94328-5658</span></li>
+    </ul>
+    <div class="acoes">
+      <a class="btn btn-ambar" href="https://www.google.com/maps/dir//R.+Alvarenga,+1041+-+Butant%C3%A3,+S%C3%A3o+Paulo+-+SP" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-linha" href="tel:+5511943285658">Ligar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Barbearia 14 de Novembro" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Alvarenga%2C%201041%20-%20Butant%C3%A3%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Barbearia 14 de Novembro · R. Alvarenga, 1041 · Butantã</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-linha" href="tel:+5511943285658">Ligar</a>
+  <a class="btn btn-ambar" href="#" data-whats>WhatsApp</a>
+</div>
+
+<script>
+// WhatsApp: é o celular que aparece no Google. Confirmar com a barbearia que ele recebe WhatsApp antes de enviar a prévia.
+const WHATS = "5511943285658";
+// Horário do Google (minutos desde a meia-noite); null = fechado. 0 = domingo.
+const HORARIO = {0:null,1:[480,1200],2:[480,1200],3:[480,1200],4:[480,1200],5:[480,1200],6:[480,900]};
+
+const fmt = m => { const h=Math.floor(m/60), r=m%60; return h+'h'+(r?String(r).padStart(2,'0'):''); };
+const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
+const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
+const st = document.getElementById('status');
+st.classList.toggle('fechado',!aberto);
+let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
+st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
+  : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
+const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
+  `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+
+const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
+document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Barbearia 14 de Novembro! Vim pelo site e quero marcar um horário.');a.target='_blank';a.rel='noopener';});
+document.querySelectorAll('[data-whats-kids]').forEach(a=>{a.href=zap('Olá, Barbearia 14 de Novembro! Vim pelo site e quero combinar um corte infantil.');a.target='_blank';a.rel='noopener';});
+</script>
+</body>
+</html>

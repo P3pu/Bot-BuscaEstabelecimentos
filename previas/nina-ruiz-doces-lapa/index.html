@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nina Ruiz Doces · Confeitaria na Lapa</title>
+<meta name="description" content="Confeitaria na Rua Nossa Senhora da Lapa. Bolos, brigadeiros, brownies, tortas, bolo no pote, salgados e café. Segunda a sexta das 8h às 18h e sábado das 9h às 14h.">
+<meta name="theme-color" content="#2E2B2C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,600&family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{
+  --grafite:#2E2B2C; --grafite-2:#46403F; --rosa:#F2C4CE; --rosa-esc:#C9667C; --creme:#FFF9F5; --leite:#F7EDE6;
+  --cinza:#6D6563; --branco:#fff;
+  --script:"Dancing Script",cursive; --display:"Playfair Display",Georgia,serif; --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--grafite);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--rosa-esc);outline-offset:3px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.topo{position:sticky;top:0;z-index:20;background:var(--grafite);color:var(--branco)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo b{font:700 1.9rem/1 var(--script)}
+.logo small{font:900 .66rem/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--rosa)}
+.menu{display:flex;gap:26px;font-weight:700;font-size:.93rem}
+.menu a{text-decoration:none}.menu a:hover{color:var(--rosa)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font:900 .98rem/1 var(--body);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-rosa{background:var(--rosa);color:var(--grafite)}
+.btn-escuro{background:var(--grafite);color:var(--branco)}
+.btn-linha{background:transparent;color:var(--grafite);box-shadow:inset 0 0 0 2px var(--grafite)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:10px 16px;font-size:.88rem}
+
+/* toldo listrado como a fachada */
+.toldo{height:26px;background:repeating-linear-gradient(90deg,var(--grafite) 0 34px,var(--grafite-2) 34px 68px);
+  -webkit-mask:radial-gradient(17px at 17px 0,#000 98%,#0000) 0 0/34px 100%;mask:radial-gradient(17px at 17px 0,#000 98%,#0000) 0 0/34px 100%}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;padding-top:44px;padding-bottom:76px}
+.status{display:inline-flex;align-items:center;gap:8px;background:var(--leite);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.88rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#2FA463;box-shadow:0 0 0 4px rgba(47,164,99,.2)}
+.status.fechado i{background:#D9534F;box-shadow:0 0 0 4px rgba(217,83,79,.2)}
+h1{font:700 clamp(2.3rem,5.4vw,3.7rem)/1.08 var(--display);margin:20px 0 14px}
+h1 em{font:700 1.15em/1 var(--script);color:var(--rosa-esc)}
+.sub{font-size:1.1rem;max-width:44ch;color:var(--cinza);margin:0 0 26px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{margin-top:24px;font-weight:700;color:var(--cinza)}
+.nota b{color:var(--grafite);font:700 1.6rem/1 var(--display);margin-right:6px}
+
+/* vitrine desenhada */
+.placa{position:relative;background:var(--grafite);color:var(--branco);border-radius:28px;padding:48px 32px 40px;text-align:center;overflow:hidden}
+.placa::before{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(255,255,255,.3);border-radius:20px}
+.placa .nome{font:700 clamp(3rem,7vw,4.4rem)/1 var(--script)}
+.placa .tipo{display:block;font:900 .8rem/1 var(--body);letter-spacing:.4em;text-transform:uppercase;color:var(--rosa);margin-top:6px}
+.placa ul{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.placa li{background:rgba(255,255,255,.1);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem}
+.placa svg{width:56px;height:56px;color:var(--rosa);margin:0 auto 10px;display:block}
+
+.bloco{padding:80px 0}
+.olho{font:900 .76rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--rosa-esc);margin:0 0 10px}
+.tit{font:700 clamp(1.9rem,4vw,2.6rem)/1.12 var(--display);margin:0 0 12px}
+.tit em{font:700 1.15em/1 var(--script);color:var(--rosa-esc)}
+.intro{max-width:58ch;color:var(--cinza);margin:0 0 32px}
+
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.item{background:var(--branco);border-radius:22px;padding:24px;border:1.5px solid #EFE2DA;position:relative}
+.item .num{position:absolute;right:20px;top:16px;font:700 2.4rem/1 var(--script);color:var(--rosa)}
+.item b{display:block;font:700 1.25rem/1.25 var(--display);margin-bottom:6px;padding-right:40px}
+.item span{color:var(--cinza);font-size:.95rem}
+.item.destaque{background:var(--rosa);border-color:var(--rosa)}
+.item.destaque .num{color:var(--branco)}
+.item.destaque span{color:var(--grafite-2)}
+.tag{display:inline-block;font:900 .66rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--grafite);color:var(--branco);border-radius:6px;padding:5px 7px;margin-bottom:10px}
+.obs{font-size:.88rem;color:var(--cinza);margin:20px 0 0}
+
+.cafe{background:var(--leite)}
+.cafe .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.cafe ul{list-style:none;margin:0;padding:0}
+.cafe li{padding:15px 0;border-bottom:1.5px dashed #DCC9BE}
+.cafe li b{font:700 1.12rem/1.3 var(--display)}
+.cafe li span{display:block;color:var(--cinza);font-size:.94rem}
+
+.pedido .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.form{background:var(--branco);border-radius:22px;padding:28px;box-shadow:0 14px 40px rgba(46,43,44,.1);border-top:6px solid var(--rosa)}
+.form label{display:block;font-weight:900;font-size:.88rem;margin:0 0 6px}
+.form .campo{margin-bottom:16px}
+.form select,.form input,.form textarea{width:100%;font:inherit;border:2px solid #EADCD3;border-radius:12px;padding:11px 13px;background:var(--creme);color:var(--grafite)}
+.form select:focus,.form input:focus,.form textarea:focus{border-color:var(--rosa-esc);outline:none}
+.form .btn{width:100%;margin-top:6px}
+.dicas{list-style:none;margin:0;padding:0}
+.dicas li{display:grid;grid-template-columns:40px 1fr;gap:14px;margin-bottom:18px;align-items:start}
+.dicas i{width:40px;height:40px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font:700 1.3rem/1 var(--script);font-style:normal}
+.dicas b{display:block;font:700 1.06rem/1.3 var(--display)}
+.dicas span{color:var(--cinza);font-size:.94rem}
+
+.local{background:var(--grafite);color:var(--branco)}
+.local .tit{color:var(--branco)}.local .olho{color:var(--rosa)}
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.horario{width:100%;border-collapse:collapse;margin:6px 0 24px}
+.horario td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.horario td:last-child{text-align:right;font-weight:900}
+.horario tr.hoje td{color:var(--rosa)}
+.mapa{border-radius:22px;overflow:hidden;min-height:340px}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.local .btn-linha{color:var(--branco);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+
+footer{background:#1F1C1D;color:#D9CFCB;padding:26px 0 30px;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+footer .logo b{color:var(--branco);font-size:1.6rem}
+footer a{text-decoration:none}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:15px 10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+@media (max-width:860px){
+  .menu{display:none}
+  .hero .wrap,.cafe .wrap,.pedido .wrap,.local .wrap{grid-template-columns:1fr}
+  .grade{grid-template-columns:1fr}
+  .bloco{padding:60px 0}
+  .barra{display:flex}
+  body{padding-bottom:84px}
+}
+@media (max-width:420px){ .topo .btn{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+</style>
+</head>
+<body id="topo">
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Nina Ruiz Doces poderia ficar. Informações do Google e de avaliações públicas; as fotos do Instagram, o cardápio completo e os preços entram na versão final.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#topo"><b>Nina Ruiz</b><small>Doces</small></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#doces">Doces</a><a href="#cafe">Café e salgados</a><a href="#pedido">Pedidos</a><a href="#local">Horário</a>
+  </nav>
+  <a class="btn btn-rosa" href="#" data-whats>WhatsApp</a>
+</div></header>
+<div class="toldo" aria-hidden="true"></div>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="status" id="status"><i></i><span>Confira o horário de hoje</span></span>
+    <h1>A confeitaria da <em>Lapa</em> para adoçar o dia</h1>
+    <p class="sub">Bolos, brigadeiros, brownies e tortas feitos para levar ou comer ali mesmo, com um café e um salgado quentinho.</p>
+    <div class="acoes">
+      <a class="btn btn-escuro" href="#doces">Ver os doces</a>
+      <a class="btn btn-linha" href="#pedido">Fazer um pedido</a>
+    </div>
+    <p class="nota"><b>4,9</b>de 5 no Google, em mais de 160 avaliações</p>
+  </div>
+  <div class="placa">
+    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6c-8 10-12 22-6 30 4 5 12 5 16 0 6-8 2-20-6-30"/><path d="M28 36 22 58M36 36l6 22M32 36v22"/></svg>
+    <div class="nome">Nina Ruiz</div>
+    <span class="tipo">Doces</span>
+    <ul aria-label="Na vitrine">
+      <li>Bolos</li><li>Brigadeiros</li><li>Brownies</li><li>Tortas</li><li>Bolo no pote</li><li>Alfajor</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="bloco" id="doces"><div class="wrap">
+  <p class="olho">Na vitrine</p>
+  <h2 class="tit">Os doces que fazem a <em>fama</em></h2>
+  <p class="intro">Os doces que os clientes mais citam nas avaliações. Na versão final, cada um ganha foto e preço.</p>
+  <div class="grade">
+    <div class="item destaque"><span class="tag">Queridinho</span><span class="num">1</span><b>Brownie recheado com brigadeiro</b><span>O doce mais lembrado por quem passa pela loja.</span></div>
+    <div class="item"><span class="num">2</span><b>Bolos</b><span>Para a fatia do café da tarde ou para levar inteiro.</span></div>
+    <div class="item"><span class="num">3</span><b>Brigadeiros</b><span>Para presentear ou para comer um atrás do outro.</span></div>
+    <div class="item"><span class="num">4</span><b>Tortas</b><span>Na vitrine, por fatia.</span></div>
+    <div class="item"><span class="num">5</span><b>Bolo no pote</b><span>Prático para levar e comer onde quiser.</span></div>
+    <div class="item"><span class="num">6</span><b>Alfajor</b><span>Um dos preferidos de quem já provou de tudo.</span></div>
+  </div>
+  <p class="obs">Sabores do dia, tamanhos e preços entram na versão final.</p>
+</div></section>
+
+<section class="bloco cafe" id="cafe"><div class="wrap">
+  <div>
+    <p class="olho">Café e salgados</p>
+    <h2 class="tit">Uma pausa <em>gostosa</em> na Lapa</h2>
+    <p class="intro" style="margin:0">Lugar charmoso para um lanche rápido, um café com doce ou uma parada no meio da tarde.</p>
+  </div>
+  <ul>
+    <li><b>Coxinha</b><span>Salgado do dia, quentinho no balcão.</span></li>
+    <li><b>Pão de batata</b><span>Recheado e macio.</span></li>
+    <li><b>Misto</b><span>Para um lanche rápido.</span></li>
+    <li><b>Café</b><span>Para acompanhar o doce.</span></li>
+  </ul>
+</div></section>
+
+<section class="bloco pedido" id="pedido"><div class="wrap">
+  <div>
+    <p class="olho">Pedidos</p>
+    <h2 class="tit">Separe seus doces <em>antes de sair</em></h2>
+    <p class="intro">Escolha o que quer e a mensagem chega pronta no WhatsApp da loja.</p>
+    <ul class="dicas">
+      <li><i>1</i><div><b>Diga o que quer</b><span>Doces, bolo ou salgados.</span></div></li>
+      <li><i>2</i><div><b>Escolha o dia</b><span>A loja confirma o que tem e o valor.</span></div></li>
+      <li><i>3</i><div><b>Retire na loja</b><span>Na Rua Nossa Senhora da Lapa, 709.</span></div></li>
+    </ul>
+  </div>
+  <form class="form" id="form-pedido">
+    <div class="campo"><label for="f-item">O que você quer?</label>
+      <select id="f-item" required><option>Doces variados</option><option>Brownie recheado</option><option>Brigadeiros</option><option>Bolo</option><option>Torta</option><option>Salgados</option></select></div>
+    <div class="campo"><label for="f-data">Para quando?</label><input id="f-data" type="date" required></div>
+    <div class="campo"><label for="f-obs">Detalhes</label><textarea id="f-obs" rows="3" placeholder="Quantidade, sabor, horário de retirada…"></textarea></div>
+    <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" required></div>
+    <button class="btn btn-escuro" type="submit">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Enviar pelo WhatsApp
+    </button>
+  </form>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div>
+    <p class="olho">Horário e endereço</p>
+    <h2 class="tit">Passe na <em>loja</em></h2>
+    <p style="margin:0 0 18px">R. Nossa Sra. da Lapa, 709 · Lapa, São Paulo</p>
+    <table class="horario" aria-label="Horário de funcionamento"><tbody id="horario"></tbody></table>
+    <div class="acoes">
+      <a class="btn btn-rosa" href="https://www.google.com/maps/dir//R.+Nossa+Sra.+da+Lapa,+709+-+Lapa,+S%C3%A3o+Paulo+-+SP,+05072-000" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-linha" href="tel:+5511934102638">Ligar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Nina Ruiz Doces" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Nossa%20Sra.%20da%20Lapa%2C%20709%20-%20Lapa%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#topo"><b>Nina Ruiz</b><small>Doces</small></a>
+  <span>R. Nossa Sra. da Lapa, 709 · (11) 93410-2638</span>
+  <a href="https://www.instagram.com/ninaruizdoces" target="_blank" rel="noopener">@ninaruizdoces</a>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-rosa" href="#doces">Doces</a>
+  <a class="btn btn-escuro" href="#pedido">Pedir</a>
+</div>
+
+<script>
+// WhatsApp: é o celular que aparece no Google. Confirmar com a loja que ele recebe WhatsApp e se aceita pedidos para retirada.
+const WHATS = "5511934102638";
+// Horário do Google (minutos desde a meia-noite); null = fechado. 0 = domingo.
+const HORARIO = {0:null,1:[480,1080],2:[480,1080],3:[480,1080],4:[480,1080],5:[480,1080],6:[540,840]};
+
+const fmt = m => { const h=Math.floor(m/60), r=m%60; return h+'h'+(r?String(r).padStart(2,'0'):''); };
+const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
+const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
+const st = document.getElementById('status');
+st.classList.toggle('fechado',!aberto);
+let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
+st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
+  : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
+const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
+  `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+
+const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
+document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Nina Ruiz Doces! Vim pelo site.');a.target='_blank';a.rel='noopener';});
+const data=document.getElementById('f-data'); data.min=agora.toISOString().slice(0,10);
+document.getElementById('form-pedido').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const msg=`Olá, Nina Ruiz Doces! Sou ${v('f-nome')} e quero fazer um pedido:\n• ${v('f-item')}\n• Para: ${v('f-data').split('-').reverse().join('/')}`
+    +(v('f-obs')?`\n• Detalhes: ${v('f-obs')}`:'');
+  window.open(zap(msg),'_blank','noopener');
+});
+</script>
+</body>
+</html>
