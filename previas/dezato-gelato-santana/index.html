@@ -264,23 +264,30 @@ const WHATS = "5511936240252";
 const HORARIO = {0:[780,1200],1:null,2:[720,1140],3:[780,1200],4:[780,1200],5:[780,1200],6:[780,1260]};
 
 const fmt = m => { const h=Math.floor(m/60), r=m%60; return h+'h'+(r?String(r).padStart(2,'0'):''); };
-const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
-const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
-const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
-const st = document.getElementById('status');
-st.classList.toggle('fechado',!aberto);
-let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
-st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
-  : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
-const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
-  `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+// Status, dia de hoje e data mínima: recalculados a cada minuto e quando a aba volta a ficar visível.
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let agora;
+function atualiza(){
+  agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
+  const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
+  const st = document.getElementById('status');
+  st.classList.toggle('fechado',!aberto);
+  let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
+  st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
+    : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
+  const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
+    `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+  const data=document.getElementById('f-data'); data.min=ymd(new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()+1));
+}
+atualiza();
+setInterval(atualiza,60000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) atualiza(); });
 
 const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Dezato! Vim pelo site.');a.target='_blank';a.rel='noopener';});
-// Data mínima = amanhã no relógio de São Paulo (sem passar por UTC, que muda o dia à noite).
-const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const data=document.getElementById('f-data'); data.min=ymd(new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()+1));
+const data=document.getElementById('f-data');
 document.getElementById('form-evento').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();

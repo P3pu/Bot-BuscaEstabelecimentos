@@ -242,16 +242,22 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 // Horário do Google: todos os dias, 6h às 22h (minutos desde a meia-noite).
 // O telefone é fixo, então a prévia usa "Ligar" e não WhatsApp. Confirmar se a padaria tem WhatsApp.
 const ABRE = 360, FECHA = 1320;
-const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
-const min = agora.getHours()*60+agora.getMinutes();
-const aberto = min>=ABRE && min<FECHA;
-const st = document.getElementById('status');
-st.classList.toggle('fechado',!aberto);
-st.querySelector('span').textContent = aberto ? 'Aberta agora · até 22h' : (min<ABRE ? 'Fechada agora · abre hoje às 6h' : 'Fechada agora · abre amanhã às 6h');
-// Marca o período do dia que está sendo servido agora (faixas aproximadas, a confirmar com a padaria).
-document.querySelectorAll('.periodo').forEach(p=>{
-  if(aberto && min>=+p.dataset.de && min<+p.dataset.ate) p.classList.add('agora');
-});
+// Status e período de agora: recalculados a cada minuto e quando a aba volta a ficar visível.
+function atualiza(){
+  const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  const min = agora.getHours()*60+agora.getMinutes();
+  const aberto = min>=ABRE && min<FECHA;
+  const st = document.getElementById('status');
+  st.classList.toggle('fechado',!aberto);
+  st.querySelector('span').textContent = aberto ? 'Aberta agora · até 22h' : (min<ABRE ? 'Fechada agora · abre hoje às 6h' : 'Fechada agora · abre amanhã às 6h');
+  // Marca o período do dia que está sendo servido agora (faixas aproximadas, a confirmar com a padaria).
+  document.querySelectorAll('.periodo').forEach(p=>{
+    p.classList.toggle('agora', aberto && min>=+p.dataset.de && min<+p.dataset.ate);
+  });
+}
+atualiza();
+setInterval(atualiza,60000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) atualiza(); });
 </script>
 </body>
 </html>

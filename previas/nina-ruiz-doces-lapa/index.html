@@ -74,10 +74,10 @@ h1 em{font:700 1.15em/1 var(--script);color:var(--rosa-esc)}
 .item{background:var(--branco);border-radius:22px;padding:24px;border:1.5px solid #EFE2DA;position:relative}
 .item .num{position:absolute;right:20px;top:16px;font:700 2.4rem/1 var(--script);color:var(--rosa)}
 .item b{display:block;font:700 1.25rem/1.25 var(--display);margin-bottom:6px;padding-right:40px}
-.item span{color:var(--cinza);font-size:.95rem}
+.item span:not(.tag){color:var(--cinza);font-size:.95rem}
 .item.destaque{background:var(--rosa);border-color:var(--rosa)}
 .item.destaque .num{color:var(--branco)}
-.item.destaque span{color:var(--grafite-2)}
+.item.destaque span:not(.tag){color:var(--grafite-2)}
 .tag{display:inline-block;font:900 .66rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:var(--grafite);color:var(--branco);border-radius:6px;padding:5px 7px;margin-bottom:10px}
 .obs{font-size:.88rem;color:var(--cinza);margin:20px 0 0}
 
@@ -257,23 +257,30 @@ const WHATS = "5511934102638";
 const HORARIO = {0:null,1:[480,1080],2:[480,1080],3:[480,1080],4:[480,1080],5:[480,1080],6:[540,840]};
 
 const fmt = m => { const h=Math.floor(m/60), r=m%60; return h+'h'+(r?String(r).padStart(2,'0'):''); };
-const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
-const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
-const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
-const st = document.getElementById('status');
-st.classList.toggle('fechado',!aberto);
-let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
-st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
-  : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
-const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
-document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
-  `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+// Status, dia de hoje e data mínima: recalculados a cada minuto e quando a aba volta a ficar visível.
+const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let agora;
+function atualiza(){
+  agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
+  const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
+  const st = document.getElementById('status');
+  st.classList.toggle('fechado',!aberto);
+  let prox = ''; for(let i=1;i<=7;i++){const d=(hoje+i)%7; if(HORARIO[d]){prox=(i===1?'amanhã':['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d])+' às '+fmt(HORARIO[d][0]);break;}}
+  st.querySelector('span').textContent = aberto ? `Aberto agora · até ${fmt(h[1])}`
+    : (h && min<h[0] ? `Fechado agora · abre hoje às ${fmt(h[0])}` : `Fechado agora · abre ${prox}`);
+  const dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  document.getElementById('horario').innerHTML=[1,2,3,4,5,6,0].map(d=>
+    `<tr class="${d===hoje?'hoje':''}"><td>${dias[d]}${d===hoje?' (hoje)':''}</td><td>${HORARIO[d]?fmt(HORARIO[d][0])+' às '+fmt(HORARIO[d][1]):'Fechado'}</td></tr>`).join('');
+  const data=document.getElementById('f-data'); data.min=ymd(agora);
+}
+atualiza();
+setInterval(atualiza,60000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) atualiza(); });
 
 const zap = txt => `https://wa.me/${WHATS}?text=${encodeURIComponent(txt)}`;
 document.querySelectorAll('[data-whats]').forEach(a=>{a.href=zap('Olá, Nina Ruiz Doces! Vim pelo site.');a.target='_blank';a.rel='noopener';});
-// Data mínima = hoje no relógio de São Paulo (sem passar por UTC, que muda o dia à noite).
-const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const data=document.getElementById('f-data'); data.min=ymd(agora);
+const data=document.getElementById('f-data');
 // A loja fecha aos domingos: não deixa escolher um dia fechado.
 data.addEventListener('input',()=>{
   const [a,m,d]=data.value.split('-').map(Number);

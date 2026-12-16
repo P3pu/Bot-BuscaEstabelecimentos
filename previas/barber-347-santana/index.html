@@ -52,10 +52,11 @@ h1 span{color:var(--ouro)}
 .poste{justify-self:center;display:grid;justify-items:center}
 .poste .tampa{width:96px;height:26px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro))}
 .poste .tubo{width:78px;height:300px;border-radius:6px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 4px rgba(255,255,255,.15),0 20px 50px rgba(0,0,0,.5)}
-.poste .tubo::before{content:"";position:absolute;inset:-80px 0 0;background:repeating-linear-gradient(-35deg,#F4F1EA 0 18px,#B3262E 18px 36px,#F4F1EA 36px 54px,#1F4EA8 54px 72px);animation:gira 4s linear infinite}
+.poste .tubo::before{content:"";position:absolute;inset:-88px 0 0;background:repeating-linear-gradient(-35deg,#F4F1EA 0 18px,#B3262E 18px 36px,#F4F1EA 36px 54px,#1F4EA8 54px 72px);animation:gira 4s linear infinite}
 .poste .tubo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 40%,rgba(255,255,255,.25) 60%,rgba(0,0,0,.3))}
 .poste .base{width:96px;height:22px;border-radius:4px 4px 14px 14px;background:linear-gradient(180deg,var(--ouro),#8E6A2A)}
-@keyframes gira{to{transform:translateY(80px)}}
+/* 87.9px = 72px (período das listras) / cos(35°): o loop recomeça na mesma posição */
+@keyframes gira{to{transform:translateY(87.9px)}}
 
 .nota{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
 .nota div b{display:block;font:700 2.2rem/1 var(--display);color:var(--ouro)}
