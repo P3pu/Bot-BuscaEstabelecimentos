@@ -92,6 +92,11 @@ export const PREVIAS_PROPRIAS = {
   "14523920013893158595": { pasta: "fuego-celeste" },                        // Fuego Celeste Vila Mariana
   "13139081881647326766": { pasta: "fuego-celeste" },                        // Fuego Celeste Pinheiros
   "aroma-cafe-centro": { pasta: "aroma-cafe-mirante-do-vale" },             // Aroma Café / Aroma Burguer (Mirante do Vale), lead manual
+  "16949269988877227290": { pasta: "dezato-gelato-santana" },               // Dezato Gelato Santana
+  "13895206548739309548": { pasta: "nina-ruiz-doces-lapa" },                // Nina Ruiz Doces Lapa
+  "7843116470907771157": { pasta: "barber-347-santana" },                   // Barber 347 Santana
+  "17187617250121969451": { pasta: "barbearia-14-de-novembro" },            // Barbearia 14 De Novembro Butantã
+  "16634191870599740799": { pasta: "perola-dos-paes" },                     // Pérola dos Pães Vila Mariana
 };
 
 export function linkPrevia(base, lead) {
