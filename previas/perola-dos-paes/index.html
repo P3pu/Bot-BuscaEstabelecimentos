@@ -242,9 +242,11 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 // Horário do Google: todos os dias, 6h às 22h (minutos desde a meia-noite).
 // O telefone é fixo, então a prévia usa "Ligar" e não WhatsApp. Confirmar se a padaria tem WhatsApp.
 const ABRE = 360, FECHA = 1320;
+// Hora de São Paulo lida campo a campo (sem converter texto em data, que alguns navegadores não aceitam).
+const spAgora = () => { const p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value); return new Date(p.year,p.month-1,p.day,p.hour,p.minute); };
 // Status e período de agora: recalculados a cada minuto e quando a aba volta a ficar visível.
 function atualiza(){
-  const agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  const agora = spAgora();
   const min = agora.getHours()*60+agora.getMinutes();
   const aberto = min>=ABRE && min<FECHA;
   const st = document.getElementById('status');

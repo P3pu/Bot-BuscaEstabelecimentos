@@ -229,11 +229,13 @@ const WHATS = "5511943285658";
 const HORARIO = {0:null,1:[480,1200],2:[480,1200],3:[480,1200],4:[480,1200],5:[480,1200],6:[480,900]};
 
 const fmt = m => { const h=Math.floor(m/60), r=m%60; return h+'h'+(r?String(r).padStart(2,'0'):''); };
+// Hora de São Paulo lida campo a campo (sem converter texto em data, que alguns navegadores não aceitam).
+const spAgora = () => { const p={}; new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value); return new Date(p.year,p.month-1,p.day,p.hour,p.minute); };
 // Status, dia de hoje e data mínima: recalculados a cada minuto e quando a aba volta a ficar visível.
 const ymd = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let agora;
 function atualiza(){
-  agora = new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'}));
+  agora = spAgora();
   const hoje = agora.getDay(), min = agora.getHours()*60+agora.getMinutes();
   const h = HORARIO[hoje], aberto = !!h && min>=h[0] && min<h[1];
   const st = document.getElementById('status');
