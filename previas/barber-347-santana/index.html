@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Barber 347 · Barbearia em Santana</title>
+<meta name="description" content="Barbearia na Rua Dr. César, 347, em Santana, dentro do Pão de Açúcar. Corte e barba com agendamento online.">
+<meta name="theme-color" content="#14181F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap">
+<style>
+:root{
+  --noite:#14181F; --noite-2:#1F2A37; --ouro:#C8963E; --ouro-claro:#E6C27F; --papel:#F4F1EA; --cinza:#9AA3AF; --texto:#E8EAED;
+  --display:"Oswald",Impact,sans-serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noite);color:var(--texto);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.aviso{background:#fff7d6;color:#4a3d00;font-size:.8rem;text-align:center;padding:8px 16px}
+
+.topo{position:sticky;top:0;z-index:20;background:rgba(20,24,31,.94);backdrop-filter:blur(6px);border-bottom:1px solid rgba(200,150,62,.35)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .num{font:700 1.5rem/1 var(--display);color:var(--noite);background:var(--ouro);padding:7px 9px 6px;border-radius:6px;letter-spacing:.02em}
+.logo b{font:700 1.25rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.menu{display:flex;gap:26px;font:500 .92rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.menu a{text-decoration:none}.menu a:hover{color:var(--ouro)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;padding:14px 22px;font:700 .95rem/1 var(--display);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ouro{background:var(--ouro);color:var(--noite)}.btn-ouro:hover{background:var(--ouro-claro)}
+.btn-linha{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 2px rgba(232,234,237,.5)}
+.btn svg{width:18px;height:18px;flex:none}
+.topo .btn{padding:11px 16px;font-size:.85rem}
+
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(ellipse at 80% 20%,rgba(200,150,62,.18),transparent 55%),
+  linear-gradient(180deg,var(--noite),var(--noite-2))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;padding-top:72px;padding-bottom:88px}
+.selo-loc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(200,150,62,.5);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.86rem;color:var(--ouro-claro)}
+h1{font:700 clamp(2.8rem,7vw,5rem)/.98 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:22px 0 16px}
+h1 span{color:var(--ouro)}
+.sub{font-size:1.1rem;max-width:44ch;color:#C6CCD4;margin:0 0 28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+
+/* poste de barbeiro em CSS */
+.poste{justify-self:center;display:grid;justify-items:center}
+.poste .tampa{width:96px;height:26px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--ouro-claro),var(--ouro))}
+.poste .tubo{width:78px;height:300px;border-radius:6px;overflow:hidden;position:relative;box-shadow:inset 0 0 0 4px rgba(255,255,255,.15),0 20px 50px rgba(0,0,0,.5)}
+.poste .tubo::before{content:"";position:absolute;inset:-88px 0 0;background:repeating-linear-gradient(-35deg,#F4F1EA 0 18px,#B3262E 18px 36px,#F4F1EA 36px 54px,#1F4EA8 54px 72px);animation:gira 4s linear infinite}
+.poste .tubo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 40%,rgba(255,255,255,.25) 60%,rgba(0,0,0,.3))}
+.poste .base{width:96px;height:22px;border-radius:4px 4px 14px 14px;background:linear-gradient(180deg,var(--ouro),#8E6A2A)}
+/* 87.9px = 72px (período das listras) / cos(35°): o loop recomeça na mesma posição */
+@keyframes gira{to{transform:translateY(87.9px)}}
+
+.nota{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px}
+.nota div b{display:block;font:700 2.2rem/1 var(--display);color:var(--ouro)}
+.nota div span{font-size:.86rem;color:var(--cinza)}
+
+.bloco{padding:84px 0}
+.olho{font:500 .82rem/1 var(--display);letter-spacing:.28em;text-transform:uppercase;color:var(--ouro);margin:0 0 12px}
+.tit{font:700 clamp(2rem,4.6vw,3rem)/1.04 var(--display);text-transform:uppercase;margin:0 0 14px}
+.intro{max-width:58ch;color:#B8C0CA;margin:0 0 34px}
+
+.servicos{background:var(--papel);color:var(--noite)}
+.servicos .intro{color:#5A6472}
+.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lista li{background:var(--branco,#fff);border-radius:12px;padding:26px;border-left:5px solid var(--ouro);box-shadow:0 10px 28px rgba(20,24,31,.08)}
+.lista b{display:block;font:700 1.45rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.lista span{color:#5A6472;font-size:.95rem}
+.lista em{display:block;font-style:normal;font:500 .85rem/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);margin-top:14px}
+.obs{font-size:.88rem;color:#5A6472;margin:22px 0 0}
+
+.porque .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.porque .card{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px;background:rgba(255,255,255,.03)}
+.porque .card b{display:block;font:700 1.3rem/1.15 var(--display);text-transform:uppercase;color:var(--ouro-claro);margin-bottom:8px}
+.porque .card p{margin:0;color:#C6CCD4}
+.porque blockquote{margin:0 0 14px;font:500 1.05rem/1.5 var(--body);color:var(--texto)}
+.porque cite{font-style:normal;font-size:.85rem;color:var(--cinza)}
+
+.agenda{background:linear-gradient(135deg,var(--ouro),#A8782C);color:var(--noite);text-align:center;padding:72px 0}
+.agenda .tit{margin-bottom:10px}
+.agenda p{max-width:52ch;margin:0 auto 26px;font-weight:600}
+.agenda .acoes{justify-content:center}
+.agenda .btn-escuro{background:var(--noite);color:var(--texto)}
+.agenda .btn-linha{color:var(--noite);box-shadow:inset 0 0 0 2px var(--noite)}
+
+.local .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:stretch}
+.info{list-style:none;margin:0 0 26px;padding:0}
+.info li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.info svg{width:20px;height:20px;color:var(--ouro);flex:none;margin-top:3px}
+.mapa{border-radius:14px;overflow:hidden;min-height:340px;border:1px solid rgba(200,150,62,.35)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.4)}
+
+footer{border-top:1px solid rgba(200,150,62,.35);padding:26px 0 30px;font-size:.88rem;color:var(--cinza)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+.barra{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px}
+.barra .btn{flex:1;padding:16px 10px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+
+@media (max-width:860px){
+  .menu{display:none}
+  .hero .wrap,.local .wrap{grid-template-columns:1fr}
+  .poste{display:none}
+  .lista,.porque .grade{grid-template-columns:1fr}
+  .bloco{padding:64px 0}
+  .barra{display:flex}
+  body{padding-bottom:84px}
+}
+@media (max-width:420px){ .topo .btn{display:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+</style>
+</head>
+<body id="topo">
+
+<div class="aviso">Prévia criada por Pedro para mostrar como o site da Barber 347 poderia ficar. Informações do Google e de avaliações públicas; as fotos dos cortes, os preços e o horário completo entram na versão final.</div>
+
+<header class="topo"><div class="wrap">
+  <a class="logo" href="#topo"><span class="num">347</span><b>Barber</b></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a><a href="#clientes">Clientes</a><a href="#local">Onde fica</a>
+  </nav>
+  <a class="btn btn-ouro" href="#" data-agenda>Agendar</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="selo-loc">Dentro do Pão de Açúcar da Dr. César</span>
+    <h1>Corte e barba <span>em Santana</span></h1>
+    <p class="sub">Barbearia na Rua Dr. César, 347. Você agenda pelo celular, faz as compras e sai com o cabelo e a barba do jeito que pediu.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="#" data-agenda>Agendar horário</a>
+      <a class="btn btn-linha" href="#" data-whats>Chamar no WhatsApp</a>
+    </div>
+    <div class="nota">
+      <div><b>4,9</b><span>de 5 no Google</span></div>
+      <div><b>140+</b><span>avaliações de clientes</span></div>
+    </div>
+  </div>
+  <div class="poste" aria-hidden="true"><div class="tampa"></div><div class="tubo"></div><div class="base"></div></div>
+</div></section>
+
+<section class="bloco servicos" id="servicos"><div class="wrap">
+  <p class="olho">Serviços</p>
+  <h2 class="tit">O que você encontra na 347</h2>
+  <p class="intro">Os serviços que os clientes mais citam nas avaliações. Na versão final, cada um ganha preço, duração e fotos de trabalhos da casa.</p>
+  <ul class="lista">
+    <li><b>Corte</b><span>Feito do jeito que você pede, com atenção aos detalhes.</span><em>Preço na versão final</em></li>
+    <li><b>Barba</b><span>Barba feita e alinhada do jeito que você gosta.</span><em>Preço na versão final</em></li>
+    <li><b>Corte e barba</b><span>O combo completo para sair pronto.</span><em>Preço na versão final</em></li>
+  </ul>
+  <p class="obs">A lista completa de serviços e valores vem do app de agendamento da barbearia.</p>
+</div></section>
+
+<section class="bloco porque" id="clientes"><div class="wrap">
+  <p class="olho">Quem já foi</p>
+  <h2 class="tit">Por que os clientes voltam</h2>
+  <p class="intro">Trechos de avaliações públicas no Google.</p>
+  <div class="grade">
+    <div class="card"><blockquote>“Ambiente top, curti o atendimento, meu cabelo e minha barba ficaram show.”</blockquote><cite>Avaliação no Google</cite></div>
+    <div class="card"><blockquote>“Profissional incrível, espaço agradável, excelente resultado, super recomendo!”</blockquote><cite>Avaliação no Google</cite></div>
+    <div class="card"><blockquote>“Excelente serviço, qualidade dos cortes incrível, atendimento de primeira linha.”</blockquote><cite>Avaliação no Google</cite></div>
+  </div>
+</div></section>
+
+<section class="agenda"><div class="wrap">
+  <h2 class="tit">Seu horário em um minuto</h2>
+  <p>Escolha o serviço, o profissional e o horário pelo app. Se preferir, chame no WhatsApp.</p>
+  <div class="acoes">
+    <a class="btn btn-escuro" href="#" data-agenda>Agendar agora</a>
+    <a class="btn btn-linha" href="tel:+5511954308579">Ligar</a>
+  </div>
+</div></section>
+
+<section class="bloco local" id="local"><div class="wrap">
+  <div>
+    <p class="olho">Onde fica</p>
+    <h2 class="tit">R. Dr. César, 347</h2>
+    <ul class="info">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Dentro do Pão de Açúcar · Santana, São Paulo</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Horários no app de agendamento (a tabela completa entra na versão final)</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>(11) 95430-8579</span></li>
+    </ul>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="https://www.google.com/maps/dir//R.+Dr.+C%C3%A9sar,+347+-+Santana,+S%C3%A3o+Paulo+-+SP,+02013-001" target="_blank" rel="noopener">Traçar rota</a>
+      <a class="btn btn-linha" href="#" data-agenda>Agendar</a>
+    </div>
+  </div>
+  <div class="mapa">
+    <iframe title="Mapa da Barber 347" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=R.%20Dr.%20C%C3%A9sar%2C%20347%20-%20Santana%2C%20S%C3%A3o%20Paulo%20-%20SP&z=16&output=embed"></iframe>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Barber 347 · R. Dr. César, 347 · Santana</span>
+  <span>Prévia de site feita por Pedro</span>
+</div></footer>
+
+<div class="barra">
+  <a class="btn btn-linha" href="#" data-whats>WhatsApp</a>
+  <a class="btn btn-ouro" href="#" data-agenda>Agendar</a>
+</div>
+
+<script>
+// Agendamento: link de agendamento que aparece no perfil do Google. Confirmar com a barbearia que é o link atual.
+const AGENDA = "https://avecbrasil.page.link/Yo7qe2hrZM2FwegZ9";
+// WhatsApp: é o celular que aparece no Google. Confirmar que ele recebe WhatsApp antes de enviar a prévia.
+const WHATS = "5511954308579";
+document.querySelectorAll('[data-agenda]').forEach(a=>{a.href=AGENDA;a.target='_blank';a.rel='noopener';});
+document.querySelectorAll('[data-whats]').forEach(a=>{
+  a.href=`https://wa.me/${WHATS}?text=${encodeURIComponent('Olá, Barber 347! Vim pelo site e quero marcar um horário.')}`;a.target='_blank';a.rel='noopener';});
+</script>
+</body>
+</html>
